@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Creative Index</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --paper: #eeeae0;
+    --ink: #171717;
+    --blue: #244bff;
+    --orange: #ff6138;
+    --muted: #77766f;
+    --line: rgba(23,23,23,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    z-index: 10;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+.page {
+    width: min(1500px, 100%);
+    margin: auto;
+    padding: 32px 5.5%;
+    position: relative;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.header-center,
+.header-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.header-center {
+    color: var(--muted);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #4b9b61;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(75,155,97,.13);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    align-items: center;
+    gap: 40px;
+    padding: 65px 0 55px;
+}
+
+.hero-left {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+
+.eyebrow-line {
+    width: 35px;
+    height: 2px;
+    background: var(--orange);
+}
+
+.hero h1 {
+    font-size: clamp(70px, 10vw, 145px);
+    line-height: .83;
+    letter-spacing: -10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero h1 .outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--ink);
+}
+
+.hero h1 .blue {
+    color: var(--blue);
+}
+
+.hero-description {
+    max-width: 370px;
+    margin-top: 40px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #55544f;
+}
+
+.hero-description strong {
+    color: var(--ink);
+}
+
+/* IMAGE COMPOSITION */
+
+.visual {
+    position: relative;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-frame {
+    position: relative;
+    width: 310px;
+    height: 390px;
+    background: var(--orange);
+    transform: rotate(4deg);
+    padding: 12px;
+    box-shadow: 15px 18px 0 var(--ink);
+    z-index: 2;
+    animation: photoFloat 6s ease-in-out infinite;
+}
+
+.photo-inner {
+    width: 100%;
+    height: 100%;
+    background: #d3d0c8;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.08);
+}
+
+.photo-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, transparent 55%, rgba(36,75,255,.2));
+    mix-blend-mode: multiply;
+}
+
+.photo-label {
+    position: absolute;
+    bottom: -34px;
+    left: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transform: rotate(-4deg);
+}
+
+.circle-shape {
+    position: absolute;
+    width: 370px;
+    height: 370px;
+    border: 1px solid var(--blue);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.circle-shape::before {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: var(--blue);
+    border-radius: 50%;
+    top: -25px;
+    right: 35px;
+}
+
+.circle-shape::after {
+    content: "N° 001";
+    position: absolute;
+    right: -15px;
+    bottom: 45px;
+    background: var(--paper);
+    padding: 7px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    transform: rotate(90deg);
+}
+
+.cross {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    color: var(--orange);
+    font-size: 35px;
+    font-weight: 400;
+}
+
+.cross.one {
+    top: 30px;
+    left: 20px;
+}
+
+.cross.two {
+    bottom: 35px;
+    right: 20px;
+}
+
+.side-note {
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--muted);
+}
+
+@keyframes photoFloat {
+    0%, 100% { transform: rotate(4deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-10px); }
+}
+
+/* INDEX */
+
+.index-section {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 25px 0 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-heading span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.index-item {
+    min-height: 105px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.index-item:hover {
+    background: var(--blue);
+    color: white;
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.index-item .number {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    opacity: .6;
+}
+
+.index-item .name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.index-item .arrow {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    font-size: 17px;
+}
+
+.index-item.terminal {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+}
+
+.index-item.terminal:hover {
+    background: var(--orange);
+    color: var(--ink);
+    border-color: var(--orange);
+}
+
+/* INFO STRIP */
+
+.info-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 35px 0;
+    gap: 20px;
+}
+
+.info-item {
+    border-left: 2px solid var(--blue);
+    padding-left: 14px;
+}
+
+.info-item small {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 9px;
+    text-transform: uppercase;
+}
+
+.info-item strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.footer-mark {
+    color: var(--blue);
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .hero {
+        grid-template-columns: 1fr 330px;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 9vw, 105px);
+        letter-spacing: -7px;
+    }
+
+    .photo-frame {
+        width: 260px;
+        height: 340px;
+    }
+
+    .circle-shape {
+        width: 310px;
+        height: 310px;
+    }
+
+    .index-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .page {
+        padding: 22px 6%;
+    }
+
+    .header-center {
+        display: none;
+    }
+
+    .header-right {
+        font-size: 8px;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 60px 0 45px;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 16vw, 110px);
+        letter-spacing: -6px;
+    }
+
+    .hero-description {
+        margin-top: 25px;
+    }
+
+    .visual {
+        height: 430px;
+        margin-top: 15px;
+    }
+
+    .photo-frame {
+        width: 245px;
+        height: 320px;
+    }
+
+    .circle-shape {
+        width: 300px;
+        height: 300px;
+    }
+
+    .side-note {
+        left: 0;
+    }
+
+    .index-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .index-item {
+        min-height: 95px;
+    }
+
+    .info-strip {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 28px;
+    }
+
+    footer {
+        gap: 15px;
+        flex-wrap: wrap;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 59px;
+        letter-spacing: -5px;
+    }
+
+    .photo-frame {
+        width: 215px;
+        height: 290px;
+    }
+
+    .circle-shape {
+        width: 260px;
+        height: 260px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <div class="logo">NEXUS<span>.</span></div>
+
+        <div class="header-center">
+            Independent Developer / Digital Portfolio
+        </div>
+
+        <div class="header-right">
+            <div class="status">
+                <span class="status-dot"></span>
+                Available for projects
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-left">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    Personal portfolio / 2026
+                </div>
+
+                <h1>
+                    BUILDING<br>
+                    <span class="outline">DIGITAL</span><br>
+                    <span class="blue">WORLDS.</span>
+                </h1>
+
+                <p class="hero-description">
+                    I am a <strong>software developer</strong> focused on
+                    building systems, interactive experiences and
+                    tools that bring ideas to life.
+                </p>
+
+            </div>
+
+
+            <div class="visual">
+
+                <div class="side-note">
+                    DESIGN / CODE / CREATE
+                </div>
+
+                <div class="circle-shape"></div>
+
+                <div class="cross one">+</div>
+                <div class="cross two">+</div>
+
+                <div class="photo-frame">
+                    <div class="photo-inner">
+                        <img
+                            src="Assets/file_00000000577c820aa374caf6c67715aa.png"
+                            alt="Profile portrait"
+                        >
+                    </div>
+
+                    <div class="photo-label">
+                        FIG. 01 — THE DEVELOPER
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="index-section">
+
+            <div class="section-heading">
+                <h2>Explore the index</h2>
+                <span>SELECT A CATEGORY / 01—06</span>
+            </div>
+
+            <div class="index-grid">
+
+                <div class="index-item">
+                    <span class="number">01 / SOCIAL</span>
+                    <span class="name">GitHub</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+                <div class="index-item">
+                    <span class="number">02 / DOCUMENT</span>
+                    <span class="name">Resume</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+                <div class="index-item">
+                    <span class="number">03 / CONTACT</span>
+                    <span class="name">Email</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+                <div class="index-item">
+                    <span class="number">04 / COMMUNITY</span>
+                    <span class="name">Discord</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+                <div class="index-item">
+                    <span class="number">05 / SOCIAL</span>
+                    <span class="name">Telegram</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+                <div class="index-item terminal">
+                    <span class="number">06 / INTERACTIVE</span>
+                    <span class="name">Terminal</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="info-strip">
+
+            <div class="info-item">
+                <small>Primary language</small>
+                <strong>C++ / Lua</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Game engines</small>
+                <strong>Unreal / O3DE</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Specialization</small>
+                <strong>Gameplay Systems</strong>
+            </div>
+
+            <div class="info-item">
+                <small>Current focus</small>
+                <strong>Building & Learning</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <span>© 2026 NEXUS — Personal Interface</span>
+        <span class="footer-mark">MADE OF LOGIC & CREATIVITY</span>
+        <span>END OF INDEX / 001</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
