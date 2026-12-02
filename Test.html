@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Creative Developer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #070a0c;
+    --panel: rgba(20,27,29,.65);
+    --line: rgba(215,235,229,.13);
+    --muted: #82918d;
+    --text: #e8f0ed;
+    --green: #9ce5c5;
+    --silver: #d3ded9;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+        #182320 0%, #0c1111 40%, #070a0c 80%);
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .2;
+    animation: float 15s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    width: 550px;
+    height: 550px;
+    background: #477d68;
+    top: -250px;
+    left: -180px;
+}
+
+.glow.two {
+    width: 500px;
+    height: 500px;
+    background: #637a78;
+    bottom: -270px;
+    right: -160px;
+    animation-delay: -5s;
+}
+
+.glow.three {
+    width: 350px;
+    height: 350px;
+    background: #315a4b;
+    top: 40%;
+    left: 60%;
+    opacity: .1;
+    animation-delay: -9s;
+}
+
+@keyframes float {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(80px,50px) scale(1.2); }
+}
+
+/* LIQUID METAL LAYER */
+
+.metal {
+    position: absolute;
+    inset: -20%;
+    opacity: .16;
+    background:
+        radial-gradient(ellipse at 25% 35%,
+            transparent 0 10%, rgba(205,230,220,.18) 12%, transparent 20%),
+        radial-gradient(ellipse at 70% 60%,
+            transparent 0 12%, rgba(160,190,180,.14) 14%, transparent 24%),
+        radial-gradient(ellipse at 50% 80%,
+            transparent 0 10%, rgba(220,230,220,.1) 13%, transparent 23%);
+    filter: blur(18px);
+    animation: metalMove 25s ease-in-out infinite alternate;
+}
+
+@keyframes metalMove {
+    from { transform: rotate(-5deg) scale(1); }
+    to { transform: rotate(7deg) scale(1.15); }
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.noise {
+    position: absolute;
+    inset: 0;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 28px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-family: var(--mono);
+    font-size: 17px;
+    letter-spacing: 5px;
+    color: var(--silver);
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+}
+
+/* MAIN */
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px 70px;
+    position: relative;
+    z-index: 1;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    margin-bottom: 65px;
+    animation: appear 1.2s ease both;
+}
+
+.eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--green);
+    margin-bottom: 24px;
+}
+
+.intro h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: .98;
+    font-weight: 500;
+    letter-spacing: -4px;
+}
+
+.intro h1 .second {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(220,240,230,.65);
+}
+
+.intro p {
+    margin-top: 25px;
+    color: #84938e;
+    font-size: 13px;
+    letter-spacing: .3px;
+}
+
+.tech-stack {
+    margin-top: 20px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #71817a;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION AREA */
+
+.stage {
+    width: min(680px, 95vw);
+    height: 370px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: appear 1.5s ease both;
+}
+
+/* CIRCULAR ORBIT */
+
+.orbit {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(200,225,215,.09);
+    border-radius: 50%;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border: 1px dashed rgba(200,225,215,.09);
+    border-radius: 50%;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    border: 1px solid rgba(200,225,215,.035);
+    border-radius: 50%;
+}
+
+/* CENTER PROFILE */
+
+.profile {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.profile::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1px solid rgba(156,229,197,.3);
+    box-shadow: 0 0 40px rgba(156,229,197,.09);
+}
+
+.profile::after {
+    content: "";
+    position: absolute;
+    inset: -23px;
+    border-radius: 50%;
+    border: 1px dashed rgba(200,225,215,.18);
+    animation: rotate 35s linear infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(190,220,205,.5);
+    box-shadow:
+        0 0 30px rgba(156,229,197,.16),
+        0 15px 50px rgba(0,0,0,.5);
+}
+
+.profile-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(145deg,#283b34,#101716);
+    border: 3px solid rgba(190,220,205,.5);
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    color: var(--green);
+}
+
+/* NAVIGATION BUTTONS */
+
+.nav-item {
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    background:
+        linear-gradient(145deg,
+        rgba(255,255,255,.10),
+        rgba(255,255,255,.025));
+
+    border: 1px solid rgba(220,240,230,.19);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.12),
+        0 12px 35px rgba(0,0,0,.35);
+
+    backdrop-filter: blur(18px);
+}
+
+.nav-item::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+.nav-item svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--silver);
+    fill: none;
+    stroke-width: 1.5;
+    z-index: 1;
+}
+
+.nav-item span {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #b7c5be;
+    letter-spacing: .7px;
+    z-index: 1;
+}
+
+/* BUTTON POSITIONS */
+
+.github {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.resume {
+    top: 100px;
+    right: 45px;
+}
+
+.email {
+    bottom: 10px;
+    right: 115px;
+}
+
+.discord {
+    bottom: 10px;
+    left: 115px;
+}
+
+.telegram {
+    top: 100px;
+    left: 45px;
+}
+
+/* TERMINAL BUTTON */
+
+.terminal-button {
+    position: absolute;
+    bottom: -48px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 22px;
+    border-radius: 8px;
+
+    background: rgba(156,229,197,.08);
+    border: 1px solid rgba(156,229,197,.35);
+
+    box-shadow:
+        0 0 25px rgba(156,229,197,.07),
+        inset 0 0 20px rgba(156,229,197,.025);
+}
+
+.terminal-button svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 1.7;
+}
+
+.terminal-button span {
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* BOTTOM INFORMATION */
+
+.bottom-info {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 100px;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.info-label {
+    color: #667770;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.info-value {
+    color: #b6c4bd;
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+.info-value span {
+    color: var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 6%;
+    border-top: 1px solid rgba(200,225,215,.08);
+    color: #5e6e67;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+
+    header {
+        padding: 23px 20px;
+    }
+
+    .header-right {
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .intro {
+        margin-bottom: 45px;
+    }
+
+    .intro h1 {
+        letter-spacing: -2px;
+    }
+
+    .stage {
+        transform: scale(.78);
+        transform-origin: center top;
+        margin-bottom: -70px;
+        width: 680px;
+        max-width: none;
+    }
+
+    .bottom-info {
+        margin-top: 70px;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .info-block {
+        min-width: 40%;
+    }
+
+    footer {
+        font-size: 8px;
+        padding: 17px 15px;
+    }
+}
+
+@media(max-width:380px) {
+    .stage {
+        transform: scale(.67);
+        margin-bottom: -110px;
+    }
+
+    .intro h1 {
+        font-size: 40px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+    <div class="metal"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise"></div>
+</div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        NEX<span>U</span>S
+    </div>
+
+    <div class="header-right">
+
+        <div class="status">
+            <div class="status-dot"></div>
+            SYSTEM ONLINE
+        </div>
+
+        <div>PORTFOLIO / 2026</div>
+
+    </div>
+
+</header>
+
+
+<!-- MAIN -->
+
+<main>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <div class="eyebrow">
+            SOFTWARE & GAME DEVELOPMENT
+        </div>
+
+        <h1>
+            Building <span class="second">systems.</span>
+            <br>
+            Creating <span class="second">experiences.</span>
+        </h1>
+
+        <p>
+            Turning ideas into interactive experiences.
+        </p>
+
+        <div class="tech-stack">
+            C++ &nbsp; / &nbsp; LUA &nbsp; / &nbsp; UNREAL ENGINE &nbsp; / &nbsp; O3DE
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION -->
+
+    <section class="stage">
+
+        <div class="orbit"></div>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <img
+                src="Assets/file_00000000577c820aa374caf6c67715aa.png"
+                alt="Profile"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            >
+
+            <div class="profile-fallback">
+                N
+            </div>
+
+        </div>
+
+
+        <!-- GITHUB -->
+
+        <div class="nav-item github">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/>
+            </svg>
+
+            <span>GITHUB</span>
+
+        </div>
+
+
+        <!-- RESUME -->
+
+        <div class="nav-item resume">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6M8 13h8M8 17h8"/>
+            </svg>
+
+            <span>RESUME</span>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="nav-item email">
+
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+            </svg>
+
+            <span>EMAIL</span>
+
+        </div>
+
+
+        <!-- DISCORD -->
+
+        <div class="nav-item discord">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M18 5a16 16 0 0 0-4-1l-.5 1a15 15 0 0 0-3 0L10 4a16 16 0 0 0-4 1C3.5 9 3 13 3.5 17c1.5 1.2 3 2 5 2.5l1-1.5-1.5-.7.4-.3a12 12 0 0 0 7.2 0l.4.3-1.5.7 1 1.5c2-.5 3.5-1.3 5-2.5.6-4-.4-8-2.5-12z"/>
+                <circle cx="9" cy="12" r="1"/>
+                <circle cx="15" cy="12" r="1"/>
+            </svg>
+
+            <span>DISCORD</span>
+
+        </div>
+
+
+        <!-- TELEGRAM -->
+
+        <div class="nav-item telegram">
+
+            <svg viewBox="0 0 24 24">
+                <path d="m22 2-7 20-4-9-9-4z"/>
+                <path d="M22 2 11 13"/>
+            </svg>
+
+            <span>TELEGRAM</span>
+
+        </div>
+
+
+        <!-- TERMINAL -->
+
+        <div class="terminal-button">
+
+            <svg viewBox="0 0 24 24">
+                <path d="m4 17 6-5-6-5"/>
+                <path d="M12 19h8"/>
+            </svg>
+
+            <span>DEVELOPER TERMINAL</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM INFORMATION -->
+
+    <section class="bottom-info">
+
+        <div class="info-block">
+
+            <div class="info-label">
+                PRIMARY LANGUAGE
+            </div>
+
+            <div class="info-value">
+                <span>01</span> &nbsp; C++
+            </div>
+
+        </div>
+
+
+        <div class="info-block">
+
+            <div class="info-label">
+                GAME ENGINES
+            </div>
+
+            <div class="info-value">
+                Unreal / O3DE
+            </div>
+
+        </div>
+
+
+        <div class="info-block">
+
+            <div class="info-label">
+                SPECIALIZATION
+            </div>
+
+            <div class="info-value">
+                Gameplay Systems
+            </div>
+
+        </div>
+
+
+        <div class="info-block">
+
+            <div class="info-label">
+                CURRENT FOCUS
+            </div>
+
+            <div class="info-value">
+                <span>●</span> Development
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        NEXUS — PERSONAL DEVELOPER PORTFOLIO
+    </div>
+
+    <div>
+        DESIGNED TO BUILD
+    </div>
+
+</footer>
+
+</body>
+</html>
