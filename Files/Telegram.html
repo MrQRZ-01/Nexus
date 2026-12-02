@@ -1,1 +1,314 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS - Telegram</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #08090b;
+    color: #f0f2f4;
+    font-family: Arial, sans-serif;
+    padding: 28px;
+}
+
+.telegram-container {
+    width: 100%;
+    max-width: 560px;
+    margin: auto;
+}
+
+.top-line {
+    width: 42px;
+    height: 3px;
+    background: #00e8d0;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    color: #00e8d0;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 42px);
+    margin-bottom: 12px;
+}
+
+h1 span {
+    color: #ff3048;
+}
+
+.description {
+    color: #929ba3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.profile-card {
+    margin-top: 30px;
+    padding: 23px;
+    border: 1px solid rgba(0,232,208,.22);
+    border-radius: 9px;
+    background: linear-gradient(
+        135deg,
+        rgba(0,232,208,.07),
+        rgba(255,255,255,.015)
+    );
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,232,208,.1);
+    border: 1px solid rgba(0,232,208,.5);
+    color: #00e8d0;
+    font-size: 25px;
+}
+
+.profile-name {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #00e8d0;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00e8d0;
+    box-shadow: 0 0 8px #00e8d0;
+}
+
+.label {
+    color: #8d969e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.username {
+    color: #eaf5f4;
+    font-size: 19px;
+    margin-bottom: 21px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 13px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.copy {
+    color: #00e8d0;
+    border: 1px solid rgba(0,232,208,.4);
+    background: rgba(0,232,208,.05);
+}
+
+.copy:hover {
+    background: rgba(0,232,208,.14);
+    box-shadow: 0 0 18px rgba(0,232,208,.1);
+}
+
+.open {
+    color: #08090b;
+    border: 1px solid #00e8d0;
+    background: #00e8d0;
+}
+
+.open:hover {
+    background: #24ffe7;
+    box-shadow: 0 0 20px rgba(0,232,208,.2);
+}
+
+.message {
+    min-height: 17px;
+    margin-top: 13px;
+    color: #00e8d0;
+    font-size: 11px;
+    opacity: 0;
+    transition: .2s;
+}
+
+.message.show {
+    opacity: 1;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255,255,255,.08);
+    margin: 26px 0;
+}
+
+.footer {
+    color: #737c84;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.footer span {
+    color: #ff3048;
+}
+
+@media(max-width:420px) {
+    body { padding: 20px; }
+    .actions { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="telegram-container">
+
+    <div class="top-line"></div>
+
+    <p class="eyebrow">CONTACT / 003</p>
+
+    <h1>Telegram<span>.</span></h1>
+
+    <p class="description">
+        Want to get in touch directly?
+        You can find me on Telegram.
+        Feel free to send me a message.
+    </p>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <div class="avatar">↗</div>
+
+            <div>
+                <h2 class="profile-name">Telegram Contact</h2>
+
+                <div class="status">
+                    AVAILABLE TO CONNECT
+                </div>
+            </div>
+
+        </div>
+
+        <p class="label">MY TELEGRAM USERNAME</p>
+
+        <div class="username" id="username">
+            @Noone6201
+        </div>
+
+        <div class="actions">
+
+            <button class="copy" id="copyUsername">
+                COPY USERNAME
+            </button>
+
+            <button class="open" id="openTelegram">
+                OPEN TELEGRAM ↗
+            </button>
+
+        </div>
+
+        <div class="message" id="message">
+            Username copied successfully.
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="footer">
+        Direct communication through <span>Telegram</span>.<br>
+        Looking forward to connecting with you.
+    </p>
+
+</main>
+
+<script>
+const TELEGRAM_USERNAME = "@Noone6201";
+const TELEGRAM_URL = "https://t.me/Noone6201";
+
+const copyButton = document.getElementById("copyUsername");
+const openButton = document.getElementById("openTelegram");
+const message = document.getElementById("message");
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = text;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        const result = document.execCommand("copy");
+        input.remove();
+        return result;
+    }
+}
+
+copyButton.addEventListener("click", async () => {
+    const success = await copyText(TELEGRAM_USERNAME);
+
+    message.textContent = success
+        ? "Username copied successfully."
+        : "Please copy the username manually.";
+
+    message.classList.add("show");
+    copyButton.textContent = success ? "COPIED!" : "COPY USERNAME";
+
+    setTimeout(() => {
+        copyButton.textContent = "COPY USERNAME";
+        message.classList.remove("show");
+    }, 2000);
+});
+
+openButton.addEventListener("click", () => {
+    window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
+});
+</script>
+
+</body>
+</html>
+
