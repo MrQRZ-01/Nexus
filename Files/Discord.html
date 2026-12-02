@@ -1,1 +1,214 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #08090b;
+    color: #f2f2f2;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+.icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    border: 1px solid #ff3048;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff3048;
+    font-size: 34px;
+    font-weight: bold;
+    box-shadow: 0 0 30px #ff304820;
+}
+
+.tag {
+    color: #00e8d0;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.description {
+    color: #888;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 420px;
+    margin: 0 auto 35px;
+}
+
+.discord-card {
+    border: 1px solid #24272c;
+    background: #101216;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.label {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.username {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 17px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+button, .open-btn {
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.copy-btn {
+    background: #ff3048;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.copy-btn:hover {
+    background: #ff5367;
+    box-shadow: 0 0 20px #ff304850;
+}
+
+.open-btn {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    background: #00e8d0;
+    color: #08090b;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.open-btn:hover {
+    background: #65ffed;
+    box-shadow: 0 0 20px #00e8d040;
+}
+
+.status {
+    margin-top: 22px;
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.status span {
+    color: #00e8d0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">D</div>
+
+    <div class="tag">COMMUNICATION CHANNEL</div>
+
+    <h1>DISCORD</h1>
+
+    <p class="description">
+        You can find me on Discord.
+        Feel free to connect and get in touch.
+    </p>
+
+    <div class="discord-card">
+
+        <div class="label">DISCORD USER ID</div>
+
+        <div class="username">
+            <span id="discordID">1180407612823576617</span>
+
+            <button class="copy-btn" onclick="copyID()">
+                COPY
+            </button>
+        </div>
+
+        <a class="open-btn"
+           href="https://discord.com/app"
+           target="_blank">
+            OPEN DISCORD
+        </a>
+
+    </div>
+
+    <div class="status">
+        <span>●</span> AVAILABLE ON DISCORD
+    </div>
+
+</div>
+
+<script>
+function copyID() {
+    const id = "1180407612823576617";
+
+    navigator.clipboard.writeText(id).then(() => {
+        document.querySelector(".copy-btn").textContent = "COPIED";
+
+        setTimeout(() => {
+            document.querySelector(".copy-btn").textContent = "COPY";
+        }, 1500);
+    }).catch(() => {
+        const input = document.createElement("textarea");
+        input.value = id;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+
+        document.querySelector(".copy-btn").textContent = "COPIED";
+
+        setTimeout(() => {
+            document.querySelector(".copy-btn").textContent = "COPY";
+        }, 1500);
+    });
+}
+</script>
+
+</body>
+</html>
+
