@@ -1,1 +1,255 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS - Email</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #08090b;
+    color: #f0f2f4;
+    font-family: Arial, sans-serif;
+    padding: 28px;
+}
+
+.email-container {
+    width: 100%;
+    max-width: 560px;
+    margin: auto;
+}
+
+.top-line {
+    width: 42px;
+    height: 3px;
+    background: #ff3048;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    color: #ff3048;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 42px);
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #929ba3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.email-card {
+    margin-top: 30px;
+    padding: 22px;
+    border: 1px solid rgba(255,48,72,.22);
+    background: linear-gradient(
+        135deg,
+        rgba(255,48,72,.07),
+        rgba(255,255,255,.015)
+    );
+    border-radius: 9px;
+}
+
+.label {
+    color: #8d969e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.email-address {
+    color: #f2f3f5;
+    font-size: clamp(15px, 4vw, 19px);
+    overflow-wrap: anywhere;
+    margin-bottom: 20px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 13px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.copy {
+    color: #00e8d0;
+    border: 1px solid rgba(0,232,208,.4);
+    background: rgba(0,232,208,.05);
+}
+
+.copy:hover {
+    background: rgba(0,232,208,.14);
+    box-shadow: 0 0 18px rgba(0,232,208,.1);
+}
+
+.send {
+    color: white;
+    background: #ff3048;
+    border: 1px solid #ff3048;
+}
+
+.send:hover {
+    background: #e61935;
+    box-shadow: 0 0 20px rgba(255,48,72,.2);
+}
+
+.message {
+    min-height: 17px;
+    margin-top: 13px;
+    color: #00e8d0;
+    font-size: 11px;
+    opacity: 0;
+    transition: .2s;
+}
+
+.message.show {
+    opacity: 1;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255,255,255,.08);
+    margin: 26px 0;
+}
+
+.footer {
+    color: #737c84;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.footer span {
+    color: #00e8d0;
+}
+
+@media(max-width:420px) {
+    body { padding: 20px; }
+    .actions { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="email-container">
+
+    <div class="top-line"></div>
+
+    <p class="eyebrow">CONTACT / 002</p>
+
+    <h1>Let's Talk<span style="color:#ff3048">.</span></h1>
+
+    <p class="description">
+        Have a project in mind, a question, or just want to connect?
+        Feel free to reach out. I'm always open to interesting conversations.
+    </p>
+
+    <div class="email-card">
+
+        <p class="label">MY EMAIL ADDRESS</p>
+
+        <div class="email-address" id="emailAddress">
+            Mr.QRZ6101@gmail.com
+        </div>
+
+        <div class="actions">
+
+            <button class="copy" id="copyEmail">
+                COPY EMAIL
+            </button>
+
+            <button class="send" id="sendEmail">
+                SEND EMAIL ↗
+            </button>
+
+        </div>
+
+        <div class="message" id="message">
+            Email copied successfully.
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="footer">
+        Preferred contact method: <span>Email</span><br>
+        I'll be happy to hear from you.
+    </p>
+
+</main>
+
+<script>
+const MY_EMAIL = "Mr.QRZ6101@gmail.com";
+
+const copyButton = document.getElementById("copyEmail");
+const sendButton = document.getElementById("sendEmail");
+const message = document.getElementById("message");
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = text;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        const result = document.execCommand("copy");
+        input.remove();
+        return result;
+    }
+}
+
+copyButton.addEventListener("click", async () => {
+    const success = await copyText(MY_EMAIL);
+
+    message.textContent = success
+        ? "Email copied successfully."
+        : "Please copy the email manually.";
+
+    message.classList.add("show");
+    copyButton.textContent = success ? "COPIED!" : "COPY EMAIL";
+
+    setTimeout(() => {
+        copyButton.textContent = "COPY EMAIL";
+        message.classList.remove("show");
+    }, 2000);
+});
+
+sendButton.addEventListener("click", () => {
+    const subject = encodeURIComponent("Hello from NEXUS");
+
+    window.location.href =
+        "mailto:" + MY_EMAIL + "?subject=" + subject;
+});
+</script>
+
+</body>
+</html>
+
