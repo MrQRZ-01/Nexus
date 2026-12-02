@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -416,6 +415,141 @@
             color: rgba(220, 215, 235, 0.42);
         }
 
+
+        /* =========================
+           GITHUB PROFILE MODAL
+        ========================= */
+
+        .github-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 21;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.70);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .github-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .github-modal {
+            width: 100%;
+            max-width: 410px;
+            position: relative;
+            padding: 42px 30px 32px;
+            text-align: center;
+            border-radius: 24px;
+            border: 1px solid rgba(190, 202, 218, 0.22);
+            background: linear-gradient(
+                145deg,
+                rgba(43, 49, 59, 0.92),
+                rgba(12, 14, 19, 0.96)
+            );
+            box-shadow:
+                0 20px 80px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            transform: translateY(25px) scale(0.94);
+            transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .github-overlay.active .github-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .github-avatar {
+            display: block;
+            width: 94px;
+            height: 94px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(190, 202, 218, 0.65);
+            box-shadow: 0 0 28px rgba(190, 202, 218, 0.15);
+        }
+
+        .github-modal h2 {
+            margin-bottom: 7px;
+            color: #f0f2f5;
+            font-size: 23px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .github-username {
+            margin-bottom: 17px;
+            color: rgba(205, 215, 230, 0.62);
+            font-size: 13px;
+        }
+
+        .github-description {
+            margin-bottom: 25px;
+            color: rgba(225, 230, 240, 0.72);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .github-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .github-action {
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(190, 202, 218, 0.20);
+            font-size: 13px;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .github-profile-button {
+            color: #11151b;
+            background: linear-gradient(110deg, #e1e6ed, #aeb9c8);
+            border: none;
+        }
+
+        .github-profile-button:hover {
+            filter: brightness(1.12);
+            box-shadow: 0 0 22px rgba(190, 202, 218, 0.20);
+        }
+
+        .github-copy-button {
+            color: #e8edf5;
+            background: rgba(150, 165, 185, 0.13);
+        }
+
+        .github-copy-button:hover {
+            background: rgba(150, 165, 185, 0.25);
+            box-shadow: 0 0 20px rgba(190, 202, 218, 0.12);
+        }
+
+        .github-copy-message {
+            height: 16px;
+            margin-top: 12px;
+            color: #c9d8ed;
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .github-copy-message.show {
+            opacity: 1;
+        }
+
         /* Mobile */
 
         @media (max-width: 600px) {
@@ -477,6 +611,369 @@
                 max-width: 350px;
                 padding: 38px 22px 27px;
             }
+
+            .github-modal {
+                max-width: 350px;
+                padding: 38px 22px 27px;
+            }
+        }
+
+
+        /* =========================
+           RESUME PROFESSIONAL PROFILE MODAL
+           Editorial CV-inspired theme
+        ========================= */
+
+        .resume-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 22;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(8, 13, 22, 0.76);
+            backdrop-filter: blur(13px);
+            -webkit-backdrop-filter: blur(13px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .resume-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .resume-modal {
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            overflow: hidden;
+            padding: 38px 32px 30px;
+            text-align: left;
+            border-radius: 18px;
+            border: 1px solid rgba(201, 180, 132, 0.55);
+            background: linear-gradient(145deg, rgba(255, 254, 249, 0.99), rgba(239, 237, 228, 0.99));
+            box-shadow:
+                0 24px 90px rgba(0, 0, 0, 0.58),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            color: #202b3a;
+            transform: translateY(25px) scale(0.94);
+            transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .resume-modal::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #26384d, #b99a62, #26384d);
+        }
+
+        .resume-overlay.active .resume-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .resume-modal .close-modal {
+            background: rgba(38, 56, 77, 0.08);
+            color: #34445a;
+        }
+
+        .resume-modal .close-modal:hover {
+            background: rgba(38, 56, 77, 0.16);
+            color: #172436;
+        }
+
+        .resume-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            border: 1px solid rgba(185, 154, 98, 0.45);
+            background: #e9e5d9;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .resume-icon svg {
+            width: 29px;
+            height: 29px;
+            fill: none;
+            stroke: #34445a;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .resume-eyebrow {
+            margin-bottom: 8px;
+            color: #9a7a43;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        .resume-modal h2 {
+            margin-bottom: 13px;
+            color: #202b3a;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 25px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+
+        .resume-description {
+            margin-bottom: 22px;
+            color: #596372;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        .resume-divider {
+            height: 1px;
+            margin: 0 0 19px;
+            background: linear-gradient(90deg, rgba(185, 154, 98, 0.75), rgba(185, 154, 98, 0.08));
+        }
+
+        .resume-skills-label {
+            margin-bottom: 11px;
+            color: #34445a;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .resume-skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 8px;
+            margin: 0 0 25px;
+        }
+
+        .resume-skill {
+            padding: 8px 11px;
+            border-radius: 6px;
+            border: 1px solid rgba(52, 68, 90, 0.16);
+            background: rgba(52, 68, 90, 0.055);
+            color: #34445a;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .resume-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .resume-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 13px;
+            border-radius: 7px;
+            border: 1px solid rgba(38, 56, 77, 0.22);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .resume-view-button {
+            color: #fffdf7;
+            background: #26384d;
+            border-color: #26384d;
+        }
+
+        .resume-view-button:hover {
+            background: #354d68;
+            box-shadow: 0 7px 20px rgba(38, 56, 77, 0.18);
+        }
+
+        .resume-download-button {
+            color: #34445a;
+            background: transparent;
+        }
+
+        .resume-download-button:hover {
+            background: rgba(185, 154, 98, 0.12);
+            border-color: #b99a62;
+        }
+
+        /* =========================
+           DISCORD CONTACT MODAL
+        ========================= */
+
+        .discord-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 23;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(5, 8, 18, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .discord-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .discord-modal {
+            width: 100%;
+            max-width: 410px;
+            position: relative;
+            padding: 40px 30px 30px;
+            text-align: center;
+            border-radius: 22px;
+            border: 1px solid rgba(125, 145, 255, 0.28);
+            background: linear-gradient(145deg, rgba(35, 41, 69, 0.97), rgba(16, 19, 34, 0.98));
+            box-shadow:
+                0 22px 85px rgba(0, 0, 0, 0.68),
+                inset 0 1px 1px rgba(255, 255, 255, 0.10);
+            transform: translateY(25px) scale(0.94);
+            transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .discord-overlay.active .discord-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .discord-avatar-wrap {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid rgba(125, 145, 255, 0.65);
+            background: rgba(88, 101, 242, 0.16);
+            box-shadow: 0 0 30px rgba(88, 101, 242, 0.22);
+            overflow: hidden;
+        }
+
+        .discord-avatar {
+            width: 72%;
+            height: 72%;
+            object-fit: contain;
+        }
+
+        .discord-modal h2 {
+            margin-bottom: 7px;
+            color: #f3f4ff;
+            font-size: 23px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .discord-subtitle {
+            margin-bottom: 20px;
+            color: rgba(210, 216, 255, 0.62);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .discord-user-id {
+            padding: 14px 12px;
+            margin-bottom: 21px;
+            border-radius: 11px;
+            border: 1px solid rgba(170, 180, 255, 0.17);
+            background: rgba(255, 255, 255, 0.055);
+            color: #e4e7ff;
+            font-size: 14px;
+            letter-spacing: 0.4px;
+            overflow-wrap: anywhere;
+            user-select: text;
+        }
+
+        .discord-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .discord-action {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border-radius: 11px;
+            border: 1px solid rgba(170, 180, 255, 0.2);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .discord-copy-button {
+            color: #eef0ff;
+            background: rgba(115, 130, 255, 0.16);
+        }
+
+        .discord-copy-button:hover {
+            background: rgba(115, 130, 255, 0.28);
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.16);
+        }
+
+        .discord-profile-button {
+            color: #fff;
+            background: #5865f2;
+            border-color: #5865f2;
+        }
+
+        .discord-profile-button:hover {
+            background: #6b76ff;
+            box-shadow: 0 0 22px rgba(88, 101, 242, 0.28);
+        }
+
+        .discord-copy-message {
+            min-height: 16px;
+            margin-top: 12px;
+            color: #bfc7ff;
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .discord-copy-message.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .resume-modal {
+                max-width: 360px;
+                padding: 36px 23px 25px;
+            }
+
+            .discord-modal {
+                max-width: 350px;
+                padding: 36px 22px 26px;
+            }
         }
 
     </style>
@@ -531,8 +1028,8 @@
             <button
                 class="nav-button nav-button--github"
                 type="button"
+                id="githubButton"
                 aria-label="GitHub"
-                onclick="window.open('https://github.com/MrQRZ-01', '_blank', 'noopener,noreferrer')"
             >
                 <img
                     src="Assets/IMG_6fe6a0f1-5c10-452c-b111-042d007111ef-removebg-preview.png"
@@ -544,9 +1041,9 @@
 
             <button
                 class="nav-button nav-button--resume"
+                id="resumeButton"
                 type="button"
                 aria-label="Resume"
-                onclick="window.open('https://mrqrz-01.github.io/Resume/Asset/Resume.pdf', '_blank', 'noopener,noreferrer')"
             >
                 <img
                     src="Assets/IMG_2f2a3861-0c96-4c0e-a4e1-b316c691cf65-removebg-preview.png"
@@ -558,9 +1055,9 @@
 
             <button
                 class="nav-button nav-button--left"
+                id="discordButton"
                 type="button"
                 aria-label="Discord"
-                onclick="window.open('https://discord.com/users/1180407612823576617', '_blank', 'noopener,noreferrer')"
             >
                 <img
                     src="Assets/IMG_a0c033b3-e98e-469d-91c4-77e73788eeae-removebg-preview.png"
@@ -635,11 +1132,11 @@
             <!-- Text -->
 
             <h2 id="emailTitle">
-                
+
             </h2>
 
             <p class="email-description">
-                
+
             </p>
 
             <!-- Email Address -->
@@ -686,11 +1183,219 @@
             <!-- Footer -->
 
             <div class="email-footer">
-                
+
             </div>
 
         </div>
 
+    </div>
+
+
+    <!-- =========================
+         GITHUB PROFILE MODAL
+    ========================== -->
+
+    <div
+        class="github-overlay"
+        id="githubOverlay"
+        aria-hidden="true"
+    >
+        <div
+            class="github-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="githubTitle"
+        >
+            <button
+                class="close-modal"
+                id="closeGithub"
+                type="button"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+            <img
+                class="github-avatar"
+                src="https://github.com/MrQRZ-01.png"
+                alt="GitHub profile picture"
+            >
+
+            <h2 id="githubTitle">GitHub — Developer Profile</h2>
+            <p class="github-username" id="githubUsername">@MrQRZ-01</p>
+
+            <p class="github-description">
+                Programmer focused on C++, Lua, game development, and building
+                gameplay systems with Unreal Engine and O3DE.
+            </p>
+
+            <div class="github-actions">
+                <button
+                    class="github-action github-profile-button"
+                    id="viewGithubProfile"
+                    type="button"
+                >
+                    View GitHub Profile
+                </button>
+
+                <button
+                    class="github-action github-copy-button"
+                    id="copyGithubProfile"
+                    type="button"
+                >
+                    Copy Profile Link
+                </button>
+            </div>
+
+            <div
+                class="github-copy-message"
+                id="githubCopyMessage"
+                aria-live="polite"
+            >
+                Profile link copied successfully
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================
+         RESUME PROFESSIONAL PROFILE MODAL
+    ========================== -->
+
+    <div
+        class="resume-overlay"
+        id="resumeOverlay"
+        aria-hidden="true"
+    >
+        <div
+            class="resume-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resumeTitle"
+        >
+            <button
+                class="close-modal"
+                id="closeResume"
+                type="button"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+            <div class="resume-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/>
+                    <path d="M14 3.5v4h4M8.5 12h7M8.5 16h7"/>
+                </svg>
+            </div>
+
+            <p class="resume-eyebrow">Professional Profile</p>
+            <h2 id="resumeTitle">Resume</h2>
+
+            <p class="resume-description">
+                Programmer focused on desktop software and game development,
+                with experience building gameplay systems and working with
+                custom engine tools and user interfaces.
+            </p>
+
+            <div class="resume-divider"></div>
+            <p class="resume-skills-label">Core Skills</p>
+            <div class="resume-skills" aria-label="Core skills">
+                <span class="resume-skill">C++</span>
+                <span class="resume-skill">Lua</span>
+                <span class="resume-skill">Unreal Engine</span>
+                <span class="resume-skill">O3DE</span>
+            </div>
+
+            <div class="resume-actions">
+                <a
+                    class="resume-action resume-view-button"
+                    id="viewResume"
+                    href="https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View Resume
+                </a>
+
+                <a
+                    class="resume-action resume-download-button"
+                    id="downloadResume"
+                    href="https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
+                    download="Resume.pdf"
+                >
+                    Download Resume
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================
+         DISCORD CONTACT MODAL
+    ========================== -->
+
+    <div
+        class="discord-overlay"
+        id="discordOverlay"
+        aria-hidden="true"
+    >
+        <div
+            class="discord-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="discordTitle"
+        >
+            <button
+                class="close-modal"
+                id="closeDiscord"
+                type="button"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+            <div class="discord-avatar-wrap">
+                <img
+                    class="discord-avatar"
+                    src="Assets/IMG_a0c033b3-e98e-469d-91c4-77e73788eeae-removebg-preview.png"
+                    alt="Discord"
+                >
+            </div>
+
+            <h2 id="discordTitle">Discord — Let's Connect</h2>
+            <p class="discord-subtitle">YOU CAN FIND ME ON DISCORD</p>
+
+            <div class="discord-user-id" id="discordUserId">
+                1180407612823576617
+            </div>
+
+            <div class="discord-actions">
+                <button
+                    class="discord-action discord-copy-button"
+                    id="copyDiscordId"
+                    type="button"
+                >
+                    Copy User ID
+                </button>
+
+                <button
+                    class="discord-action discord-profile-button"
+                    id="openDiscordProfile"
+                    type="button"
+                >
+                    Open Discord Profile
+                </button>
+            </div>
+
+            <div
+                class="discord-copy-message"
+                id="discordCopyMessage"
+                aria-live="polite"
+            >
+                User ID copied successfully
+            </div>
+        </div>
     </div>
 
 
@@ -703,6 +1408,16 @@
         // Email configuration
 
         const MY_EMAIL = "Mr.QRZ6101@gmail.com";
+
+        // GitHub configuration
+
+        const GITHUB_USERNAME = "MrQRZ-01";
+        const GITHUB_PROFILE_URL = "https://github.com/" + GITHUB_USERNAME;
+
+        // Discord configuration
+
+        const DISCORD_USER_ID = "1180407612823576617";
+        const DISCORD_PROFILE_URL = "https://discord.com/users/" + DISCORD_USER_ID;
 
 
         // Elements
@@ -718,6 +1433,32 @@
         const sendEmail = document.getElementById("sendEmail");
 
         const copyMessage = document.getElementById("copyMessage");
+
+        // GitHub elements
+
+        const githubButton = document.getElementById("githubButton");
+        const githubOverlay = document.getElementById("githubOverlay");
+        const closeGithub = document.getElementById("closeGithub");
+        const viewGithubProfile = document.getElementById("viewGithubProfile");
+        const copyGithubProfile = document.getElementById("copyGithubProfile");
+
+        // Resume elements
+
+        const resumeButton = document.getElementById("resumeButton");
+        const resumeOverlay = document.getElementById("resumeOverlay");
+        const closeResume = document.getElementById("closeResume");
+
+        // Discord elements
+
+        const discordButton = document.getElementById("discordButton");
+        const discordOverlay = document.getElementById("discordOverlay");
+        const closeDiscord = document.getElementById("closeDiscord");
+        const copyDiscordId = document.getElementById("copyDiscordId");
+        const openDiscordProfile = document.getElementById("openDiscordProfile");
+        const discordCopyMessage = document.getElementById("discordCopyMessage");
+        const githubCopyMessage = document.getElementById("githubCopyMessage");
+
+        document.getElementById("discordUserId").textContent = DISCORD_USER_ID;
 
 
         // Display email address
@@ -862,6 +1603,185 @@
             window.location.href =
                 "mailto:" + MY_EMAIL + "?subject=" + subject;
 
+        });
+
+        // Open GitHub profile modal
+
+        function openGithubModal() {
+            githubOverlay.classList.add("active");
+            githubOverlay.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeGithub.focus();
+        }
+
+        // Close GitHub profile modal
+
+        function closeGithubModal() {
+            githubOverlay.classList.remove("active");
+            githubOverlay.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            githubCopyMessage.classList.remove("show");
+            githubButton.focus();
+        }
+
+        githubButton.addEventListener("click", openGithubModal);
+
+        closeGithub.addEventListener("click", closeGithubModal);
+
+        githubOverlay.addEventListener("click", function(event) {
+            if (event.target === githubOverlay) {
+                closeGithubModal();
+            }
+        });
+
+        // View GitHub profile
+
+        viewGithubProfile.addEventListener("click", function() {
+            window.open(GITHUB_PROFILE_URL, "_blank", "noopener,noreferrer");
+        });
+
+        // Copy GitHub profile link
+
+        copyGithubProfile.addEventListener("click", async function() {
+            try {
+                await navigator.clipboard.writeText(GITHUB_PROFILE_URL);
+                githubCopyMessage.textContent = "Profile link copied successfully";
+                githubCopyMessage.classList.add("show");
+                copyGithubProfile.textContent = "Copied!";
+
+                setTimeout(function() {
+                    copyGithubProfile.textContent = "Copy Profile Link";
+                }, 1800);
+
+            } catch (error) {
+                // Fallback for browsers without Clipboard API access
+
+                const temporaryInput = document.createElement("textarea");
+                temporaryInput.value = GITHUB_PROFILE_URL;
+                temporaryInput.style.position = "fixed";
+                temporaryInput.style.opacity = "0";
+                document.body.appendChild(temporaryInput);
+                temporaryInput.select();
+
+                const successful = document.execCommand("copy");
+                temporaryInput.remove();
+
+                githubCopyMessage.textContent = successful
+                    ? "Profile link copied successfully"
+                    : "Please copy the profile link manually";
+
+                githubCopyMessage.classList.add("show");
+            }
+        });
+
+        // Open Resume profile modal
+
+        function openResumeModal() {
+            resumeOverlay.classList.add("active");
+            resumeOverlay.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeResume.focus();
+        }
+
+        // Close Resume profile modal
+
+        function closeResumeModal() {
+            resumeOverlay.classList.remove("active");
+            resumeOverlay.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            resumeButton.focus();
+        }
+
+        resumeButton.addEventListener("click", openResumeModal);
+
+        closeResume.addEventListener("click", closeResumeModal);
+
+        resumeOverlay.addEventListener("click", function(event) {
+            if (event.target === resumeOverlay) {
+                closeResumeModal();
+            }
+        });
+
+        // Open Discord contact modal
+
+        function openDiscordModal() {
+            discordOverlay.classList.add("active");
+            discordOverlay.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            closeDiscord.focus();
+        }
+
+        // Close Discord contact modal
+
+        function closeDiscordModal() {
+            discordOverlay.classList.remove("active");
+            discordOverlay.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            discordCopyMessage.classList.remove("show");
+            discordButton.focus();
+        }
+
+        discordButton.addEventListener("click", openDiscordModal);
+
+        closeDiscord.addEventListener("click", closeDiscordModal);
+
+        discordOverlay.addEventListener("click", function(event) {
+            if (event.target === discordOverlay) {
+                closeDiscordModal();
+            }
+        });
+
+        // Copy Discord User ID
+
+        copyDiscordId.addEventListener("click", async function() {
+            try {
+                await navigator.clipboard.writeText(DISCORD_USER_ID);
+                discordCopyMessage.textContent = "User ID copied successfully";
+                discordCopyMessage.classList.add("show");
+                copyDiscordId.textContent = "Copied!";
+
+                setTimeout(function() {
+                    copyDiscordId.textContent = "Copy User ID";
+                }, 1800);
+            } catch (error) {
+                const temporaryInput = document.createElement("textarea");
+                temporaryInput.value = DISCORD_USER_ID;
+                temporaryInput.style.position = "fixed";
+                temporaryInput.style.opacity = "0";
+                document.body.appendChild(temporaryInput);
+                temporaryInput.select();
+
+                const successful = document.execCommand("copy");
+                temporaryInput.remove();
+
+                discordCopyMessage.textContent = successful
+                    ? "User ID copied successfully"
+                    : "Please copy the User ID manually";
+
+                discordCopyMessage.classList.add("show");
+            }
+        });
+
+        // Open Discord profile
+
+        openDiscordProfile.addEventListener("click", function() {
+            window.open(DISCORD_PROFILE_URL, "_blank", "noopener,noreferrer");
+        });
+
+        // Close the active modal with Escape
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                if (emailOverlay.classList.contains("active")) {
+                    closeEmailModal();
+                } else if (githubOverlay.classList.contains("active")) {
+                    closeGithubModal();
+                } else if (resumeOverlay.classList.contains("active")) {
+                    closeResumeModal();
+                } else if (discordOverlay.classList.contains("active")) {
+                    closeDiscordModal();
+                }
+            }
         });
 
     </script>
