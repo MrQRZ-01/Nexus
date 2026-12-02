@@ -34,13 +34,25 @@ html, body {
     min-height: 100%;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
     background:
         radial-gradient(ellipse at 15% 25%, rgba(237,23,69,.13), transparent 35%),
         radial-gradient(ellipse at 85% 75%, rgba(56,220,203,.10), transparent 35%),
         radial-gradient(ellipse at 50% 50%, #111317 0%, #08090B 70%);
+
+    background-attachment: fixed;
+
     color: var(--white);
     font-family: "Segoe UI", Arial, sans-serif;
 }
@@ -52,9 +64,11 @@ body {
     inset: 0;
     pointer-events: none;
     opacity: .16;
+
     background-image:
         linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+
     background-size: 55px 55px;
     mask-image: radial-gradient(ellipse at center, black 15%, transparent 85%);
 }
@@ -194,13 +208,16 @@ body {
 .topbar {
     position: relative;
     z-index: 10;
-    height: 76px;
+    min-height: 76px;
     width: 100%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 35px;
     border-bottom: 1px solid var(--border);
+
     background: rgba(8,9,11,.72);
     backdrop-filter: blur(18px);
 }
@@ -249,15 +266,20 @@ body {
 .nav-button {
     width: 50px;
     height: 50px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border: 1px solid rgba(255,255,255,.09);
     border-radius: 11px;
+
     background: rgba(255,255,255,.045);
     color: var(--gray);
+
     cursor: pointer;
     position: relative;
+
     transition:
         transform .3s var(--ease),
         background .3s var(--ease),
@@ -295,20 +317,26 @@ body {
 
 .nav-button::after {
     content: attr(data-tooltip);
+
     position: absolute;
     top: 61px;
     left: 50%;
+
     transform: translate(-50%, -5px);
+
     padding: 6px 10px;
     background: #17191E;
     border: 1px solid var(--border);
     border-radius: 5px;
+
     color: var(--gray-light);
     font-size: 10px;
     letter-spacing: 1px;
     white-space: nowrap;
+
     opacity: 0;
     visibility: hidden;
+
     transition: .25s var(--ease);
     pointer-events: none;
 }
@@ -328,10 +356,12 @@ body {
 
 .system-status {
     min-width: 150px;
+
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 9px;
+
     color: var(--cyan);
     font-family: monospace;
     font-size: 11px;
@@ -347,53 +377,64 @@ body {
     animation: pulse 2s infinite;
 }
 
-/* MAIN PANEL */
+/* MAIN CONTENT */
 
 .workspace-area {
     position: relative;
     z-index: 2;
-    height: calc(100vh - 124px);
+
+    width: 100%;
+    flex: 1;
+
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 35px;
+    align-items: flex-start;
+
+    padding: 45px 35px 55px;
 }
+
+/*
+   The central panel no longer looks like a window.
+   It has no border, background, shadow or fixed height.
+*/
 
 .central-panel {
     width: min(1050px, 100%);
-    height: min(610px, 100%);
+    height: auto;
+    min-height: 0;
+
     position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.10);
-    border-radius: 13px;
-    background:
-        linear-gradient(145deg, rgba(255,255,255,.025), transparent 40%),
-        rgba(12,14,18,.78);
-    backdrop-filter: blur(20px);
-    box-shadow:
-        0 25px 100px rgba(0,0,0,.35),
-        inset 0 1px rgba(255,255,255,.035);
+    overflow: visible;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    box-shadow: none;
+    backdrop-filter: none;
 }
 
+/* Remove the decorative line from the old panel */
+
 .central-panel::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8%;
-    width: 84%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--red), var(--cyan), transparent);
-    opacity: .65;
-    z-index: 2;
+    display: none;
 }
+
+/* PAGE CONTENT */
 
 .panel-content {
     width: 100%;
-    height: 100%;
-    overflow: hidden;
+    height: auto;
+    min-height: 0;
+
+    overflow: visible;
+
     opacity: 1;
     transform: translateY(0);
-    transition: opacity .25s ease, transform .25s ease;
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease;
 }
 
 .panel-content.loading {
@@ -401,13 +442,22 @@ body {
     transform: translateY(8px);
 }
 
+/* IFRAME */
+
 .panel-content iframe {
     width: 100%;
-    height: 100%;
-    border: none;
+    height: 300px;
+
     display: block;
+
+    border: none;
+    outline: none;
+
     background: transparent;
+    overflow: hidden;
 }
+
+/* ERROR */
 
 .panel-error {
     color: var(--red-light);
@@ -422,18 +472,22 @@ body {
 .bottom-bar {
     position: relative;
     z-index: 10;
-    height: 48px;
-    position: fixed;
-    bottom: 0;
-    left: 0;
+
+    min-height: 48px;
     width: 100%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    margin-top: auto;
     padding: 0 35px;
+
     border-top: 1px solid var(--border);
+
     background: rgba(8,9,11,.75);
     backdrop-filter: blur(18px);
+
     color: var(--muted);
     font-family: monospace;
     font-size: 10px;
@@ -467,6 +521,7 @@ body {
         opacity: 0;
         transform: translateY(12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -484,6 +539,7 @@ body {
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
+
     .topbar {
         padding: 0 20px;
     }
@@ -508,17 +564,19 @@ body {
     }
 
     .workspace-area {
-        padding: 25px;
+        padding: 35px 25px 45px;
     }
 }
 
 @media (max-width: 650px) {
+
     .topbar {
-        height: auto;
         min-height: 75px;
+
         flex-wrap: wrap;
         justify-content: center;
         gap: 12px;
+
         padding: 12px;
     }
 
@@ -542,12 +600,7 @@ body {
     }
 
     .workspace-area {
-        height: calc(100vh - 123px);
-        padding: 15px;
-    }
-
-    .central-panel {
-        height: 100%;
+        padding: 30px 15px 40px;
     }
 
     .bottom-bar {
@@ -561,6 +614,7 @@ body {
 }
 
 @media (max-width: 390px) {
+
     .navigation {
         gap: 6px;
     }
@@ -581,6 +635,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *, *::before, *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
@@ -632,6 +687,7 @@ body {
     <nav class="navigation">
 
         <!-- PROFILE -->
+
         <button class="nav-button"
                 data-page="profile"
                 data-tooltip="PROFILE"
@@ -645,6 +701,7 @@ body {
         </button>
 
         <!-- EMAIL -->
+
         <button class="nav-button"
                 data-page="email"
                 data-tooltip="EMAIL"
@@ -658,6 +715,7 @@ body {
         </button>
 
         <!-- TELEGRAM -->
+
         <button class="nav-button"
                 data-page="telegram"
                 data-tooltip="TELEGRAM"
@@ -671,6 +729,7 @@ body {
         </button>
 
         <!-- DISCORD -->
+
         <button class="nav-button"
                 data-page="discord"
                 data-tooltip="DISCORD"
@@ -688,6 +747,7 @@ body {
         </button>
 
         <!-- GITHUB -->
+
         <button class="nav-button"
                 data-page="github"
                 data-tooltip="GITHUB"
@@ -701,6 +761,7 @@ body {
         </button>
 
         <!-- RESUME -->
+
         <button class="nav-button"
                 data-page="resume"
                 data-tooltip="RESUME"
@@ -716,6 +777,7 @@ body {
         </button>
 
         <!-- TERMINAL -->
+
         <button class="nav-button"
                 data-page="terminal"
                 data-tooltip="TERMINAL"
@@ -739,7 +801,7 @@ body {
 </header>
 
 
-<!-- MAIN PANEL -->
+<!-- MAIN CONTENT -->
 
 <main class="workspace-area">
 
@@ -801,13 +863,14 @@ const pages = {
     email: "Files/Email.html",
     telegram: "Files/Telegram.html",
     discord: "Files/Discord.html",
-    github: "Files/Github.html",
-    resume: "Files/Resume.html"
+    github: "Files/GitHub.html",
+    resume: "Files/Resume.html",
+    terminal: "Files/Terminal.html"
 
 };
 
 
-/* CENTRAL PANEL LOADER */
+/* CENTRAL CONTENT LOADER */
 
 const panelContent = document.getElementById("panelContent");
 
@@ -817,11 +880,59 @@ let currentPage = null;
 let currentFrame = null;
 
 
+/* AUTO RESIZE IFRAME */
+
+function resizeFrame(frame) {
+
+    try {
+
+        const frameDocument = frame.contentDocument;
+
+        if (!frameDocument) return;
+
+        const frameBody = frameDocument.body;
+        const frameHTML = frameDocument.documentElement;
+
+        /*
+          Make the separate page blend into NEXUS.
+          Remove its independent background and viewport height.
+        */
+
+        frameBody.style.background = "transparent";
+        frameBody.style.minHeight = "0";
+        frameBody.style.height = "auto";
+
+        frameHTML.style.background = "transparent";
+        frameHTML.style.height = "auto";
+
+        /*
+          Measure the actual content height.
+        */
+
+        const contentHeight = Math.max(
+            frameBody.scrollHeight,
+            frameBody.offsetHeight,
+            frameHTML.scrollHeight,
+            frameHTML.offsetHeight
+        );
+
+        frame.style.height = contentHeight + "px";
+
+    } catch (error) {
+
+        console.warn("Could not resize page:", error);
+
+    }
+
+}
+
+
+/* LOAD PAGE */
+
 function loadPage(pageName) {
 
     const filePath = pages[pageName];
 
-    // Terminal currently has no assigned file.
     if (!filePath) {
         return;
     }
@@ -850,6 +961,7 @@ function loadPage(pageName) {
     const frame = document.createElement("iframe");
 
     frame.title = pageName;
+    frame.setAttribute("scrolling", "no");
 
     currentFrame = frame;
 
@@ -857,7 +969,59 @@ function loadPage(pageName) {
 
         if (currentFrame !== frame) return;
 
-        panelContent.classList.remove("loading");
+        // Resize after the page loads.
+        resizeFrame(frame);
+
+        // Wait for fonts and layout to settle.
+        requestAnimationFrame(() => {
+
+            if (currentFrame !== frame) return;
+
+            resizeFrame(frame);
+
+            panelContent.classList.remove("loading");
+
+        });
+
+        /*
+          Watch for content changes inside the iframe.
+          This helps pages that change size after loading.
+        */
+
+        try {
+
+            const observer = new MutationObserver(() => {
+
+                if (currentFrame !== frame) return;
+
+                resizeFrame(frame);
+
+            });
+
+            observer.observe(frame.contentDocument.body, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                characterData: true
+            });
+
+        } catch (error) {
+
+            console.warn("Resize observer unavailable:", error);
+
+        }
+
+        /*
+          Recheck after images and fonts finish loading.
+        */
+
+        setTimeout(() => {
+            if (currentFrame === frame) resizeFrame(frame);
+        }, 300);
+
+        setTimeout(() => {
+            if (currentFrame === frame) resizeFrame(frame);
+        }, 1000);
 
     };
 
@@ -877,7 +1041,7 @@ function loadPage(pageName) {
 
     };
 
-    // Load local HTML file directly.
+    // Load local HTML file.
     frame.src = filePath;
 
     // Replace previous page.
@@ -897,6 +1061,17 @@ navigationButtons.forEach(button => {
         loadPage(pageName);
 
     });
+
+});
+
+
+/* WINDOW RESIZE */
+
+window.addEventListener("resize", () => {
+
+    if (currentFrame) {
+        resizeFrame(currentFrame);
+    }
 
 });
 
