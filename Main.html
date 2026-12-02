@@ -1,4 +1,4 @@
-
+   
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,30 +11,30 @@
 <style>
 
 /* =========================================
-   COLOR SYSTEM
+   NEXUS COLOR SYSTEM
 ========================================= */
 
 :root {
-    --bg: #050505;
+    --bg: #08090B;
 
-    --red: #FF1744;
-    --red-light: #FF526F;
-    --red-dark: #9D0927;
+    --red: #D7264D;
+    --red-light: #F04465;
+    --red-dark: #76152D;
 
-    --cyan: #19E6D2;
-    --cyan-light: #8FFFF4;
-    --cyan-dark: #087F79;
+    --cyan: #38D6C5;
+    --cyan-light: #91F0E5;
+    --cyan-dark: #167F77;
 
-    --gray: #858B94;
-    --gray-light: #C0C4CA;
-    --gray-dark: #444950;
+    --gray: #858991;
+    --gray-light: #C4C7CC;
+    --gray-dark: #393D43;
 
-    --silver: #D0D3D8;
-    --muted: #777D86;
+    --white: #E8E9EB;
+    --muted: #777C85;
 
-    --panel: rgba(15, 15, 17, .94);
-    --border: rgba(255, 255, 255, .12);
-    --glass: rgba(10, 10, 12, .88);
+    --panel: rgba(17, 18, 21, .94);
+    --border: rgba(210, 215, 225, .13);
+    --glass: rgba(12, 13, 16, .91);
 }
 
 * {
@@ -47,7 +47,7 @@ body {
     height: 100vh;
     overflow: hidden;
     background: var(--bg);
-    color: #F1F1F1;
+    color: var(--white);
     font-family: 'Space Grotesk', sans-serif;
     user-select: none;
 }
@@ -62,37 +62,37 @@ body {
 
     background:
         radial-gradient(
-            ellipse at 18% 25%,
-            rgba(255, 23, 68, .10),
-            transparent 40%
+            ellipse at 15% 28%,
+            rgba(215, 38, 77, .12),
+            transparent 43%
         ),
         radial-gradient(
-            ellipse at 80% 75%,
-            rgba(25, 230, 210, .09),
+            ellipse at 82% 72%,
+            rgba(56, 214, 197, .085),
             transparent 43%
         ),
         radial-gradient(
             ellipse at 50% 50%,
-            rgba(100, 100, 110, .035),
+            rgba(120, 125, 135, .035),
             transparent 65%
         ),
-        #050505;
+        #08090B;
 }
 
 .desktop::before {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: .10;
+    opacity: .09;
 
     background-image:
         linear-gradient(
-            rgba(255,255,255,.12) 1px,
+            rgba(190, 195, 205, .13) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(255,255,255,.12) 1px,
+            rgba(190, 195, 205, .13) 1px,
             transparent 1px
         );
 
@@ -116,7 +116,7 @@ body {
         radial-gradient(
             ellipse at center,
             transparent 35%,
-            rgba(0,0,0,.8)
+            rgba(0,0,0,.72)
         );
 }
 
@@ -135,13 +135,11 @@ body {
     align-items: center;
     justify-content: space-between;
 
-    background: rgba(5, 5, 6, .94);
+    background: rgba(8, 9, 11, .96);
 
-    border-bottom:
-        1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid var(--border);
 
     backdrop-filter: blur(20px);
-
     z-index: 100;
 }
 
@@ -167,7 +165,7 @@ body {
     gap: 20px;
 
     font: 10px 'JetBrains Mono', monospace;
-    color: var(--silver);
+    color: var(--gray-light);
 }
 
 .online {
@@ -186,9 +184,7 @@ body {
 
     margin-right: 7px;
 
-    box-shadow:
-        0 0 8px var(--cyan),
-        0 0 18px rgba(25,230,210,.5);
+    box-shadow: 0 0 10px rgba(56,214,197,.65);
 }
 
 /* =========================================
@@ -210,17 +206,16 @@ body {
     gap: 9px;
     padding: 9px 16px;
 
-    background: rgba(12, 12, 14, .92);
+    background: rgba(17, 18, 21, .94);
 
-    border:
-        1px solid rgba(255,255,255,.13);
+    border: 1px solid rgba(200,205,215,.15);
 
     border-radius: 15px;
 
     backdrop-filter: blur(25px);
 
     box-shadow:
-        0 15px 50px rgba(0,0,0,.7),
+        0 15px 50px rgba(0,0,0,.55),
         inset 0 1px rgba(255,255,255,.035);
 
     z-index: 20;
@@ -234,8 +229,8 @@ body {
     align-items: center;
 
     gap: 6px;
-
     cursor: pointer;
+
     padding: 7px 4px;
 
     border: 1px solid transparent;
@@ -244,20 +239,19 @@ body {
     transition: .25s;
 }
 
-/* DEFAULT ICON */
+/* ICON BOX */
 
 .icon-box {
     width: 39px;
     height: 39px;
 
-    border:
-        1px solid rgba(255,255,255,.12);
+    border: 1px solid rgba(190,195,205,.14);
 
     background:
         linear-gradient(
             145deg,
-            #242428,
-            #101012
+            #292B30,
+            #151619
         );
 
     border-radius: 11px;
@@ -266,8 +260,7 @@ body {
     align-items: center;
     justify-content: center;
 
-    box-shadow:
-        0 8px 20px rgba(0,0,0,.6);
+    box-shadow: 0 8px 20px rgba(0,0,0,.4);
 
     transition: .25s;
 }
@@ -283,30 +276,30 @@ body {
     transition: .25s;
 }
 
-/* INDIVIDUAL ICON COLORS */
+/* ICON COLOR DETAILS */
 
 .desktop-icon:nth-child(1) .icon-box svg {
     stroke: var(--cyan);
 }
 
 .desktop-icon:nth-child(2) .icon-box svg {
-    stroke: var(--red);
-}
-
-.desktop-icon:nth-child(3) .icon-box svg {
-    stroke: var(--cyan);
-}
-
-.desktop-icon:nth-child(4) .icon-box svg {
     stroke: var(--red-light);
 }
 
-.desktop-icon:nth-child(5) .icon-box svg {
+.desktop-icon:nth-child(3) .icon-box svg {
+    stroke: var(--gray-light);
+}
+
+.desktop-icon:nth-child(4) .icon-box svg {
     stroke: var(--cyan-light);
 }
 
+.desktop-icon:nth-child(5) .icon-box svg {
+    stroke: var(--red-light);
+}
+
 .desktop-icon:nth-child(6) .icon-box svg {
-    stroke: var(--red);
+    stroke: var(--cyan);
 }
 
 /* HOVER */
@@ -321,48 +314,47 @@ body {
     transform: translateY(-3px);
 
     box-shadow:
-        0 0 15px rgba(25,230,210,.18);
+        0 0 18px rgba(56,214,197,.16);
 }
 
 .desktop-icon:nth-child(even):hover .icon-box {
     border-color: var(--red);
 
     box-shadow:
-        0 0 15px rgba(255,23,68,.2);
+        0 0 18px rgba(215,38,77,.18);
 }
 
 /* SELECTED */
 
 .desktop-icon.selected {
-    background: rgba(133,139,148,.15);
+    background: rgba(133,137,145,.13);
 
-    border-color:
-        rgba(133,139,148,.45);
+    border-color: rgba(133,137,145,.4);
 }
 
 .desktop-icon.selected .icon-box {
     background:
         linear-gradient(
             145deg,
-            #555B64,
-            #292D33
+            #555A63,
+            #30343B
         );
 
     border-color: var(--gray);
 
     box-shadow:
-        0 0 15px rgba(133,139,148,.18);
+        0 0 14px rgba(133,137,145,.16);
 
     transform: translateY(-2px);
 }
 
 .desktop-icon.selected .icon-box svg {
-    stroke: var(--gray-light);
+    stroke: #E1E3E6;
 }
 
 .desktop-icon span {
     font-size: 9px;
-    color: #D0D0D0;
+    color: #D0D1D4;
     text-align: center;
     text-shadow: 0 2px 8px black;
 }
@@ -376,13 +368,12 @@ body {
 
     background: var(--panel);
 
-    border:
-        1px solid rgba(255,255,255,.13);
+    border: 1px solid var(--border);
 
     backdrop-filter: blur(25px);
 
     box-shadow:
-        0 25px 80px rgba(0,0,0,.8),
+        0 25px 80px rgba(0,0,0,.55),
         inset 0 1px rgba(255,255,255,.035);
 
     border-radius: 10px;
@@ -418,8 +409,7 @@ body {
 
     background: rgba(255,255,255,.035);
 
-    border-bottom:
-        1px solid rgba(255,255,255,.10);
+    border-bottom: 1px solid rgba(200,205,215,.11);
 
     cursor: grab;
 }
@@ -430,7 +420,7 @@ body {
 
 .window-title {
     font: 10px 'JetBrains Mono', monospace;
-    color: var(--silver);
+    color: var(--gray-light);
     letter-spacing: 1px;
 }
 
@@ -444,10 +434,9 @@ body {
     height: 8px;
 
     border-radius: 50%;
-
     background: var(--gray);
-    cursor: pointer;
 
+    cursor: pointer;
     transition: .2s;
 }
 
@@ -455,11 +444,9 @@ body {
     transform: scale(1.35);
 }
 
-/* WINDOW CONTROL COLORS */
-
 .control.close {
     background: var(--red);
-    box-shadow: 0 0 7px rgba(255,23,68,.35);
+    box-shadow: 0 0 7px rgba(215,38,77,.35);
 }
 
 .control.minimize {
@@ -468,7 +455,7 @@ body {
 
 .control.maximize {
     background: var(--cyan);
-    box-shadow: 0 0 7px rgba(25,230,210,.35);
+    box-shadow: 0 0 7px rgba(56,214,197,.3);
 }
 
 /* =========================================
@@ -495,7 +482,7 @@ body {
     overflow: hidden;
 
     border-radius: 5px;
-    background: #171719;
+    background: #17181B;
 }
 
 .profile-photo img {
@@ -512,7 +499,7 @@ body {
     background:
         linear-gradient(
             transparent 65%,
-            rgba(0,0,0,.8)
+            rgba(0,0,0,.7)
         );
 }
 
@@ -552,7 +539,7 @@ body {
     font: 11px 'JetBrains Mono', monospace;
     line-height: 2;
 
-    color: #A7A7AC;
+    color: #A7A9AE;
 }
 
 .terminal-content .prompt {
@@ -625,10 +612,9 @@ body {
     width: 100%;
     height: 58px;
 
-    background: rgba(5,5,6,.96);
+    background: rgba(8,9,11,.97);
 
-    border-top:
-        1px solid rgba(255,255,255,.12);
+    border-top: 1px solid var(--border);
 
     backdrop-filter: blur(25px);
 
@@ -653,15 +639,13 @@ body {
     width: 36px;
     height: 36px;
 
-    border:
-        1px solid rgba(255,23,68,.5);
+    border: 1px solid rgba(215,38,77,.45);
 
-    background:
-        rgba(255,23,68,.10);
+    background: rgba(215,38,77,.09);
 
     border-radius: 9px;
 
-    color: var(--red);
+    color: var(--red-light);
 
     font-weight: 700;
 
@@ -670,15 +654,14 @@ body {
     justify-content: center;
 
     cursor: pointer;
-
     transition: .25s;
 }
 
 .start-button:hover {
-    background: rgba(255,23,68,.2);
+    background: rgba(215,38,77,.19);
 
     box-shadow:
-        0 0 15px rgba(255,23,68,.2);
+        0 0 15px rgba(215,38,77,.2);
 }
 
 /* TASK ITEMS */
@@ -702,17 +685,16 @@ body {
 }
 
 .task-item:hover {
-    background: rgba(25,230,210,.07);
+    background: rgba(56,214,197,.07);
     color: var(--cyan);
 }
 
 .task-item.active {
-    background: rgba(133,139,148,.15);
+    background: rgba(133,137,145,.13);
 
     color: var(--gray-light);
 
-    border:
-        1px solid rgba(133,139,148,.22);
+    border: 1px solid rgba(133,137,145,.23);
 }
 
 .task-right {
@@ -722,7 +704,7 @@ body {
 
     font: 10px 'JetBrains Mono', monospace;
 
-    color: var(--silver);
+    color: var(--gray-light);
 }
 
 .task-right span {
@@ -743,7 +725,7 @@ body {
     bottom: 90px;
     right: 35px;
 
-    color: rgba(190,190,195,.32);
+    color: rgba(190,195,205,.3);
 
     font: 9px 'JetBrains Mono', monospace;
 
@@ -919,11 +901,8 @@ body {
             <div class="icon-box">
 
                 <svg viewBox="0 0 24 24">
-
                     <circle cx="12" cy="8" r="4"/>
-
                     <path d="M4 21c0-4 3-7 8-7s8 3 8 7"/>
-
                 </svg>
 
             </div>
@@ -1501,3 +1480,4 @@ document.querySelector(".start-button").addEventListener("click", () => {
 
 </body>
 </html>
+ 
