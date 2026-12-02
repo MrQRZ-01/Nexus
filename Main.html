@@ -87,24 +87,13 @@ body {
     z-index: 0;
 
     background-image:
-        linear-gradient(
-            rgba(255,255,255,.045) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(255,255,255,.045) 1px,
-            transparent 1px
-        );
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
 
     background-size: 55px 55px;
 
     mask-image:
-        radial-gradient(
-            ellipse at center,
-            black 15%,
-            transparent 85%
-        );
+        radial-gradient(ellipse at center, black 15%, transparent 85%);
 }
 
 .architecture {
@@ -160,16 +149,12 @@ body {
     height: 5px;
     border-radius: 50%;
     background: var(--red);
-    box-shadow:
-        0 0 15px var(--red),
-        0 0 35px var(--red);
+    box-shadow: 0 0 15px var(--red), 0 0 35px var(--red);
 }
 
 .glow-point.cyan {
     background: var(--cyan);
-    box-shadow:
-        0 0 15px var(--cyan),
-        0 0 35px var(--cyan);
+    box-shadow: 0 0 15px var(--cyan), 0 0 35px var(--cyan);
 }
 
 .point-one { top: 20%; left: 17%; }
@@ -196,12 +181,12 @@ body {
 }
 
 /* =========================================
-   IDEA 1 - HUD CORNERS
+   HUD CORNERS
 ========================================= */
 
 .hud-corners {
     position: fixed;
-    inset: 95px 24px 62px;
+    inset: 95px 24px 30px;
     pointer-events: none;
     z-index: 1;
 }
@@ -280,7 +265,7 @@ body {
 }
 
 /* =========================================
-   NEW IDEA - NEXUS ENERGY CORE
+   NEXUS ENERGY CORE
 ========================================= */
 
 .energy-core {
@@ -296,21 +281,15 @@ body {
     pointer-events: none;
 
     opacity: .62;
-
     perspective: 900px;
 
-    filter:
-        drop-shadow(0 0 25px rgba(237,23,69,.08));
+    filter: drop-shadow(0 0 25px rgba(237,23,69,.08));
 }
-
-/* Main ambient glow */
 
 .energy-core::before {
     content: "";
-
     position: absolute;
     inset: 10%;
-
     border-radius: 50%;
 
     background:
@@ -322,11 +301,8 @@ body {
         );
 
     filter: blur(25px);
-
     animation: coreGlow 5s ease-in-out infinite;
 }
-
-/* Outer circular frame */
 
 .core-frame {
     position: absolute;
@@ -342,81 +318,50 @@ body {
         inset 0 0 20px rgba(56,220,203,.04);
 }
 
-/* Orbital rings */
-
 .core-ring {
     position: absolute;
-
     border-radius: 50%;
-
     border: 1px solid rgba(56,220,203,.45);
-
     transform-style: preserve-3d;
-
-    box-shadow:
-        0 0 12px rgba(56,220,203,.06);
+    box-shadow: 0 0 12px rgba(56,220,203,.06);
 }
-
-/* First orbit */
 
 .core-ring.ring-one {
     inset: 14% 2%;
-
     border-top-color: var(--cyan);
     border-bottom-color: rgba(237,23,69,.55);
-
     transform: rotateX(68deg) rotateZ(0deg);
-
     animation: coreOrbitOne 14s linear infinite;
 }
 
-/* Second orbit */
-
 .core-ring.ring-two {
     inset: 2% 14%;
-
     border-left-color: var(--red-light);
     border-right-color: var(--cyan);
-
     transform: rotateY(68deg) rotateZ(25deg);
-
     animation: coreOrbitTwo 11s linear infinite;
 }
 
-/* Third orbit */
-
 .core-ring.ring-three {
     inset: 19% 7%;
-
     border-color: rgba(237,23,69,.45);
     border-top-color: var(--red-light);
-
     transform: rotateX(75deg) rotateZ(55deg);
-
     animation: coreOrbitThree 18s linear infinite;
 }
 
-/* Fourth orbit */
-
 .core-ring.ring-four {
     inset: 7% 19%;
-
     border-color: rgba(56,220,203,.25);
     border-bottom-color: var(--cyan);
-
     transform: rotateY(75deg) rotateZ(-35deg);
-
     animation: coreOrbitFour 16s linear infinite;
 }
 
-/* Central energy sphere */
-
 .core-center {
     position: absolute;
-
     width: 24%;
     height: 24%;
-
     top: 38%;
     left: 38%;
 
@@ -441,35 +386,24 @@ body {
     animation: centerPulse 4s ease-in-out infinite;
 }
 
-/* Inner cyan light */
-
 .core-center::before {
     content: "";
-
     position: absolute;
-
     width: 35%;
     height: 35%;
-
     top: 10%;
     left: 15%;
 
     border-radius: 50%;
-
     background: rgba(56,220,203,.85);
 
     filter: blur(7px);
-
     box-shadow: 0 0 20px var(--cyan);
 }
 
-/* Center inner ring */
-
 .core-center::after {
     content: "";
-
     position: absolute;
-
     inset: -20%;
 
     border: 1px solid rgba(56,220,203,.45);
@@ -478,14 +412,10 @@ body {
     animation: innerRing 5s ease-in-out infinite;
 }
 
-/* Small energy nodes */
-
 .core-node {
     position: absolute;
-
     width: 7px;
     height: 7px;
-
     border-radius: 50%;
 
     background: var(--cyan);
@@ -505,7 +435,6 @@ body {
 .core-node.node-two {
     top: 48%;
     right: 12%;
-
     background: var(--red-light);
 
     box-shadow:
@@ -518,14 +447,12 @@ body {
 .core-node.node-three {
     bottom: 18%;
     left: 28%;
-
     animation-delay: -1.5s;
 }
 
 .core-node.node-four {
     top: 35%;
     left: 13%;
-
     background: var(--red-light);
 
     box-shadow:
@@ -535,76 +462,50 @@ body {
     animation-delay: -.4s;
 }
 
-/* Small rotating technical markings */
-
 .core-markings {
     position: absolute;
     inset: 0;
-
     border-radius: 50%;
-
     border: 1px dashed rgba(255,255,255,.16);
 
     animation: markingsRotate 45s linear infinite;
 }
 
-/* Technical caption */
-
 .core-caption {
     position: absolute;
-
     bottom: 8%;
     left: 50%;
-
     transform: translateX(-50%);
 
     color: rgba(56,220,203,.65);
 
     font: 9px monospace;
-
     letter-spacing: 4px;
-
     white-space: nowrap;
 
     text-shadow: 0 0 10px rgba(56,220,203,.3);
 }
 
-/* Energy core animations */
+/* ENERGY ANIMATIONS */
 
 @keyframes coreOrbitOne {
-    from {
-        transform: rotateX(68deg) rotateZ(0deg);
-    }
-    to {
-        transform: rotateX(68deg) rotateZ(360deg);
-    }
+    from { transform: rotateX(68deg) rotateZ(0deg); }
+    to { transform: rotateX(68deg) rotateZ(360deg); }
 }
 
 @keyframes coreOrbitTwo {
-    from {
-        transform: rotateY(68deg) rotateZ(25deg);
-    }
-    to {
-        transform: rotateY(68deg) rotateZ(385deg);
-    }
+    from { transform: rotateY(68deg) rotateZ(25deg); }
+    to { transform: rotateY(68deg) rotateZ(385deg); }
 }
 
 @keyframes coreOrbitThree {
-    from {
-        transform: rotateX(75deg) rotateZ(55deg);
-    }
-    to {
-        transform: rotateX(75deg) rotateZ(-305deg);
-    }
+    from { transform: rotateX(75deg) rotateZ(55deg); }
+    to { transform: rotateX(75deg) rotateZ(-305deg); }
 }
 
 @keyframes coreOrbitFour {
-    from {
-        transform: rotateY(75deg) rotateZ(-35deg);
-    }
-    to {
-        transform: rotateY(75deg) rotateZ(325deg);
-    }
+    from { transform: rotateY(75deg) rotateZ(-35deg); }
+    to { transform: rotateY(75deg) rotateZ(325deg); }
 }
 
 @keyframes centerPulse {
@@ -656,29 +557,21 @@ body {
 }
 
 @keyframes markingsRotate {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 /* =========================================
-   IDEA 11 - DEPTH PARTICLES
+   DEPTH PARTICLES
 ========================================= */
 
 #particleCanvas {
     position: fixed;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     z-index: 1;
     pointer-events: none;
-
     opacity: .7;
 }
 
@@ -717,9 +610,7 @@ body {
     height: 27px;
 
     border: 2px solid var(--red);
-
     transform: rotate(45deg);
-
     position: relative;
 
     transition: transform .6s var(--ease);
@@ -727,10 +618,8 @@ body {
 
 .brand-mark::after {
     content: "";
-
     position: absolute;
     inset: 5px;
-
     background: var(--red);
     opacity: .8;
 }
@@ -793,14 +682,13 @@ body {
 
 .nav-button:hover {
     color: var(--white);
-
     background: rgba(255,255,255,.09);
-
     border-color: rgba(255,255,255,.22);
-
     transform: translateY(-4px);
 
-    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.25),
+        0 0 16px rgba(56,220,203,.10);
 }
 
 .nav-button:hover svg {
@@ -815,7 +703,6 @@ body {
     content: attr(data-tooltip);
 
     position: absolute;
-
     top: 61px;
     left: 50%;
 
@@ -824,7 +711,6 @@ body {
     padding: 6px 10px;
 
     background: #17191E;
-
     border: 1px solid var(--border);
     border-radius: 5px;
 
@@ -832,14 +718,12 @@ body {
 
     font-size: 10px;
     letter-spacing: 1px;
-
     white-space: nowrap;
 
     opacity: 0;
     visibility: hidden;
 
     transition: .25s var(--ease);
-
     pointer-events: none;
 }
 
@@ -851,19 +735,15 @@ body {
 
 .nav-button.active {
     color: var(--red-light);
-
     border-color: rgba(237,23,69,.5);
-
     background: rgba(237,23,69,.10);
-
     box-shadow: 0 0 18px rgba(237,23,69,.10);
 }
 
-/* IDEA 8 - HOVER REACTION */
+/* HOVER REACTION */
 
 .nav-button::before {
     content: "";
-
     position: absolute;
     inset: -4px;
 
@@ -874,28 +754,19 @@ body {
     transform: scale(.9);
 
     transition: .3s var(--ease);
-
     pointer-events: none;
 }
 
 .nav-button:hover::before {
     opacity: 1;
     transform: scale(1);
-
     border-color: rgba(56,220,203,.35);
 }
 
 .nav-button.active::before {
     opacity: .65;
     transform: scale(1);
-
     border-color: rgba(237,23,69,.25);
-}
-
-.nav-button:hover {
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.25),
-        0 0 16px rgba(56,220,203,.10);
 }
 
 .system-status {
@@ -904,11 +775,9 @@ body {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-
     gap: 9px;
 
     color: var(--cyan);
-
     font-family: monospace;
     font-size: 11px;
     letter-spacing: 2px;
@@ -917,11 +786,9 @@ body {
 .status-dot {
     width: 6px;
     height: 6px;
-
     border-radius: 50%;
 
     background: var(--cyan);
-
     box-shadow: 0 0 10px var(--cyan);
 
     animation: pulse 2s infinite;
@@ -957,7 +824,6 @@ body {
     border-radius: 0;
 
     background: transparent;
-
     box-shadow: none;
     backdrop-filter: none;
 }
@@ -965,8 +831,6 @@ body {
 .central-panel::before {
     display: none;
 }
-
-/* PAGE CONTENT */
 
 .panel-content {
     width: 100%;
@@ -988,7 +852,9 @@ body {
     transform: translateY(8px);
 }
 
-/* IFRAME */
+/* =========================================
+   IFRAME
+========================================= */
 
 .panel-content iframe {
     width: 100%;
@@ -999,7 +865,7 @@ body {
     border: none;
     outline: none;
 
-    background: transparent;
+    background: #08090B;
 
     color-scheme: dark;
 
@@ -1010,60 +876,10 @@ body {
 
 .panel-error {
     color: var(--red-light);
-
     font-family: monospace;
     font-size: 12px;
-
     padding: 25px;
-
     line-height: 1.8;
-}
-
-/* =========================================
-   FOOTER
-========================================= */
-
-.bottom-bar {
-    position: relative;
-    z-index: 10;
-
-    min-height: 48px;
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    margin-top: auto;
-
-    padding: 0 35px;
-
-    border-top: 1px solid var(--border);
-
-    background: rgba(8,9,11,.75);
-
-    backdrop-filter: blur(18px);
-
-    color: var(--muted);
-
-    font-family: monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.footer-left {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
-.footer-accent {
-    color: var(--red);
-}
-
-.footer-right {
-    display: flex;
-    gap: 20px;
 }
 
 /* =========================================
@@ -1071,13 +887,8 @@ body {
 ========================================= */
 
 @keyframes pulse {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: .35;
-    }
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
 }
 
 @keyframes appear {
@@ -1136,7 +947,6 @@ body {
     .energy-core {
         right: 25px;
         bottom: 65px;
-
         width: 300px;
         opacity: .38;
     }
@@ -1149,8 +959,8 @@ body {
 
         flex-wrap: wrap;
         justify-content: center;
-
         gap: 12px;
+
         padding: 12px;
     }
 
@@ -1177,21 +987,10 @@ body {
         padding: 30px 15px 40px;
     }
 
-    .bottom-bar {
-        padding: 0 15px;
-        font-size: 9px;
-    }
-
-    .footer-right {
-        gap: 10px;
-    }
-
     .energy-core {
         width: 250px;
-
         right: -45px;
         bottom: 45px;
-
         opacity: .24;
     }
 
@@ -1201,7 +1000,7 @@ body {
     }
 
     .hud-corners {
-        inset: 90px 10px 55px;
+        inset: 90px 10px 20px;
     }
 
     .hud-corner {
@@ -1237,10 +1036,6 @@ body {
     .nav-button svg {
         width: 18px;
         height: 18px;
-    }
-
-    .bottom-bar {
-        letter-spacing: 1px;
     }
 
     .energy-core {
@@ -1287,7 +1082,7 @@ body {
 
 </div>
 
-<!-- IDEA 1: HUD CORNERS -->
+<!-- HUD CORNERS -->
 
 <div class="hud-corners">
 
@@ -1306,7 +1101,7 @@ body {
 
 </div>
 
-<!-- NEW: NEXUS ENERGY CORE -->
+<!-- NEXUS ENERGY CORE -->
 
 <div class="energy-core" aria-hidden="true">
 
@@ -1332,7 +1127,7 @@ body {
 
 </div>
 
-<!-- IDEA 11: DEPTH PARTICLES -->
+<!-- DEPTH PARTICLES -->
 
 <canvas id="particleCanvas"></canvas>
 
@@ -1447,7 +1242,6 @@ body {
 
 </header>
 
-
 <!-- MAIN CONTENT -->
 
 <main class="workspace-area">
@@ -1462,30 +1256,10 @@ body {
 
 </main>
 
-
-<!-- FOOTER -->
-
-<footer class="bottom-bar">
-
-    <div class="footer-left">
-        <span class="footer-accent">NEXUS</span>
-        <span>/</span>
-        <span>DEVELOPER SPACE</span>
-    </div>
-
-    <div class="footer-right">
-        <span>SYSTEM ONLINE</span>
-        <span>ENG</span>
-        <span id="bottomClock">00:00:00</span>
-    </div>
-
-</footer>
-
-
 <script>
 
 /* =========================================
-   IDEA 11 - INTERACTIVE DEPTH PARTICLES
+   INTERACTIVE DEPTH PARTICLES
 ========================================= */
 
 const canvas = document.getElementById("particleCanvas");
@@ -1561,11 +1335,6 @@ function drawParticles() {
         if (particle.y < 0) particle.y = canvasHeight;
         if (particle.y > canvasHeight) particle.y = 0;
 
-        /*
-          Mouse interaction:
-          Particles gently move away from the cursor.
-        */
-
         const dx = particle.x - mouse.x;
         const dy = particle.y - mouse.y;
 
@@ -1632,26 +1401,6 @@ window.addEventListener("resize", () => {
 
 
 /* =========================================
-   CLOCK
-========================================= */
-
-function updateClock() {
-
-    const now = new Date();
-
-    const time = now.toLocaleTimeString("en-GB", {
-        hour12: false
-    });
-
-    document.getElementById("bottomClock").textContent = time;
-}
-
-updateClock();
-
-setInterval(updateClock, 1000);
-
-
-/* =========================================
    PAGE FILE PATHS
 ========================================= */
 
@@ -1678,9 +1427,81 @@ const navigationButtons = document.querySelectorAll(".nav-button");
 
 let currentPage = null;
 let currentFrame = null;
+let currentObserver = null;
 
 
-/* AUTO RESIZE IFRAME */
+/* =========================================
+   FIX IFRAME THEME
+========================================= */
+
+function fixFrameTheme(frame) {
+
+    try {
+
+        const frameDocument = frame.contentDocument;
+
+        if (!frameDocument) return;
+
+        const frameHTML = frameDocument.documentElement;
+        const frameBody = frameDocument.body;
+
+        if (!frameBody || !frameHTML) return;
+
+        /*
+          Force the internal page to use
+          the NEXUS dark background.
+        */
+
+        let themeStyle = frameDocument.getElementById(
+            "nexus-frame-theme"
+        );
+
+        if (!themeStyle) {
+
+            themeStyle = frameDocument.createElement("style");
+
+            themeStyle.id = "nexus-frame-theme";
+
+            themeStyle.textContent = `
+
+                html {
+                    background-color: #08090B !important;
+                    color-scheme: dark !important;
+                }
+
+                body {
+                    background-color: #08090B !important;
+                    color: #F1F1F3;
+                    color-scheme: dark !important;
+                }
+
+                input,
+                textarea,
+                select {
+                    color-scheme: dark;
+                }
+
+            `;
+
+            (frameDocument.head || frameHTML).appendChild(themeStyle);
+
+        }
+
+        frameHTML.style.backgroundColor = "#08090B";
+        frameBody.style.backgroundColor = "#08090B";
+
+    } catch (error) {
+
+        console.warn("Could not fix iframe theme:", error);
+
+    }
+
+}
+
+
+/* =========================================
+   AUTO RESIZE IFRAME
+========================================= */
 
 function resizeFrame(frame) {
 
@@ -1693,14 +1514,7 @@ function resizeFrame(frame) {
         const frameBody = frameDocument.body;
         const frameHTML = frameDocument.documentElement;
 
-        frameBody.style.background = "transparent";
-        frameBody.style.backgroundColor = "transparent";
-        frameBody.style.minHeight = "0";
-        frameBody.style.height = "auto";
-
-        frameHTML.style.background = "transparent";
-        frameHTML.style.backgroundColor = "transparent";
-        frameHTML.style.height = "auto";
+        if (!frameBody || !frameHTML) return;
 
         const contentHeight = Math.max(
             frameBody.scrollHeight,
@@ -1720,7 +1534,9 @@ function resizeFrame(frame) {
 }
 
 
-/* LOAD PAGE */
+/* =========================================
+   LOAD PAGE
+========================================= */
 
 function loadPage(pageName) {
 
@@ -1747,6 +1563,15 @@ function loadPage(pageName) {
 
     panelContent.classList.add("loading");
 
+    /*
+      Disconnect previous page observer.
+    */
+
+    if (currentObserver) {
+        currentObserver.disconnect();
+        currentObserver = null;
+    }
+
     const frame = document.createElement("iframe");
 
     frame.title = pageName;
@@ -1763,17 +1588,28 @@ function loadPage(pageName) {
 
         if (currentFrame !== frame) return;
 
+        /*
+          Apply dark theme before displaying.
+        */
+
+        fixFrameTheme(frame);
+
         resizeFrame(frame);
 
         requestAnimationFrame(() => {
 
             if (currentFrame !== frame) return;
 
+            fixFrameTheme(frame);
             resizeFrame(frame);
 
             panelContent.classList.remove("loading");
 
         });
+
+        /*
+          Watch for dynamic content changes.
+        */
 
         try {
 
@@ -1781,11 +1617,12 @@ function loadPage(pageName) {
 
                 if (currentFrame !== frame) return;
 
+                fixFrameTheme(frame);
                 resizeFrame(frame);
 
             });
 
-            observer.observe(frame.contentDocument.body, {
+            observer.observe(frame.contentDocument.documentElement, {
 
                 childList: true,
                 subtree: true,
@@ -1793,6 +1630,8 @@ function loadPage(pageName) {
                 characterData: true
 
             });
+
+            currentObserver = observer;
 
         } catch (error) {
 
@@ -1803,7 +1642,10 @@ function loadPage(pageName) {
         setTimeout(() => {
 
             if (currentFrame === frame) {
+
+                fixFrameTheme(frame);
                 resizeFrame(frame);
+
             }
 
         }, 300);
@@ -1811,7 +1653,10 @@ function loadPage(pageName) {
         setTimeout(() => {
 
             if (currentFrame === frame) {
+
+                fixFrameTheme(frame);
                 resizeFrame(frame);
+
             }
 
         }, 1000);
@@ -1823,11 +1668,17 @@ function loadPage(pageName) {
         if (currentFrame !== frame) return;
 
         panelContent.innerHTML = `
+
             <div class="panel-error">
+
                 [ ERROR ] Failed to load page<br>
+
                 ${filePath}<br><br>
+
                 Check whether the file exists.
+
             </div>
+
         `;
 
         panelContent.classList.remove("loading");
@@ -1841,7 +1692,9 @@ function loadPage(pageName) {
 }
 
 
-/* NAVIGATION EVENTS */
+/* =========================================
+   NAVIGATION EVENTS
+========================================= */
 
 navigationButtons.forEach(button => {
 
@@ -1856,12 +1709,17 @@ navigationButtons.forEach(button => {
 });
 
 
-/* WINDOW RESIZE */
+/* =========================================
+   WINDOW RESIZE
+========================================= */
 
 window.addEventListener("resize", () => {
 
     if (currentFrame) {
+
+        fixFrameTheme(currentFrame);
         resizeFrame(currentFrame);
+
     }
 
 });
