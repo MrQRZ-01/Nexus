@@ -4,19 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Creative Developer</title>
+<title>NEXUS — Developer Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
-    --bg: #070a0c;
-    --panel: rgba(20,27,29,.65);
-    --line: rgba(215,235,229,.13);
-    --muted: #82918d;
-    --text: #e8f0ed;
-    --green: #9ce5c5;
-    --silver: #d3ded9;
+    --bg: #080c0d;
+    --green: #a0e8c8;
+    --green-dim: #5d9c80;
+    --silver: #dce8e2;
+    --muted: #788780;
+    --line: rgba(195,225,210,.13);
+    --glass: rgba(20,30,27,.56);
     --mono: 'DM Mono', monospace;
     --sans: 'Space Grotesk', sans-serif;
 }
@@ -30,106 +32,128 @@
 body {
     min-height: 100vh;
     background: var(--bg);
-    color: var(--text);
+    color: var(--silver);
     font-family: var(--sans);
     overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
-/* BACKGROUND */
+/* =================================
+   BACKGROUND
+================================= */
 
 .background {
     position: fixed;
     inset: 0;
-    z-index: -5;
+    z-index: -10;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 50% 45%,
-        #182320 0%, #0c1111 40%, #070a0c 80%);
+        radial-gradient(ellipse at 50% 40%,
+        #17241f 0%, #0c1211 43%, #070a0b 100%);
 }
 
-.glow {
+.ambient {
     position: absolute;
     border-radius: 50%;
-    filter: blur(100px);
-    opacity: .2;
-    animation: float 15s ease-in-out infinite alternate;
+    filter: blur(110px);
+    pointer-events: none;
+    animation: ambientMove 18s ease-in-out infinite alternate;
 }
 
-.glow.one {
-    width: 550px;
-    height: 550px;
-    background: #477d68;
-    top: -250px;
-    left: -180px;
+.ambient.a {
+    width: 650px;
+    height: 650px;
+    background: #527d66;
+    opacity: .16;
+    top: -350px;
+    left: -200px;
 }
 
-.glow.two {
-    width: 500px;
-    height: 500px;
-    background: #637a78;
-    bottom: -270px;
-    right: -160px;
-    animation-delay: -5s;
+.ambient.b {
+    width: 600px;
+    height: 600px;
+    background: #526e6b;
+    opacity: .13;
+    bottom: -350px;
+    right: -200px;
+    animation-delay: -8s;
 }
 
-.glow.three {
-    width: 350px;
-    height: 350px;
-    background: #315a4b;
+.ambient.c {
+    width: 300px;
+    height: 300px;
+    background: #8cae9c;
+    opacity: .07;
     top: 40%;
-    left: 60%;
-    opacity: .1;
-    animation-delay: -9s;
+    left: 40%;
 }
 
-@keyframes float {
-    from { transform: translate(0,0) scale(1); }
-    to { transform: translate(80px,50px) scale(1.2); }
+@keyframes ambientMove {
+    to {
+        transform: translate(100px,80px) scale(1.2);
+    }
 }
 
-/* LIQUID METAL LAYER */
+/* METAL EFFECT */
 
 .metal {
     position: absolute;
     inset: -20%;
-    opacity: .16;
+    opacity: .12;
+    filter: blur(22px);
+
     background:
-        radial-gradient(ellipse at 25% 35%,
-            transparent 0 10%, rgba(205,230,220,.18) 12%, transparent 20%),
-        radial-gradient(ellipse at 70% 60%,
-            transparent 0 12%, rgba(160,190,180,.14) 14%, transparent 24%),
-        radial-gradient(ellipse at 50% 80%,
-            transparent 0 10%, rgba(220,230,220,.1) 13%, transparent 23%);
-    filter: blur(18px);
-    animation: metalMove 25s ease-in-out infinite alternate;
+        radial-gradient(ellipse at 30% 30%,
+            transparent 0 12%,
+            rgba(205,230,215,.3) 14%,
+            transparent 22%),
+
+        radial-gradient(ellipse at 70% 55%,
+            transparent 0 10%,
+            rgba(170,200,185,.22) 13%,
+            transparent 23%),
+
+        radial-gradient(ellipse at 45% 85%,
+            transparent 0 12%,
+            rgba(230,240,230,.16) 15%,
+            transparent 25%);
+
+    animation: liquidMove 30s ease-in-out infinite alternate;
 }
 
-@keyframes metalMove {
-    from { transform: rotate(-5deg) scale(1); }
-    to { transform: rotate(7deg) scale(1.15); }
+@keyframes liquidMove {
+    from {
+        transform: rotate(-8deg) scale(1);
+    }
+    to {
+        transform: rotate(9deg) scale(1.2);
+    }
 }
 
-.grid-overlay {
+.grid {
     position: absolute;
     inset: 0;
-    opacity: .12;
+    opacity: .09;
+
     background-image:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
-    background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.05) 1px, transparent 1px);
+
+    background-size: 65px 65px;
+
+    mask-image: radial-gradient(ellipse at center,black,transparent 85%);
 }
 
 .noise {
     position: absolute;
     inset: 0;
     opacity: .035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* HEADER */
+/* =================================
+   HEADER
+================================= */
 
 header {
     width: 100%;
@@ -138,18 +162,25 @@ header {
     align-items: center;
     justify-content: space-between;
     position: relative;
-    z-index: 2;
+    z-index: 5;
 }
 
 .logo {
     font-family: var(--mono);
-    font-size: 17px;
-    letter-spacing: 5px;
-    color: var(--silver);
+    font-size: 19px;
+    letter-spacing: 6px;
+    font-weight: 500;
 }
 
 .logo span {
     color: var(--green);
+}
+
+.header-center {
+    font-family: var(--mono);
+    color: #64736c;
+    font-size: 9px;
+    letter-spacing: 2px;
 }
 
 .header-right {
@@ -157,151 +188,228 @@ header {
     align-items: center;
     gap: 25px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 9px;
     color: var(--muted);
 }
 
-.status {
+.online {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.status-dot {
+.online-dot {
     width: 7px;
     height: 7px;
-    border-radius: 50%;
     background: var(--green);
+    border-radius: 50%;
     box-shadow: 0 0 12px var(--green);
 }
 
-/* MAIN */
+/* =================================
+   MAIN
+================================= */
 
 main {
-    flex: 1;
+    width: 100%;
+    min-height: calc(100vh - 130px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 45px 20px 70px;
-    position: relative;
-    z-index: 1;
+    justify-content: center;
+    padding: 30px 20px 50px;
 }
 
 /* INTRO */
 
 .intro {
     text-align: center;
-    margin-bottom: 65px;
-    animation: appear 1.2s ease both;
+    margin-bottom: 48px;
+    animation: enter .9s ease both;
 }
 
 .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 4px;
     color: var(--green);
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+    content: "";
+    width: 35px;
+    height: 1px;
+    background: rgba(160,232,200,.4);
 }
 
 .intro h1 {
-    font-size: clamp(42px, 7vw, 78px);
-    line-height: .98;
+    font-size: clamp(42px,6.5vw,76px);
+    line-height: 1.02;
     font-weight: 500;
     letter-spacing: -4px;
 }
 
-.intro h1 .second {
+.intro h1 span {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(220,240,230,.65);
+    -webkit-text-stroke: 1px rgba(220,235,225,.65);
 }
 
 .intro p {
-    margin-top: 25px;
-    color: #84938e;
-    font-size: 13px;
-    letter-spacing: .3px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #819087;
+    letter-spacing: .5px;
 }
 
 .tech-stack {
-    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-top: 19px;
     font-family: var(--mono);
-    font-size: 10px;
-    color: #71817a;
-    letter-spacing: 2px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #9aa89f;
 }
 
-/* NAVIGATION AREA */
+.tech-stack i {
+    width: 3px;
+    height: 3px;
+    background: var(--green-dim);
+    border-radius: 50%;
+}
+
+/* =================================
+   NAVIGATION STAGE
+================================= */
 
 .stage {
-    width: min(680px, 95vw);
-    height: 370px;
+    width: min(760px,95vw);
+    height: 380px;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: appear 1.5s ease both;
+    animation: enter 1.2s ease both;
 }
 
-/* CIRCULAR ORBIT */
+/* ORBIT */
 
 .orbit {
     position: absolute;
-    width: 360px;
-    height: 360px;
-    border: 1px solid rgba(200,225,215,.09);
+    width: 350px;
+    height: 350px;
     border-radius: 50%;
+    border: 1px solid rgba(195,225,210,.09);
 }
 
 .orbit::before {
     content: "";
     position: absolute;
-    inset: 24px;
-    border: 1px dashed rgba(200,225,215,.09);
+    inset: 20px;
     border-radius: 50%;
+    border: 1px dashed rgba(195,225,210,.12);
 }
 
 .orbit::after {
     content: "";
     position: absolute;
-    inset: -20px;
-    border: 1px solid rgba(200,225,215,.035);
+    inset: -30px;
     border-radius: 50%;
+    border: 1px solid rgba(195,225,210,.035);
+}
+
+/* ORBIT DETAILS */
+
+.orbit-detail {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 14px var(--green);
+}
+
+.orbit-detail.one {
+    top: 20px;
+    left: 75px;
+}
+
+.orbit-detail.two {
+    bottom: 45px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    opacity: .6;
 }
 
 /* CENTER PROFILE */
 
+.profile-wrapper {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-ring {
+    position: absolute;
+    inset: -14px;
+    border: 1px solid rgba(160,232,200,.35);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(160,232,200,.08);
+}
+
+.profile-ring::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 1px dashed rgba(200,225,210,.23);
+    border-radius: 50%;
+    animation: spin 45s linear infinite;
+}
+
+.profile-ring::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    top: 15px;
+    right: 24px;
+    box-shadow: 0 0 15px var(--green);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
 .profile {
     position: relative;
-    width: 180px;
-    height: 180px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 2;
-}
+    padding: 5px;
 
-.profile::before {
-    content: "";
-    position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    border: 1px solid rgba(156,229,197,.3);
-    box-shadow: 0 0 40px rgba(156,229,197,.09);
-}
+    background: linear-gradient(145deg,
+        rgba(210,240,220,.5),
+        rgba(70,105,90,.2),
+        rgba(210,240,220,.3));
 
-.profile::after {
-    content: "";
-    position: absolute;
-    inset: -23px;
-    border-radius: 50%;
-    border: 1px dashed rgba(200,225,215,.18);
-    animation: rotate 35s linear infinite;
-}
-
-@keyframes rotate {
-    to { transform: rotate(360deg); }
+    box-shadow:
+        0 0 50px rgba(160,232,200,.12),
+        0 20px 60px rgba(0,0,0,.5);
 }
 
 .profile img {
@@ -309,10 +417,7 @@ main {
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid rgba(190,220,205,.5);
-    box-shadow:
-        0 0 30px rgba(156,229,197,.16),
-        0 15px 50px rgba(0,0,0,.5);
+    border: 2px solid rgba(10,20,15,.8);
 }
 
 .profile-fallback {
@@ -320,54 +425,90 @@ main {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: linear-gradient(145deg,#283b34,#101716);
-    border: 3px solid rgba(190,220,205,.5);
+    background: linear-gradient(145deg,#344d40,#101815);
     align-items: center;
     justify-content: center;
     font-size: 45px;
     color: var(--green);
 }
 
-/* NAVIGATION BUTTONS */
+/* PROFILE LABEL */
+
+.profile-label {
+    position: absolute;
+    bottom: -45px;
+    text-align: center;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #83948a;
+}
+
+/* =================================
+   NAVIGATION CARDS
+================================= */
 
 .nav-item {
     position: absolute;
-    width: 82px;
-    height: 82px;
-    border-radius: 50%;
+    width: 90px;
+    height: 90px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 9px;
 
     background:
         linear-gradient(145deg,
-        rgba(255,255,255,.10),
-        rgba(255,255,255,.025));
+        rgba(225,245,230,.105),
+        rgba(255,255,255,.015) 60%);
 
-    border: 1px solid rgba(220,240,230,.19);
+    border: 1px solid rgba(210,235,220,.17);
+    border-radius: 23px;
+
+    backdrop-filter: blur(20px);
 
     box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.12),
-        0 12px 35px rgba(0,0,0,.35);
+        inset 0 1px 1px rgba(255,255,255,.13),
+        inset 0 -10px 20px rgba(0,0,0,.12),
+        0 15px 40px rgba(0,0,0,.3);
 
-    backdrop-filter: blur(18px);
+    transition: transform .35s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
 }
+
+/* CARD INNER BORDER */
 
 .nav-item::before {
     content: "";
     position: absolute;
     inset: 5px;
-    border: 1px solid rgba(255,255,255,.07);
-    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.045);
+    border-radius: 17px;
 }
 
+/* LIGHT LINE */
+
+.nav-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20%;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,rgba(200,255,220,.5),transparent);
+}
+
+/* ICONS */
+
 .nav-item svg {
-    width: 22px;
-    height: 22px;
-    stroke: var(--silver);
+    width: 24px;
+    height: 24px;
+    stroke: #c9d9d0;
     fill: none;
     stroke-width: 1.5;
     z-index: 1;
@@ -376,17 +517,44 @@ main {
 .nav-item span {
     font-family: var(--mono);
     font-size: 9px;
-    color: #b7c5be;
-    letter-spacing: .7px;
+    letter-spacing: 1px;
+    color: #b7c8bd;
     z-index: 1;
 }
 
-/* BUTTON POSITIONS */
+/* DECORATIVE NUMBER */
+
+.nav-number {
+    position: absolute;
+    top: -9px;
+    right: -5px;
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--green);
+    opacity: .8;
+}
+
+/* HOVER PREVIEW ONLY */
+
+.nav-item:hover {
+    transform: translateY(-7px);
+    border-color: rgba(160,232,200,.5);
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.2),
+        0 20px 45px rgba(0,0,0,.4),
+        0 0 25px rgba(160,232,200,.08);
+}
+
+/* POSITIONS */
 
 .github {
-    top: 10px;
+    top: 0;
     left: 50%;
     transform: translateX(-50%);
+}
+
+.github:hover {
+    transform: translate(-50%,-7px);
 }
 
 .resume {
@@ -395,13 +563,13 @@ main {
 }
 
 .email {
-    bottom: 10px;
-    right: 115px;
+    bottom: 0;
+    right: 135px;
 }
 
 .discord {
-    bottom: 10px;
-    left: 115px;
+    bottom: 0;
+    left: 135px;
 }
 
 .telegram {
@@ -409,98 +577,152 @@ main {
     left: 45px;
 }
 
-/* TERMINAL BUTTON */
+/* =================================
+   TERMINAL
+================================= */
 
 .terminal-button {
     position: absolute;
-    bottom: -48px;
+    bottom: -58px;
     left: 50%;
     transform: translateX(-50%);
 
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
 
-    padding: 12px 22px;
-    border-radius: 8px;
+    padding: 13px 23px;
+    min-width: 225px;
+    justify-content: center;
 
-    background: rgba(156,229,197,.08);
-    border: 1px solid rgba(156,229,197,.35);
+    background: linear-gradient(120deg,
+        rgba(160,232,200,.11),
+        rgba(160,232,200,.035));
+
+    border: 1px solid rgba(160,232,200,.3);
+    border-radius: 9px;
 
     box-shadow:
-        0 0 25px rgba(156,229,197,.07),
-        inset 0 0 20px rgba(156,229,197,.025);
+        inset 0 1px 1px rgba(255,255,255,.1),
+        0 10px 35px rgba(0,0,0,.25),
+        0 0 25px rgba(160,232,200,.04);
 }
 
 .terminal-button svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
     stroke: var(--green);
     fill: none;
     stroke-width: 1.7;
 }
 
 .terminal-button span {
-    color: var(--green);
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 1px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--green);
 }
 
-/* BOTTOM INFORMATION */
+/* =================================
+   DECORATIVE LABELS
+================================= */
 
-.bottom-info {
-    width: 100%;
-    max-width: 1100px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.side-label {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #53645b;
+    writing-mode: vertical-rl;
+}
+
+.side-label.left {
+    left: 15px;
+    top: 50%;
+    transform: rotate(180deg) translateY(50%);
+}
+
+.side-label.right {
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* =================================
+   BOTTOM INFORMATION
+================================= */
+
+.bottom-panel {
+    width: min(850px,95vw);
     margin-top: 100px;
-    padding: 0 20px;
-    gap: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+
+    background: rgba(18,27,24,.5);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    backdrop-filter: blur(15px);
+    overflow: hidden;
 }
 
-.info-block {
+.info {
+    padding: 19px 15px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 9px;
+    border-right: 1px solid var(--line);
+}
+
+.info:last-child {
+    border-right: 0;
 }
 
 .info-label {
-    color: #667770;
     font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 2px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #65756c;
 }
 
 .info-value {
-    color: #b6c4bd;
-    font-family: var(--mono);
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #d2e0d7;
 }
 
 .info-value span {
     color: var(--green);
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
 footer {
-    position: relative;
-    z-index: 2;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 20px 6%;
-    border-top: 1px solid rgba(200,225,215,.08);
-    color: #5e6e67;
+    border-top: 1px solid rgba(195,225,210,.08);
+
     font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 1px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #56665e;
 }
 
-/* ANIMATION */
+.footer-right {
+    display: flex;
+    gap: 20px;
+}
 
-@keyframes appear {
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes enter {
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -511,21 +733,26 @@ footer {
     }
 }
 
-/* RESPONSIVE */
+/* =================================
+   RESPONSIVE
+================================= */
 
-@media(max-width:650px) {
+@media(max-width:700px) {
 
     header {
         padding: 23px 20px;
     }
 
+    .header-center {
+        display: none;
+    }
+
     .header-right {
-        gap: 10px;
         font-size: 8px;
     }
 
-    .intro {
-        margin-bottom: 45px;
+    main {
+        padding-top: 50px;
     }
 
     .intro h1 {
@@ -533,42 +760,73 @@ footer {
     }
 
     .stage {
-        transform: scale(.78);
+        transform: scale(.82);
         transform-origin: center top;
-        margin-bottom: -70px;
-        width: 680px;
+        margin-bottom: -65px;
+        width: 760px;
         max-width: none;
     }
 
-    .bottom-info {
-        margin-top: 70px;
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-        gap: 30px;
+    .side-label {
+        display: none;
     }
 
-    .info-block {
-        min-width: 40%;
+    .bottom-panel {
+        grid-template-columns: repeat(2,1fr);
+        margin-top: 75px;
+    }
+
+    .info:nth-child(2) {
+        border-right: 0;
+    }
+
+    .info:nth-child(1),
+    .info:nth-child(2) {
+        border-bottom: 1px solid var(--line);
     }
 
     footer {
-        font-size: 8px;
-        padding: 17px 15px;
+        font-size: 7px;
+        padding: 18px 15px;
     }
 }
 
-@media(max-width:380px) {
-    .stage {
-        transform: scale(.67);
-        margin-bottom: -110px;
-    }
+@media(max-width:420px) {
 
     .intro h1 {
         font-size: 40px;
     }
+
+    .intro p {
+        font-size: 10px;
+    }
+
+    .tech-stack {
+        font-size: 7px;
+        gap: 7px;
+    }
+
+    .stage {
+        transform: scale(.68);
+        margin-bottom: -115px;
+    }
+
+    .bottom-panel {
+        margin-top: 70px;
+    }
+
+    .footer-right {
+        gap: 8px;
+    }
 }
 
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 </head>
 
@@ -577,14 +835,13 @@ footer {
 <!-- BACKGROUND -->
 
 <div class="background">
-    <div class="glow one"></div>
-    <div class="glow two"></div>
-    <div class="glow three"></div>
+    <div class="ambient a"></div>
+    <div class="ambient b"></div>
+    <div class="ambient c"></div>
     <div class="metal"></div>
-    <div class="grid-overlay"></div>
+    <div class="grid"></div>
     <div class="noise"></div>
 </div>
-
 
 <!-- HEADER -->
 
@@ -594,15 +851,17 @@ footer {
         NEX<span>U</span>S
     </div>
 
-    <div class="header-right">
+    <div class="header-center">
+        DIGITAL IDENTITY / INTERFACE
+    </div>
 
-        <div class="status">
-            <div class="status-dot"></div>
+    <div class="header-right">
+        <div class="online">
+            <div class="online-dot"></div>
             SYSTEM ONLINE
         </div>
 
-        <div>PORTFOLIO / 2026</div>
-
+        <div>V.02</div>
     </div>
 
 </header>
@@ -621,41 +880,70 @@ footer {
         </div>
 
         <h1>
-            Building <span class="second">systems.</span>
+            Building <span>systems.</span>
             <br>
-            Creating <span class="second">experiences.</span>
+            Creating <span>experiences.</span>
         </h1>
 
         <p>
-            Turning ideas into interactive experiences.
+            Engineering ideas into interactive experiences.
         </p>
 
         <div class="tech-stack">
-            C++ &nbsp; / &nbsp; LUA &nbsp; / &nbsp; UNREAL ENGINE &nbsp; / &nbsp; O3DE
+            <div>C++</div>
+            <i></i>
+            <div>LUA</div>
+            <i></i>
+            <div>UNREAL ENGINE</div>
+            <i></i>
+            <div>O3DE</div>
         </div>
 
     </section>
 
 
-    <!-- NAVIGATION -->
+    <!-- NAVIGATION STAGE -->
 
     <section class="stage">
 
-        <div class="orbit"></div>
+        <div class="side-label left">
+            PERSONAL INTERFACE
+        </div>
+
+        <div class="side-label right">
+            EST. 2023
+        </div>
+
+        <div class="orbit">
+
+            <div class="orbit-detail one"></div>
+            <div class="orbit-detail two"></div>
+
+        </div>
 
 
         <!-- PROFILE -->
 
-        <div class="profile">
+        <div class="profile-wrapper">
 
-            <img
-                src="Assets/file_00000000577c820aa374caf6c67715aa.png"
-                alt="Profile"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-            >
+            <div class="profile-ring"></div>
 
-            <div class="profile-fallback">
-                N
+            <div class="profile">
+
+                <img
+                    src="Assets/file_00000000577c820aa374caf6c67715aa.png"
+                    alt="Profile"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                >
+
+                <div class="profile-fallback">
+                    N
+                </div>
+
+            </div>
+
+            <div class="profile-label">
+                DEVELOPER / CREATOR
             </div>
 
         </div>
@@ -664,6 +952,8 @@ footer {
         <!-- GITHUB -->
 
         <div class="nav-item github">
+
+            <div class="nav-number">01</div>
 
             <svg viewBox="0 0 24 24">
                 <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/>
@@ -677,6 +967,8 @@ footer {
         <!-- RESUME -->
 
         <div class="nav-item resume">
+
+            <div class="nav-number">02</div>
 
             <svg viewBox="0 0 24 24">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -692,6 +984,8 @@ footer {
 
         <div class="nav-item email">
 
+            <div class="nav-number">03</div>
+
             <svg viewBox="0 0 24 24">
                 <rect x="3" y="5" width="18" height="14" rx="2"/>
                 <path d="m3 7 9 6 9-6"/>
@@ -705,6 +999,8 @@ footer {
         <!-- DISCORD -->
 
         <div class="nav-item discord">
+
+            <div class="nav-number">04</div>
 
             <svg viewBox="0 0 24 24">
                 <path d="M18 5a16 16 0 0 0-4-1l-.5 1a15 15 0 0 0-3 0L10 4a16 16 0 0 0-4 1C3.5 9 3 13 3.5 17c1.5 1.2 3 2 5 2.5l1-1.5-1.5-.7.4-.3a12 12 0 0 0 7.2 0l.4.3-1.5.7 1 1.5c2-.5 3.5-1.3 5-2.5.6-4-.4-8-2.5-12z"/>
@@ -720,6 +1016,8 @@ footer {
         <!-- TELEGRAM -->
 
         <div class="nav-item telegram">
+
+            <div class="nav-number">05</div>
 
             <svg viewBox="0 0 24 24">
                 <path d="m22 2-7 20-4-9-9-4z"/>
@@ -747,24 +1045,24 @@ footer {
     </section>
 
 
-    <!-- BOTTOM INFORMATION -->
+    <!-- INFORMATION PANEL -->
 
-    <section class="bottom-info">
+    <section class="bottom-panel">
 
-        <div class="info-block">
+        <div class="info">
 
             <div class="info-label">
                 PRIMARY LANGUAGE
             </div>
 
             <div class="info-value">
-                <span>01</span> &nbsp; C++
+                <span>01 /</span> C++
             </div>
 
         </div>
 
 
-        <div class="info-block">
+        <div class="info">
 
             <div class="info-label">
                 GAME ENGINES
@@ -777,7 +1075,7 @@ footer {
         </div>
 
 
-        <div class="info-block">
+        <div class="info">
 
             <div class="info-label">
                 SPECIALIZATION
@@ -790,14 +1088,14 @@ footer {
         </div>
 
 
-        <div class="info-block">
+        <div class="info">
 
             <div class="info-label">
-                CURRENT FOCUS
+                CURRENT STATUS
             </div>
 
             <div class="info-value">
-                <span>●</span> Development
+                <span>●</span> Developing
             </div>
 
         </div>
@@ -812,11 +1110,12 @@ footer {
 <footer>
 
     <div>
-        NEXUS — PERSONAL DEVELOPER PORTFOLIO
+        NEXUS / PERSONAL DEVELOPER PORTFOLIO
     </div>
 
-    <div>
-        DESIGNED TO BUILD
+    <div class="footer-right">
+        <span>DESIGNED TO BUILD</span>
+        <span>© 2026</span>
     </div>
 
 </footer>
