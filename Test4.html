@@ -1,0 +1,1081 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Field Notes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #101923;
+    --surface: #182531;
+    --surface-light: #20313e;
+    --text: #e8edf0;
+    --muted: #82909b;
+    --blue: #477dff;
+    --cyan: #65d8d0;
+    --orange: #ff875b;
+    --yellow: #f0c96a;
+    --line: rgba(232,237,240,.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 75% 15%, rgba(71,125,255,.10), transparent 35%),
+        radial-gradient(ellipse at 10% 85%, rgba(101,216,208,.06), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .14;
+    background-image:
+        radial-gradient(rgba(255,255,255,.5) .5px, transparent .5px);
+    background-size: 5px 5px;
+    z-index: 10;
+}
+
+.page {
+    max-width: 1500px;
+    margin: auto;
+    padding: 28px 5%;
+    position: relative;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.header-center {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--cyan);
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px rgba(101,216,208,.7);
+}
+
+/* INTRO */
+
+.intro {
+    padding: 65px 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+}
+
+.intro-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.intro h1 {
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: .88;
+    letter-spacing: -7px;
+    font-weight: 700;
+}
+
+.intro h1 span {
+    color: var(--blue);
+}
+
+.intro-description {
+    max-width: 260px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    padding-bottom: 7px;
+}
+
+/* WORKSPACE */
+
+.workspace {
+    position: relative;
+    min-height: 590px;
+    margin-top: 20px;
+    border: 1px solid var(--line);
+    background:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        rgba(16,25,35,.6);
+    background-size: 35px 35px;
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0 35px 90px rgba(0,0,0,.2);
+}
+
+/* DESK LABEL */
+
+.workspace-label {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    z-index: 5;
+}
+
+.workspace-coordinate {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    z-index: 5;
+}
+
+/* PROFILE PRINT */
+
+.profile-print {
+    position: absolute;
+    width: 280px;
+    height: 355px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -48%) rotate(-5deg);
+    background: #e4dfd0;
+    padding: 12px 12px 45px;
+    box-shadow: 12px 20px 45px rgba(0,0,0,.4);
+    z-index: 3;
+    animation: printFloat 7s ease-in-out infinite;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #b7b6ad;
+    position: relative;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+}
+
+.profile-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, rgba(71,125,255,.15), transparent 60%);
+    mix-blend-mode: multiply;
+}
+
+.print-caption {
+    position: absolute;
+    bottom: 13px;
+    left: 14px;
+    color: #242a2d;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.print-stamp {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    right: -25px;
+    top: -25px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #1b2025;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    transform: rotate(12deg);
+    z-index: 4;
+}
+
+/* FLOATING NOTES */
+
+.note {
+    position: absolute;
+    padding: 17px;
+    box-shadow: 8px 12px 25px rgba(0,0,0,.24);
+    z-index: 4;
+    transition: transform .35s ease;
+}
+
+.note:hover {
+    transform: translateY(-7px) rotate(0deg) !important;
+}
+
+.note small {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    opacity: .7;
+}
+
+.note strong {
+    display: block;
+    font-size: 18px;
+    line-height: 1.15;
+}
+
+/* BLUE NOTE */
+
+.note-blue {
+    background: var(--blue);
+    color: white;
+    width: 190px;
+    left: 8%;
+    top: 17%;
+    transform: rotate(-6deg);
+}
+
+.note-blue strong {
+    font-size: 24px;
+    letter-spacing: -1px;
+}
+
+/* YELLOW NOTE */
+
+.note-yellow {
+    background: var(--yellow);
+    color: #26313a;
+    width: 170px;
+    right: 10%;
+    top: 13%;
+    transform: rotate(5deg);
+}
+
+.note-yellow strong {
+    font-size: 17px;
+}
+
+/* CYAN NOTE */
+
+.note-cyan {
+    background: var(--cyan);
+    color: #173039;
+    width: 190px;
+    left: 13%;
+    bottom: 13%;
+    transform: rotate(4deg);
+}
+
+.note-cyan strong {
+    font-size: 20px;
+}
+
+/* ORANGE NOTE */
+
+.note-orange {
+    background: var(--orange);
+    color: #29201e;
+    width: 175px;
+    right: 9%;
+    bottom: 15%;
+    transform: rotate(-5deg);
+}
+
+.note-orange strong {
+    font-size: 21px;
+}
+
+/* MINI CODE WINDOW */
+
+.code-window {
+    position: absolute;
+    width: 220px;
+    right: 24%;
+    top: 8%;
+    background: #1b252e;
+    border: 1px solid rgba(255,255,255,.17);
+    box-shadow: 10px 15px 35px rgba(0,0,0,.25);
+    transform: rotate(3deg);
+    z-index: 2;
+}
+
+.window-bar {
+    height: 30px;
+    background: #26343f;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 5px;
+}
+
+.window-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #78838b;
+}
+
+.window-title {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+}
+
+.code-content {
+    padding: 15px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    line-height: 2;
+    color: #9daeb7;
+}
+
+.code-content .purple {
+    color: #b7a0ff;
+}
+
+.code-content .green {
+    color: var(--cyan);
+}
+
+.code-content .orange {
+    color: var(--orange);
+}
+
+/* SMALL DECORATIONS */
+
+.tape {
+    position: absolute;
+    width: 80px;
+    height: 20px;
+    background: rgba(232,225,199,.48);
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    z-index: 6;
+}
+
+.cross {
+    position: absolute;
+    color: var(--orange);
+    font-size: 27px;
+    font-weight: 400;
+    z-index: 2;
+}
+
+.cross.one {
+    left: 43%;
+    top: 17%;
+}
+
+.cross.two {
+    right: 37%;
+    bottom: 18%;
+}
+
+.orbit {
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border: 1px dashed rgba(101,216,208,.2);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* BOTTOM DESK BAR */
+
+.desk-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 20px;
+    background: #17232d;
+    border-top: 1px solid var(--line);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* DOCK */
+
+.dock-section {
+    padding: 45px 0 35px;
+}
+
+.dock-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.dock-heading h2 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.dock-heading span {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+}
+
+.dock {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: rgba(24,37,49,.8);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.dock-item {
+    width: 105px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    transition: .25s ease;
+}
+
+.dock-item:hover {
+    background: var(--surface-light);
+    border-color: var(--line);
+    transform: translateY(-5px);
+}
+
+.dock-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-light);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cyan);
+}
+
+.dock-item:nth-child(2) .dock-icon {
+    color: var(--orange);
+}
+
+.dock-item:nth-child(3) .dock-icon {
+    color: var(--yellow);
+}
+
+.dock-item:nth-child(4) .dock-icon {
+    color: #9c8bff;
+}
+
+.dock-item:nth-child(5) .dock-icon {
+    color: #69aaff;
+}
+
+.dock-item:nth-child(6) .dock-icon {
+    color: var(--cyan);
+}
+
+.dock-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #b5c0c7;
+}
+
+/* TECH STRIP */
+
+.tech-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 25px 0 35px;
+}
+
+.tech-item {
+    border-left: 2px solid var(--blue);
+    padding-left: 13px;
+}
+
+.tech-item small {
+    display: block;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.tech-item strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+footer span:last-child {
+    color: var(--cyan);
+}
+
+/* ANIMATION */
+
+@keyframes printFloat {
+    0%, 100% {
+        transform: translate(-50%, -48%) rotate(-5deg);
+    }
+    50% {
+        transform: translate(-50%, -51%) rotate(-3deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .workspace {
+        min-height: 560px;
+    }
+
+    .note-blue {
+        left: 4%;
+    }
+
+    .note-yellow {
+        right: 4%;
+    }
+
+    .note-cyan {
+        left: 5%;
+    }
+
+    .note-orange {
+        right: 4%;
+    }
+
+    .code-window {
+        right: 17%;
+    }
+
+    .profile-print {
+        width: 245px;
+        height: 320px;
+    }
+}
+
+@media (max-width: 650px) {
+    .page {
+        padding: 20px 5%;
+    }
+
+    .header-center {
+        display: none;
+    }
+
+    .header-right {
+        font-size: 8px;
+    }
+
+    .intro {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 50px 0 20px;
+        gap: 20px;
+    }
+
+    .intro h1 {
+        font-size: clamp(55px, 13vw, 80px);
+        letter-spacing: -5px;
+    }
+
+    .intro-description {
+        max-width: 330px;
+    }
+
+    .workspace {
+        min-height: 790px;
+        margin-top: 15px;
+    }
+
+    .profile-print {
+        width: 210px;
+        height: 275px;
+        top: 46%;
+    }
+
+    .orbit {
+        width: 290px;
+        height: 290px;
+    }
+
+    .note {
+        padding: 12px;
+    }
+
+    .note small {
+        margin-bottom: 8px;
+        font-size: 8px;
+    }
+
+    .note strong {
+        font-size: 14px;
+    }
+
+    .note-blue {
+        width: 135px;
+        left: 5%;
+        top: 12%;
+    }
+
+    .note-blue strong {
+        font-size: 18px;
+    }
+
+    .note-yellow {
+        width: 125px;
+        right: 5%;
+        top: 25%;
+    }
+
+    .note-cyan {
+        width: 140px;
+        left: 5%;
+        bottom: 10%;
+    }
+
+    .note-orange {
+        width: 130px;
+        right: 5%;
+        bottom: 12%;
+    }
+
+    .code-window {
+        width: 165px;
+        right: 5%;
+        top: 5%;
+        transform: rotate(2deg) scale(.8);
+        transform-origin: top right;
+    }
+
+    .workspace-label {
+        top: 15px;
+        left: 15px;
+        font-size: 8px;
+    }
+
+    .workspace-coordinate {
+        display: none;
+    }
+
+    .cross.one {
+        left: 42%;
+        top: 25%;
+    }
+
+    .cross.two {
+        right: 40%;
+        bottom: 28%;
+    }
+
+    .desk-footer {
+        font-size: 8px;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .dock {
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .dock-item {
+        width: 90px;
+        min-height: 85px;
+    }
+
+    .dock-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .tech-strip {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 25px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 380px) {
+    .workspace {
+        min-height: 760px;
+    }
+
+    .profile-print {
+        width: 180px;
+        height: 245px;
+    }
+
+    .note-blue {
+        width: 120px;
+    }
+
+    .note-yellow {
+        width: 112px;
+    }
+
+    .note-cyan {
+        width: 125px;
+    }
+
+    .note-orange {
+        width: 115px;
+    }
+
+    .dock-item {
+        width: 80px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <div class="logo">NEXUS<span>.</span></div>
+
+        <div class="header-center">
+            Personal workspace / Field notes
+        </div>
+
+        <div class="header-right">
+            <span class="status-dot"></span>
+            Currently creating
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="intro">
+
+            <div>
+                <div class="intro-label">
+                    [ A digital workspace / 2026 ]
+                </div>
+
+                <h1>
+                    IDEAS INTO<br>
+                    <span>REALITY.</span>
+                </h1>
+            </div>
+
+            <p class="intro-description">
+                A personal space for code, experiments,
+                creative thinking and building things
+                that shouldn't exist yet.
+            </p>
+
+        </section>
+
+
+        <section class="workspace">
+
+            <div class="workspace-label">
+                DESKTOP / WORKSPACE_001
+            </div>
+
+            <div class="workspace-coordinate">
+                51° 18' N / 09° 29' E
+            </div>
+
+
+            <div class="orbit"></div>
+
+
+            <!-- PROFILE PHOTO -->
+
+            <div class="profile-print">
+
+                <div class="tape"></div>
+
+                <div class="profile-photo">
+                    <img
+                        src="Assets/file_00000000577c820aa374caf6c67715aa.png"
+                        alt="Profile portrait"
+                    >
+                </div>
+
+                <div class="print-caption">
+                    NEXUS / THE DEVELOPER
+                </div>
+
+                <div class="print-stamp">
+                    PERSONAL<br>ARCHIVE
+                </div>
+
+            </div>
+
+
+            <!-- BLUE NOTE -->
+
+            <div class="note note-blue">
+                <small>01 / IDENTITY</small>
+                <strong>
+                    SOFTWARE<br>
+                    DEVELOPER.
+                </strong>
+            </div>
+
+
+            <!-- YELLOW NOTE -->
+
+            <div class="note note-yellow">
+                <small>02 / CURRENT STACK</small>
+                <strong>
+                    C++<br>
+                    LUA<br>
+                    UNREAL / O3DE
+                </strong>
+            </div>
+
+
+            <!-- CYAN NOTE -->
+
+            <div class="note note-cyan">
+                <small>03 / INTEREST</small>
+                <strong>
+                    GAMEPLAY<br>
+                    SYSTEMS
+                </strong>
+            </div>
+
+
+            <!-- ORANGE NOTE -->
+
+            <div class="note note-orange">
+                <small>04 / MINDSET</small>
+                <strong>
+                    BUILD.<br>
+                    BREAK.<br>
+                    IMPROVE.
+                </strong>
+            </div>
+
+
+            <!-- CODE WINDOW -->
+
+            <div class="code-window">
+
+                <div class="window-bar">
+                    <span class="window-dot"></span>
+                    <span class="window-dot"></span>
+                    <span class="window-dot"></span>
+                    <span class="window-title">main.cpp</span>
+                </div>
+
+                <div class="code-content">
+                    <span class="purple">class</span> Developer {<br>
+                    &nbsp;&nbsp;<span class="green">public:</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="orange">void</span> create() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ideas.build();<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    };
+                </div>
+
+            </div>
+
+
+            <div class="cross one">+</div>
+            <div class="cross two">✳</div>
+
+
+            <div class="desk-footer">
+                <span>Workspace status: active</span>
+                <span>Ideas / Experiments / Development</span>
+                <span>Collection 001</span>
+            </div>
+
+        </section>
+
+
+        <!-- DOCK -->
+
+        <section class="dock-section">
+
+            <div class="dock-heading">
+                <h2>Quick access</h2>
+                <span>PERSONAL CONNECTIONS / 06 ITEMS</span>
+            </div>
+
+
+            <div class="dock">
+
+                <div class="dock-item">
+                    <div class="dock-icon">GH</div>
+                    <span class="dock-label">GitHub</span>
+                </div>
+
+                <div class="dock-item">
+                    <div class="dock-icon">CV</div>
+                    <span class="dock-label">Resume</span>
+                </div>
+
+                <div class="dock-item">
+                    <div class="dock-icon">✉</div>
+                    <span class="dock-label">Email</span>
+                </div>
+
+                <div class="dock-item">
+                    <div class="dock-icon">D</div>
+                    <span class="dock-label">Discord</span>
+                </div>
+
+                <div class="dock-item">
+                    <div class="dock-icon">➤</div>
+                    <span class="dock-label">Telegram</span>
+                </div>
+
+                <div class="dock-item">
+                    <div class="dock-icon">$_</div>
+                    <span class="dock-label">Terminal</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECHNICAL PROFILE -->
+
+        <section class="tech-strip">
+
+            <div class="tech-item">
+                <small>Languages</small>
+                <strong>C++ / Lua</strong>
+            </div>
+
+            <div class="tech-item">
+                <small>Engines</small>
+                <strong>Unreal / O3DE</strong>
+            </div>
+
+            <div class="tech-item">
+                <small>Specialization</small>
+                <strong>Gameplay Systems</strong>
+            </div>
+
+            <div class="tech-item">
+                <small>Environment</small>
+                <strong>Development</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <span>© 2026 NEXUS</span>
+        <span>Ideas are worth building</span>
+        <span>Field notes / 001</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
