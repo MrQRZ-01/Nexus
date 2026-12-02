@@ -4,15 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Spatial Desktop</title>
+<title>NEXUS — Developer Workspace</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
     --black: #08090B;
-    --panel: rgba(15, 16, 20, .94);
-    --panel-light: rgba(24, 25, 30, .92);
+    --panel: rgba(15, 16, 20, .92);
 
     --red: #ED1745;
     --red-light: #FF365F;
@@ -29,8 +28,8 @@
     --muted: #777B84;
 
     --border: rgba(255,255,255,.09);
-    --red-glow: rgba(237,23,69,.22);
-    --cyan-glow: rgba(56,220,203,.13);
+
+    --ease: cubic-bezier(.2,.8,.2,1);
 }
 
 * {
@@ -39,9 +38,12 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     width: 100%;
-    height: 100vh;
+    height: 100%;
+}
+
+body {
     overflow: hidden;
     background: var(--black);
     color: var(--white);
@@ -49,9 +51,9 @@ body {
     user-select: none;
 }
 
-/* ==================================================
-   BACKGROUND ARCHITECTURE
-================================================== */
+/* =========================================
+   MAIN DESKTOP
+========================================= */
 
 .desktop {
     position: relative;
@@ -59,13 +61,29 @@ body {
     height: 100vh;
     overflow: hidden;
     isolation: isolate;
+
     background:
-        radial-gradient(ellipse at 18% 72%, rgba(237,23,69,.12), transparent 34%),
-        radial-gradient(ellipse at 83% 24%, rgba(56,220,203,.09), transparent 34%),
-        linear-gradient(135deg, #090A0D 0%, #0C0D11 48%, #08090B 100%);
+        radial-gradient(
+            ellipse at 16% 70%,
+            rgba(237,23,69,.13),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 85% 22%,
+            rgba(56,220,203,.10),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #090A0D 0%,
+            #0C0D11 48%,
+            #08090B 100%
+        );
 }
 
-/* Large architectural grid */
+/* =========================================
+   BACKGROUND GRID
+========================================= */
 
 .desktop::before {
     content: "";
@@ -73,14 +91,31 @@ body {
     inset: 0;
     z-index: -3;
     opacity: .24;
+
     background-image:
-        linear-gradient(rgba(180,185,195,.10) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(180,185,195,.10) 1px, transparent 1px);
+        linear-gradient(
+            rgba(180,185,195,.10) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(180,185,195,.10) 1px,
+            transparent 1px
+        );
+
     background-size: 64px 64px;
-    mask-image: linear-gradient(to bottom, black, transparent 95%);
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 95%
+        );
 }
 
-/* Background radial architecture */
+/* =========================================
+   BACKGROUND ARCHITECTURE
+========================================= */
 
 .architecture {
     position: absolute;
@@ -94,7 +129,6 @@ body {
     position: absolute;
     border: 1px solid rgba(255,255,255,.09);
     border-radius: 50%;
-    transform: rotate(-24deg);
 }
 
 .orbit.one {
@@ -103,14 +137,16 @@ body {
     top: 8%;
     right: -15%;
     border-color: rgba(56,220,203,.19);
+    transform: rotate(-24deg);
 }
 
 .orbit.two {
     width: 1050px;
     height: 480px;
-    top: 0%;
+    top: 0;
     right: -22%;
     border-color: rgba(237,23,69,.16);
+    transform: rotate(-24deg);
 }
 
 .orbit.three {
@@ -130,6 +166,8 @@ body {
     border-color: rgba(255,255,255,.08);
     transform: rotate(28deg);
 }
+
+/* Orbital dots */
 
 .orbit-dot {
     position: absolute;
@@ -159,7 +197,7 @@ body {
     height: 4px;
 }
 
-/* Geometric corner lines */
+/* Background corner geometry */
 
 .corner {
     position: absolute;
@@ -186,45 +224,33 @@ body {
 }
 
 .corner.top-left {
-    top: 100px;
+    top: 105px;
     left: 35px;
 }
 
 .corner.bottom-right {
     right: 35px;
-    bottom: 90px;
+    bottom: 35px;
     transform: rotate(180deg);
 }
 
 .corner.top-left::before {
-    background: linear-gradient(90deg, var(--red), transparent);
+    background: linear-gradient(
+        90deg,
+        var(--red),
+        transparent
+    );
 }
 
 .corner.bottom-right::after {
-    background: linear-gradient(180deg, var(--cyan), transparent);
+    background: linear-gradient(
+        180deg,
+        var(--cyan),
+        transparent
+    );
 }
 
-/* Background details */
-
-.background-label {
-    position: absolute;
-    color: rgba(255,255,255,.18);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
-    pointer-events: none;
-}
-
-.bg-label-one {
-    left: 55px;
-    bottom: 105px;
-}
-
-.bg-label-two {
-    right: 55px;
-    top: 105px;
-    writing-mode: vertical-rl;
-}
+/* Background crosses */
 
 .background-cross {
     position: absolute;
@@ -267,48 +293,84 @@ body {
     left: 65%;
 }
 
-/* ==================================================
+/* Background labels */
+
+.background-label {
+    position: absolute;
+    color: rgba(255,255,255,.18);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.bg-label-one {
+    left: 55px;
+    bottom: 85px;
+}
+
+.bg-label-two {
+    right: 55px;
+    top: 110px;
+    writing-mode: vertical-rl;
+}
+
+/* =========================================
    TOP BAR
-================================================== */
+========================================= */
 
 .topbar {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 64px;
+    height: 68px;
     padding: 0 35px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(8,9,11,.72);
+
+    background: rgba(8,9,11,.78);
     border-bottom: 1px solid rgba(255,255,255,.08);
-    backdrop-filter: blur(18px);
-    z-index: 1000;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    z-index: 100;
 }
+
+/* =========================================
+   BRAND
+========================================= */
 
 .brand {
     display: flex;
     align-items: center;
     gap: 13px;
+    min-width: 190px;
 }
 
 .brand-mark {
-    width: 28px;
-    height: 28px;
+    position: relative;
+    width: 25px;
+    height: 25px;
     border: 2px solid var(--red);
     transform: rotate(45deg);
-    position: relative;
+    transition: transform .6s var(--ease);
+}
+
+.brand:hover .brand-mark {
+    transform: rotate(135deg);
 }
 
 .brand-mark::after {
     content: "";
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     background: var(--red);
-    top: 8px;
-    left: 8px;
+    top: 7px;
+    left: 7px;
 }
 
 .brand-name {
@@ -321,29 +383,154 @@ body {
     color: var(--red);
 }
 
-.workspace {
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.navigation {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--gray);
-    font-size: 10px;
-    letter-spacing: 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
+
+/* Navigation button */
+
+.nav-button {
+    position: relative;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 8px;
+
+    color: var(--gray-light);
+
+    cursor: pointer;
+    outline: none;
+
+    transition:
+        background .3s var(--ease),
+        border-color .3s var(--ease),
+        color .3s var(--ease),
+        transform .3s var(--ease),
+        box-shadow .3s var(--ease);
+}
+
+/* Hover */
+
+.nav-button:hover {
+    background: rgba(255,255,255,.09);
+    border-color: rgba(255,255,255,.22);
+    color: var(--white);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.25);
+}
+
+/* Click animation only: no action */
+
+.nav-button:active {
+    transform: translateY(0) scale(.93);
+    background: rgba(237,23,69,.10);
+    border-color: rgba(237,23,69,.5);
+}
+
+/* Icon */
+
+.nav-button svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+        transform .35s var(--ease),
+        opacity .35s var(--ease);
+}
+
+.nav-button:hover svg {
+    transform: scale(1.12);
+}
+
+/* Tooltip */
+
+.nav-button::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+    top: calc(100% + 13px);
+    left: 50%;
+
+    transform: translate(-50%, -5px);
+
+    padding: 7px 10px;
+
+    background: #17191E;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 4px;
+
+    color: var(--gray-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .2s ease,
+        transform .2s ease,
+        visibility .2s ease;
+
+    pointer-events: none;
+    z-index: 200;
+}
+
+.nav-button:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* =========================================
+   TOP RIGHT STATUS
+========================================= */
 
 .top-right {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 22px;
+    min-width: 190px;
 }
 
 .online {
     display: flex;
     align-items: center;
     gap: 8px;
+
+    color: var(--cyan);
     font-size: 10px;
     letter-spacing: 2px;
-    color: var(--cyan);
 }
 
 .online-dot {
@@ -352,6 +539,20 @@ body {
     background: var(--cyan);
     border-radius: 50%;
     box-shadow: 0 0 10px var(--cyan);
+
+    animation: onlinePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes onlinePulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px var(--cyan);
+    }
+
+    50% {
+        opacity: .55;
+        box-shadow: 0 0 3px var(--cyan);
+    }
 }
 
 .top-clock {
@@ -360,569 +561,339 @@ body {
     font-size: 12px;
 }
 
-/* ==================================================
-   DESKTOP ICONS
-================================================== */
+/* =========================================
+   CENTRAL WORKSPACE
+========================================= */
 
-.desktop-icons {
+.workspace-area {
     position: absolute;
-    top: 105px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    z-index: 10;
-}
 
-.desktop-icon {
-    width: 100px;
-    height: 92px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    transition: .25s ease;
-}
+    top: 68px;
+    bottom: 48px;
+    left: 0;
+    right: 0;
 
-.desktop-icon:hover {
-    background: rgba(255,255,255,.055);
-    border-color: rgba(255,255,255,.09);
-    transform: translateY(-4px);
-}
-
-.desktop-icon.selected {
-    background: rgba(237,23,69,.09);
-    border-color: rgba(237,23,69,.35);
-}
-
-.icon-shape {
-    width: 39px;
-    height: 39px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255,255,255,.22);
-    background: rgba(25,26,31,.85);
-    border-radius: 9px;
-    color: var(--gray-light);
-    font-size: 17px;
-    font-weight: 600;
-    transition: .25s ease;
+
+    padding: 35px;
+
+    z-index: 1;
 }
 
-.desktop-icon.selected .icon-shape {
-    border-color: var(--red);
-    color: var(--red-light);
-    box-shadow: 0 0 18px rgba(237,23,69,.14);
-}
+/*
+   Empty central workspace.
+   This area is intentionally blank.
+*/
 
-.icon-label {
-    color: var(--gray-light);
-    font-size: 10px;
-    letter-spacing: 1px;
-}
+.central-panel {
+    position: relative;
 
-/* ==================================================
-   WINDOWS
-================================================== */
+    width: min(1050px, 100%);
+    height: min(610px, 100%);
 
-.window {
-    position: absolute;
-    width: 420px;
-    min-height: 250px;
-    background: var(--panel);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 9px;
-    overflow: hidden;
-    backdrop-filter: blur(22px);
+    background: rgba(10,11,14,.32);
+
+    border: 1px solid rgba(255,255,255,.075);
+    border-radius: 12px;
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
     box-shadow:
-        0 25px 80px rgba(0,0,0,.5),
-        0 0 35px rgba(0,0,0,.15);
-    z-index: 20;
-    animation: windowIn .35s ease;
+        0 30px 100px rgba(0,0,0,.15),
+        inset 0 0 60px rgba(255,255,255,.008);
+
+    overflow: hidden;
 }
 
-@keyframes windowIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+/* Subtle panel edge details */
+
+.central-panel::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 35px;
+
+    width: 80px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        var(--red),
+        transparent
+    );
+
+    opacity: .65;
 }
 
-.window.hidden {
-    display: none;
+.central-panel::after {
+    content: "";
+    position: absolute;
+
+    right: 35px;
+    bottom: 0;
+
+    width: 80px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan)
+    );
+
+    opacity: .55;
 }
 
-.window-header {
-    height: 43px;
-    padding: 0 14px;
+/* =========================================
+   BOTTOM BAR
+========================================= */
+
+.bottom-bar {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 48px;
+
+    padding: 0 35px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(255,255,255,.035);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    cursor: grab;
+
+    background: rgba(8,9,11,.82);
+
+    border-top: 1px solid rgba(255,255,255,.08);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    z-index: 100;
 }
 
-.window-header:active {
-    cursor: grabbing;
-}
-
-.window-title {
+.bottom-left {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--gray-light);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1.5px;
 }
 
-.window-title::before {
-    content: "";
+.bottom-symbol {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
     background: var(--red);
     box-shadow: 0 0 8px var(--red);
+    transform: rotate(45deg);
 }
 
-.window-controls {
-    display: flex;
-    gap: 7px;
-}
-
-.window-control {
-    width: 22px;
-    height: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255,255,255,.13);
-    background: rgba(255,255,255,.04);
-    color: var(--gray);
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 12px;
-    transition: .2s;
-}
-
-.window-control:hover {
-    background: rgba(255,255,255,.12);
-    color: white;
-}
-
-.window-control.close:hover {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
-}
-
-.window-content {
-    padding: 23px;
-}
-
-/* ==================================================
-   PROFILE WINDOW
-================================================== */
-
-#profileWindow {
-    top: 255px;
-    left: calc(50% - 440px);
-    width: 420px;
-}
-
-.profile-layout {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-.profile-image {
-    width: 105px;
-    height: 125px;
-    object-fit: cover;
-    border-radius: 5px;
-    border: 1px solid rgba(255,255,255,.16);
-    background: #17181D;
-}
-
-.profile-info {
-    flex: 1;
-}
-
-.profile-name {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
-}
-
-.profile-role {
-    color: var(--cyan);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    margin-bottom: 16px;
-}
-
-.profile-description {
-    color: var(--gray);
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-.profile-footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 22px;
-    padding-top: 15px;
-    border-top: 1px solid var(--border);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: var(--muted);
-}
-
-.profile-footer span:last-child {
-    color: var(--red-light);
-}
-
-/* ==================================================
-   SYSTEM WINDOW
-================================================== */
-
-#systemWindow {
-    top: 275px;
-    left: calc(50% + 45px);
-    width: 320px;
-}
-
-.system-heading {
+.bottom-label {
     color: var(--gray);
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
     letter-spacing: 2px;
-    margin-bottom: 17px;
 }
 
-.system-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 11px 0;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    font-size: 11px;
-}
-
-.system-row span:first-child {
-    color: var(--gray);
-}
-
-.system-row span:last-child {
-    color: var(--cyan);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-}
-
-/* ==================================================
-   TERMINAL WINDOW
-================================================== */
-
-#terminalWindow {
-    top: 445px;
-    left: calc(50% - 130px);
-    width: 490px;
-}
-
-.terminal-content {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    line-height: 2;
-    color: var(--gray-light);
-}
-
-.terminal-line {
-    display: block;
-}
-
-.terminal-prompt {
-    color: var(--cyan);
-}
-
-.terminal-command {
-    color: var(--red-light);
-}
-
-.terminal-muted {
-    color: var(--muted);
-}
-
-.terminal-cursor {
-    display: inline-block;
-    width: 7px;
-    height: 13px;
-    background: var(--cyan);
-    vertical-align: middle;
-    margin-left: 4px;
-    animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-/* ==================================================
-   TASKBAR
-================================================== */
-
-.taskbar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 62px;
+.bottom-right {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 30px;
-    background: rgba(8,9,11,.88);
-    border-top: 1px solid rgba(255,255,255,.09);
-    backdrop-filter: blur(20px);
-    z-index: 1000;
-}
+    gap: 18px;
 
-.taskbar-left,
-.taskbar-center,
-.taskbar-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.start-button {
-    height: 35px;
-    padding: 0 18px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--red);
-    border: 1px solid var(--red);
-    border-radius: 5px;
-    color: white;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.start-button:hover {
-    background: var(--red-light);
-    box-shadow: 0 0 22px rgba(237,23,69,.25);
-}
-
-.start-symbol {
-    font-size: 14px;
-}
-
-.task-item {
-    height: 35px;
-    padding: 0 14px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    background: rgba(255,255,255,.045);
-    color: var(--gray-light);
-    font-size: 10px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.task-item:hover {
-    background: rgba(255,255,255,.09);
-    border-color: rgba(255,255,255,.12);
-}
-
-.task-item.active {
-    border-color: rgba(237,23,69,.4);
-    background: rgba(237,23,69,.09);
-    color: var(--white);
-}
-
-.task-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--red);
-}
-
-.taskbar-right {
     color: var(--gray);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
 }
 
-.taskbar-status {
+.connection-status {
     color: var(--cyan);
 }
 
-.taskbar-clock {
-    color: var(--gray-light);
-    min-width: 55px;
-    text-align: right;
+/* =========================================
+   GENERAL INTERACTION ANIMATIONS
+========================================= */
+
+@keyframes softAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* ==================================================
-   MAXIMIZED WINDOW
-================================================== */
-
-.window.maximized {
-    top: 75px !important;
-    left: 15px !important;
-    width: calc(100% - 30px) !important;
-    height: calc(100% - 150px) !important;
-    z-index: 500;
+.topbar,
+.bottom-bar {
+    animation: softAppear .7s var(--ease) both;
 }
 
-.window.maximized .window-content {
-    max-height: calc(100% - 43px);
-    overflow: auto;
+.central-panel {
+    animation: softAppear .9s .1s var(--ease) both;
 }
 
-/* ==================================================
+/* =========================================
    RESPONSIVE
-================================================== */
+========================================= */
 
 @media (max-width: 900px) {
-    .desktop-icons {
-        gap: 4px;
-    }
 
-    .desktop-icon {
-        width: 78px;
-    }
-
-    #profileWindow {
-        left: 5%;
-        top: 245px;
-    }
-
-    #systemWindow {
-        left: auto;
-        right: 5%;
-        top: 245px;
-    }
-
-    #terminalWindow {
-        left: 50%;
-        transform: translateX(-50%);
-        top: 510px;
-    }
-
-    .workspace {
-        display: none;
-    }
-}
-
-@media (max-width: 650px) {
     .topbar {
-        padding: 0 16px;
+        padding: 0 20px;
     }
 
-    .brand-name {
-        font-size: 14px;
-    }
-
+    .brand,
     .top-right {
-        gap: 10px;
+        min-width: auto;
     }
 
-    .desktop-icons {
-        top: 85px;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 0 10px;
-        gap: 0;
-    }
-
-    .desktop-icon {
-        width: 75px;
-        height: 80px;
-    }
-
-    .icon-shape {
-        width: 33px;
-        height: 33px;
-    }
-
-    .window {
-        width: calc(100% - 30px) !important;
-        left: 15px !important;
-        transform: none !important;
-    }
-
-    #profileWindow {
-        top: 260px;
-    }
-
-    #systemWindow {
-        top: 490px;
-    }
-
-    #terminalWindow {
-        top: 720px;
-    }
-
-    .window.maximized {
-        top: 70px !important;
-        height: calc(100% - 140px) !important;
-    }
-
-    .taskbar {
-        padding: 0 12px;
-    }
-
-    .task-item {
-        padding: 0 9px;
-    }
-
-    .taskbar-right {
+    .navigation {
         gap: 5px;
     }
 
-    .taskbar-status {
+    .nav-button {
+        width: 39px;
+        height: 39px;
+    }
+
+    .nav-button svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .central-panel {
+        width: 100%;
+        height: 100%;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .topbar {
+        height: 65px;
+        padding: 0 14px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-name {
+        font-size: 13px;
+        letter-spacing: 3px;
+    }
+
+    .brand-mark {
+        width: 20px;
+        height: 20px;
+    }
+
+    .brand-mark::after {
+        width: 6px;
+        height: 6px;
+        top: 5px;
+        left: 5px;
+    }
+
+    .navigation {
+        position: relative;
+        left: auto;
+        transform: none;
+        gap: 3px;
+    }
+
+    .nav-button {
+        width: 32px;
+        height: 36px;
+        border-radius: 6px;
+    }
+
+    .nav-button svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .top-right {
         display: none;
     }
 
-    .corner,
-    .background-label {
+    .workspace-area {
+        top: 65px;
+        bottom: 45px;
+        padding: 14px;
+    }
+
+    .central-panel {
+        border-radius: 8px;
+    }
+
+    .bottom-bar {
+        height: 45px;
+        padding: 0 15px;
+    }
+
+    .bottom-label {
+        font-size: 8px;
+    }
+
+    .bottom-right {
+        gap: 8px;
+        font-size: 8px;
+    }
+
+    .bg-label-one,
+    .bg-label-two,
+    .corner {
         display: none;
     }
 }
 
-@media (max-height: 760px) {
-    #profileWindow {
-        top: 215px;
+@media (max-width: 390px) {
+
+    .brand-name {
+        display: none;
     }
 
-    #systemWindow {
-        top: 225px;
+    .navigation {
+        gap: 2px;
     }
 
-    #terminalWindow {
-        top: 455px;
+    .nav-button {
+        width: 31px;
+        height: 34px;
     }
+
+    .bottom-right {
+        gap: 5px;
+    }
+
+    .connection-status {
+        display: none;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
 }
 </style>
 </head>
@@ -931,8 +902,10 @@ body {
 
 <div class="desktop">
 
-    <!-- BACKGROUND -->
+    <!-- BACKGROUND ARCHITECTURE -->
+
     <div class="architecture">
+
         <div class="orbit one"></div>
         <div class="orbit two"></div>
         <div class="orbit three"></div>
@@ -956,21 +929,148 @@ body {
         <div class="background-label bg-label-two">
             SYSTEM ARCHITECTURE
         </div>
+
     </div>
 
+
     <!-- TOP BAR -->
+
     <header class="topbar">
 
+        <!-- BRAND -->
+
         <div class="brand">
+
             <div class="brand-mark"></div>
-            <div class="brand-name">NE<span>X</span>US</div>
+
+            <div class="brand-name">
+                NE<span>X</span>US
+            </div>
+
         </div>
 
-        <div class="workspace">
-            PERSONAL WORKSPACE / 01
-        </div>
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <!-- PROFILE -->
+
+            <button
+                class="nav-button"
+                type="button"
+                data-tooltip="PROFILE"
+                aria-label="Profile"
+            >
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="3.5"/>
+                    <path d="M5 20c0-3.5 2.8-6 7-6s7 2.5 7 6"/>
+                </svg>
+            </button>
+
+
+            <!-- EMAIL -->
+
+            <button
+                class="nav-button"
+                type="button"
+                data-tooltip="EMAIL"
+                aria-label="Email"
+            >
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="m4 7 8 6 8-6"/>
+                </svg>
+            </button>
+
+
+            <!-- TELEGRAM -->
+
+            <button
+                class="nav-button"
+                type="button"
+                data-tooltip="TELEGRAM"
+                aria-label="Telegram"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 3 3.8 9.7c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.3c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.5-2.4 5.1 3.8c.9.5 1.6.2 1.8-.9L23 4.5c.3-1.4-.5-2-2-1.5Z"/>
+                    <path d="m8 12.5 10.5-6.7-8.8 8.3"/>
+                </svg>
+            </button>
+
+
+            <!-- DISCORD -->
+
+            <button
+                class="nav-button"
+                type="button"
+                data-tooltip="DISCORD"
+                aria-label="Discord"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 6.5a15 15 0 0 1 10 0c1.5 2.2 2.3 4.8 2.3 7.5-.9 1.4-2.1 2.4-3.6 3.1l-.9-1.5"/>
+                    <path d="M7 6.5a15 15 0 0 0-2.3 7.5c.9 1.4 2.1 2.4 3.6 3.1l.9-1.5"/>
+                    <path d="M8.5 16.3c2.3.8 4.7.8 7 0"/>
+                    <circle cx="9" cy="11.5" r="1"/>
+                    <circle cx="15" cy="11.5" r="1"/>
+                </svg>
+            </button>
+
+
+            <!-- GITHUB -->
+
+            <button
+                class="nav-button"
+                type="button"
+                data-tooltip="GITHUB"
+                aria-label="GitHub"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 19c-4.2 1.3-4.2-2.1-5.8-2.5"/>
+                    <path d="M15 21v-3.5c0-1 .1-1.5-.5-2 3.3-.4 6.8-1.6 6.8-7.3 0-1.6-.6-2.9-1.6-4 .2-.5.7-2-.2-4.1 0 0-1.3-.4-4.2 1.6a14.5 14.5 0 0 0-7.6 0C4.8-.3 3.5.1 3.5.1c-.9 2.1-.4 3.6-.2 4.1-1 1.1-1.6 2.4-1.6 4 0 5.7 3.5 6.9 6.8 7.3-.5.5-.6 1.1-.6 2V21"/>
+                </svg>
+            </button>
+
+
+            <!-- RESUME -->
+
+            <button
+                class="nav-button"
+                type="button"
+                data-tooltip="RESUME"
+                aria-label="Resume"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                    <path d="M14 3v5h5"/>
+                    <path d="M9 13h6"/>
+                    <path d="M9 17h6"/>
+                </svg>
+            </button>
+
+
+            <!-- TERMINAL -->
+
+            <button
+                class="nav-button"
+                type="button"
+                data-tooltip="TERMINAL"
+                aria-label="Terminal"
+            >
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="m7 9 3 3-3 3"/>
+                    <path d="M13 15h4"/>
+                </svg>
+            </button>
+
+        </nav>
+
+
+        <!-- STATUS -->
 
         <div class="top-right">
+
             <div class="online">
                 <div class="online-dot"></div>
                 ONLINE
@@ -979,256 +1079,70 @@ body {
             <div class="top-clock" id="topClock">
                 00:00:00
             </div>
+
         </div>
 
     </header>
 
-    <!-- DESKTOP ICONS -->
-    <nav class="desktop-icons">
 
-        <div class="desktop-icon selected" data-window="profileWindow">
-            <div class="icon-shape">P</div>
-            <div class="icon-label">Profile</div>
-        </div>
+    <!-- CENTRAL EMPTY WORKSPACE -->
 
-        <div class="desktop-icon" data-link="github">
-            <div class="icon-shape">G</div>
-            <div class="icon-label">GitHub</div>
-        </div>
+    <main class="workspace-area">
 
-        <div class="desktop-icon" data-link="resume">
-            <div class="icon-shape">R</div>
-            <div class="icon-label">Resume</div>
-        </div>
+        <section
+            class="central-panel"
+            aria-label="Central workspace"
+        >
+            <!-- Intentionally empty -->
+        </section>
 
-        <div class="desktop-icon" data-link="email">
-            <div class="icon-shape">@</div>
-            <div class="icon-label">Email</div>
-        </div>
+    </main>
 
-        <div class="desktop-icon" data-link="discord">
-            <div class="icon-shape">D</div>
-            <div class="icon-label">Discord</div>
-        </div>
 
-        <div class="desktop-icon" data-link="telegram">
-            <div class="icon-shape">T</div>
-            <div class="icon-label">Telegram</div>
-        </div>
+    <!-- BOTTOM BAR -->
 
-    </nav>
+    <footer class="bottom-bar">
 
-    <!-- PROFILE WINDOW -->
-    <section class="window" id="profileWindow">
+        <div class="bottom-left">
 
-        <div class="window-header">
-            <div class="window-title">PROFILE.EXE</div>
+            <div class="bottom-symbol"></div>
 
-            <div class="window-controls">
-                <button class="window-control minimize">−</button>
-                <button class="window-control maximize">□</button>
-                <button class="window-control close">×</button>
-            </div>
-        </div>
-
-        <div class="window-content">
-
-            <div class="profile-layout">
-
-                <img
-                    src="Assets/profile.png"
-                    alt="Profile"
-                    class="profile-image"
-                >
-
-                <div class="profile-info">
-                    <div class="profile-name">DEVELOPER</div>
-
-                    <div class="profile-role">
-                        GAME & SOFTWARE ENGINEER
-                    </div>
-
-                    <div class="profile-description">
-                        Building systems, interactive experiences
-                        and software with a focus on technology
-                        and creative engineering.
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="profile-footer">
-                <span>USER / DEVELOPER</span>
-                <span>STATUS: ACTIVE</span>
+            <div class="bottom-label">
+                NEXUS / DEVELOPER SPACE
             </div>
 
         </div>
 
-    </section>
+        <div class="bottom-right">
 
-    <!-- SYSTEM WINDOW -->
-    <section class="window" id="systemWindow">
+            <span class="connection-status">
+                SYSTEM ONLINE
+            </span>
 
-        <div class="window-header">
-            <div class="window-title">SYSTEM.INFO</div>
-
-            <div class="window-controls">
-                <button class="window-control minimize">−</button>
-                <button class="window-control maximize">□</button>
-                <button class="window-control close">×</button>
-            </div>
-        </div>
-
-        <div class="window-content">
-
-            <div class="system-heading">
-                SYSTEM CONFIGURATION
-            </div>
-
-            <div class="system-row">
-                <span>Environment</span>
-                <span>NEXUS OS</span>
-            </div>
-
-            <div class="system-row">
-                <span>Programming</span>
-                <span>C++ / LUA</span>
-            </div>
-
-            <div class="system-row">
-                <span>Game Engine</span>
-                <span>UE / O3DE</span>
-            </div>
-
-            <div class="system-row">
-                <span>Workspace</span>
-                <span>DEVELOPMENT</span>
-            </div>
-
-            <div class="system-row">
-                <span>Connection</span>
-                <span>ESTABLISHED</span>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- TERMINAL WINDOW -->
-    <section class="window" id="terminalWindow">
-
-        <div class="window-header">
-            <div class="window-title">NEXUS.TERMINAL</div>
-
-            <div class="window-controls">
-                <button class="window-control minimize">−</button>
-                <button class="window-control maximize">□</button>
-                <button class="window-control close">×</button>
-            </div>
-        </div>
-
-        <div class="window-content">
-
-            <div class="terminal-content">
-
-                <span class="terminal-line">
-                    <span class="terminal-muted">
-                        NEXUS DEVELOPMENT ENVIRONMENT [Version 1.0]
-                    </span>
-                </span>
-
-                <span class="terminal-line">
-                    <span class="terminal-muted">
-                        Copyright (c) NEXUS. All rights reserved.
-                    </span>
-                </span>
-
-                <br>
-
-                <span class="terminal-line">
-                    <span class="terminal-prompt">user@nexus</span>:~$
-                    <span class="terminal-command">whoami</span>
-                </span>
-
-                <span class="terminal-line">
-                    Developer / Game & Software Engineer
-                </span>
-
-                <br>
-
-                <span class="terminal-line">
-                    <span class="terminal-prompt">user@nexus</span>:~$
-                    <span class="terminal-command">skills --list</span>
-                </span>
-
-                <span class="terminal-line">
-                    C++ / Lua / Unreal Engine / O3DE
-                </span>
-
-                <br>
-
-                <span class="terminal-line">
-                    <span class="terminal-prompt">user@nexus</span>:~$
-                    <span class="terminal-cursor"></span>
-                </span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- TASKBAR -->
-    <footer class="taskbar">
-
-        <div class="taskbar-left">
-
-            <button class="start-button" id="startButton">
-                <span class="start-symbol">✦</span>
-                START
-            </button>
-
-        </div>
-
-        <div class="taskbar-center">
-
-            <button class="task-item active" data-task="profileWindow">
-                <span class="task-dot"></span>
-                Profile
-            </button>
-
-            <button class="task-item" data-task="systemWindow">
-                <span class="task-dot"></span>
-                System
-            </button>
-
-            <button class="task-item" data-task="terminalWindow">
-                <span class="task-dot"></span>
-                Terminal
-            </button>
-
-        </div>
-
-        <div class="taskbar-right">
-            <span class="taskbar-status">CONNECTED</span>
             <span>ENG</span>
-            <span class="taskbar-clock" id="bottomClock">00:00</span>
+
+            <span id="bottomClock">
+                00:00
+            </span>
+
         </div>
 
     </footer>
 
 </div>
 
+
 <script>
 
-/* ==================================================
+/* =========================================
    CLOCK
-================================================== */
+========================================= */
 
 function updateClock() {
+
     const now = new Date();
 
-    const time = now.toLocaleTimeString("en-GB", {
+    const fullTime = now.toLocaleTimeString("en-GB", {
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit"
@@ -1239,289 +1153,26 @@ function updateClock() {
         minute: "2-digit"
     });
 
-    document.getElementById("topClock").textContent = time;
+    document.getElementById("topClock").textContent = fullTime;
+
     document.getElementById("bottomClock").textContent = shortTime;
+
 }
 
 updateClock();
+
 setInterval(updateClock, 1000);
 
 
-/* ==================================================
-   WINDOW MANAGEMENT
-================================================== */
-
-let highestZIndex = 30;
-
-const windows = document.querySelectorAll(".window");
-
-function focusWindow(win) {
-    highestZIndex++;
-    win.style.zIndex = highestZIndex;
-
-    updateTaskbar();
-}
-
-function openWindow(id) {
-    const win = document.getElementById(id);
-
-    if (!win) return;
-
-    win.classList.remove("hidden");
-    focusWindow(win);
-
-    updateTaskbar();
-}
-
-function closeWindow(win) {
-    win.classList.add("hidden");
-    win.classList.remove("maximized");
-
-    updateTaskbar();
-}
-
-function minimizeWindow(win) {
-    win.classList.add("hidden");
-
-    updateTaskbar();
-}
-
-function maximizeWindow(win) {
-    win.classList.toggle("maximized");
-    focusWindow(win);
-}
-
-
-/* ==================================================
-   WINDOW CONTROLS
-================================================== */
-
-windows.forEach(win => {
-
-    const header = win.querySelector(".window-header");
-
-    win.addEventListener("mousedown", () => {
-        focusWindow(win);
-    });
-
-    win.querySelector(".close").addEventListener("click", e => {
-        e.stopPropagation();
-        closeWindow(win);
-    });
-
-    win.querySelector(".minimize").addEventListener("click", e => {
-        e.stopPropagation();
-        minimizeWindow(win);
-    });
-
-    win.querySelector(".maximize").addEventListener("click", e => {
-        e.stopPropagation();
-        maximizeWindow(win);
-    });
-
-});
-
-
-/* ==================================================
-   WINDOW DRAGGING
-================================================== */
-
-let draggedWindow = null;
-let dragOffsetX = 0;
-let dragOffsetY = 0;
-let isDragging = false;
-
-windows.forEach(win => {
-
-    const header = win.querySelector(".window-header");
-
-    header.addEventListener("pointerdown", e => {
-
-        if (e.target.closest(".window-controls")) return;
-        if (win.classList.contains("maximized")) return;
-
-        draggedWindow = win;
-        isDragging = true;
-
-        const rect = win.getBoundingClientRect();
-
-        dragOffsetX = e.clientX - rect.left;
-        dragOffsetY = e.clientY - rect.top;
-
-        focusWindow(win);
-
-        header.setPointerCapture(e.pointerId);
-    });
-
-    header.addEventListener("pointermove", e => {
-
-        if (!isDragging || draggedWindow !== win) return;
-
-        const x = e.clientX - dragOffsetX;
-        const y = e.clientY - dragOffsetY;
-
-        const maxX = window.innerWidth - win.offsetWidth;
-        const maxY = window.innerHeight - win.offsetHeight - 62;
-
-        win.style.left = Math.max(0, Math.min(x, maxX)) + "px";
-        win.style.top = Math.max(64, Math.min(y, maxY)) + "px";
-
-    });
-
-    header.addEventListener("pointerup", () => {
-        isDragging = false;
-        draggedWindow = null;
-    });
-
-    header.addEventListener("pointercancel", () => {
-        isDragging = false;
-        draggedWindow = null;
-    });
-
-});
-
-
-/* ==================================================
-   DESKTOP ICON INTERACTIONS
-================================================== */
-
-const desktopIcons = document.querySelectorAll(".desktop-icon");
-
-desktopIcons.forEach(icon => {
-
-    icon.addEventListener("click", () => {
-
-        desktopIcons.forEach(item => {
-            item.classList.remove("selected");
-        });
-
-        icon.classList.add("selected");
-
-        const windowId = icon.dataset.window;
-
-        if (windowId) {
-            openWindow(windowId);
-        }
-
-        const linkType = icon.dataset.link;
-
-        if (linkType) {
-            handleExternalLink(linkType);
-        }
-
-    });
-
-});
-
-
-/* ==================================================
-   EXTERNAL LINKS
-   Replace these placeholder values with your own.
-================================================== */
-
-const links = {
-    github: "",
-    resume: "Assets/resume.pdf",
-    email: "",
-    discord: "",
-    telegram: ""
-};
-
-function handleExternalLink(type) {
-
-    const url = links[type];
-
-    if (!url) {
-        console.log("Set your " + type + " link in the links object.");
-        return;
-    }
-
-    if (type === "email") {
-        window.location.href = url.startsWith("mailto:")
-            ? url
-            : "mailto:" + url;
-        return;
-    }
-
-    window.open(url, "_blank");
-}
-
-
-/* ==================================================
-   TASKBAR INTERACTIONS
-================================================== */
-
-const taskItems = document.querySelectorAll(".task-item");
-
-taskItems.forEach(item => {
-
-    item.addEventListener("click", () => {
-
-        const id = item.dataset.task;
-        const win = document.getElementById(id);
-
-        if (!win) return;
-
-        if (win.classList.contains("hidden")) {
-            openWindow(id);
-        } else {
-            minimizeWindow(win);
-        }
-
-        updateTaskbar();
-
-    });
-
-});
-
-
-/* ==================================================
-   START BUTTON
-================================================== */
-
-document.getElementById("startButton").addEventListener("click", () => {
-
-    windows.forEach(win => {
-        win.classList.remove("hidden");
-    });
-
-    updateTaskbar();
-
-});
-
-
-/* ==================================================
-   TASKBAR ACTIVE STATE
-================================================== */
-
-function updateTaskbar() {
-
-    taskItems.forEach(item => {
-
-        const win = document.getElementById(item.dataset.task);
-
-        if (!win) return;
-
-        if (!win.classList.contains("hidden")) {
-            item.classList.add("active");
-        } else {
-            item.classList.remove("active");
-        }
-
-    });
-
-}
-
-
-/* ==================================================
-   INITIAL WINDOW ORDER
-================================================== */
-
-windows.forEach((win, index) => {
-    win.style.zIndex = 20 + index;
-});
-
-updateTaskbar();
+/*
+    Navigation buttons are intentionally inactive.
+
+    No click events are attached.
+    No content is opened.
+    No navigation takes place.
+
+    We will implement their functionality later.
+*/
 
 </script>
 
