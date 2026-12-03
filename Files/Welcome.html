@@ -23,114 +23,133 @@
     box-sizing: border-box;
 }
 
-html {
+html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
 }
 
 body {
-    width: 100%;
-    height: 100%;
-    min-height: 100vh;
-    min-height: 100svh;
+    position: relative;
     background: var(--bg);
     color: var(--white);
     font-family: 'Rajdhani', sans-serif;
-    overflow: hidden;
+    isolation: isolate;
 }
 
-/* ==============================
-   UNIFIED BACKGROUND
-============================== */
+/* =================================
+   GLOBAL BACKGROUND
+================================= */
 
 .background {
     position: fixed;
     inset: 0;
-    z-index: 0;
-    background:
-        radial-gradient(
-            ellipse at 50% 50%,
-            rgba(255,23,56,.09),
-            transparent 40%
-        ),
-        radial-gradient(
-            ellipse at 50% 50%,
-            rgba(0,245,223,.035),
-            transparent 70%
-        ),
-        var(--bg);
+    width: 100%;
+    height: 100%;
+    z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 50% 48%,
+            rgba(255,23,56,.10),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(0,245,223,.045),
+            transparent 72%
+        ),
+        #040607;
 }
 
 .grid {
     position: absolute;
     inset: -50%;
+
     background-image:
-        linear-gradient(rgba(0,245,223,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,245,223,.045) 1px, transparent 1px);
+        linear-gradient(rgba(0,245,223,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,223,.055) 1px, transparent 1px);
+
     background-size: 55px 55px;
-    transform: perspective(750px) rotateX(60deg) scale(1.7);
-    mask-image: radial-gradient(ellipse, black 5%, transparent 65%);
-    -webkit-mask-image: radial-gradient(ellipse, black 5%, transparent 65%);
+
+    transform:
+        perspective(750px)
+        rotateX(60deg)
+        scale(1.7);
+
+    transform-origin: center;
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 5%,
+        transparent 68%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 5%,
+        transparent 68%
+    );
 }
 
 .noise {
     position: absolute;
     inset: 0;
-    opacity: .07;
+    opacity: .065;
     pointer-events: none;
+
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
 
 .ambient {
     position: absolute;
-    width: 500px;
-    height: 500px;
+    width: 600px;
+    height: 600px;
     border-radius: 50%;
-    filter: blur(130px);
-    opacity: .13;
-    animation: ambient 9s ease-in-out infinite alternate;
+    filter: blur(145px);
+    opacity: .14;
+    animation: ambient 10s ease-in-out infinite alternate;
 }
 
 .ambient.red {
     background: var(--red);
-    left: -250px;
-    top: 10%;
+    left: -300px;
+    top: 5%;
 }
 
 .ambient.cyan {
     background: var(--cyan);
-    right: -250px;
-    bottom: -10%;
+    right: -300px;
+    bottom: -15%;
     animation-delay: -5s;
 }
 
 @keyframes ambient {
     to {
-        transform: scale(1.4);
-        opacity: .2;
+        transform: scale(1.35);
+        opacity: .22;
     }
 }
 
-/* SCANNER */
+/* SCANLINE */
 
 .scanline {
     position: absolute;
-    width: 100%;
-    height: 1px;
     top: -5%;
     left: 0;
+    width: 100%;
+    height: 1px;
+
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(0,245,223,.4),
+        rgba(0,245,223,.5),
         transparent
     );
-    animation: scan 11s linear infinite;
+
     opacity: .4;
+    animation: scan 12s linear infinite;
 }
 
 @keyframes scan {
@@ -139,48 +158,99 @@ body {
     }
 }
 
-/* NETWORK CANVAS */
+/* PARTICLE CANVAS */
 
 #network {
     position: absolute;
     inset: 0;
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
     pointer-events: none;
 }
 
-/* ==============================
+/* =================================
    MAIN SCENE
-============================== */
+================================= */
 
 .screen {
     position: relative;
-    z-index: 1;
     width: 100%;
     height: 100vh;
-    height: 100svh;
+    height: 100dvh;
     min-height: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    isolation: isolate;
+
     overflow: hidden;
 }
 
-/* ==============================
-   CORE
-============================== */
+/* =================================
+   ORBITS
+================================= */
+
+.orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    border: 1px solid rgba(0,245,223,.11);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.orbit.o1 {
+    width: 540px;
+    height: 540px;
+}
+
+.orbit.o2 {
+    width: 720px;
+    height: 720px;
+    border-style: dashed;
+    animation: spin 80s linear infinite;
+}
+
+.orbit.o3 {
+    width: 920px;
+    height: 920px;
+    border-color: rgba(255,23,56,.08);
+}
+
+.orbit.o4 {
+    width: 1100px;
+    height: 420px;
+    transform: translate(-50%, -50%) rotate(-24deg);
+    border-color: rgba(0,245,223,.08);
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* =================================
+   CENTRAL CORE
+================================= */
 
 .core-wrap {
     position: absolute;
     width: 370px;
     height: 370px;
+
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -50%);
     perspective: 900px;
-    z-index: 1;
+
+    z-index: 2;
     opacity: .85;
     pointer-events: none;
 }
@@ -196,6 +266,7 @@ body {
     0%, 100% {
         transform: rotateX(0deg) rotateY(0deg);
     }
+
     50% {
         transform: rotateX(12deg) rotateY(18deg);
     }
@@ -205,14 +276,29 @@ body {
     position: absolute;
     width: 125px;
     height: 125px;
-    border-radius: 50%;
+
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
     background:
-        radial-gradient(circle at 35% 30%, rgba(255,255,255,.18), transparent 12%),
-        radial-gradient(circle at 50% 50%, rgba(255,23,56,.22), rgba(255,23,56,.02) 55%, transparent 70%);
+        radial-gradient(
+            circle at 35% 30%,
+            rgba(255,255,255,.18),
+            transparent 12%
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255,23,56,.22),
+            rgba(255,23,56,.02) 55%,
+            transparent 70%
+        );
+
     border: 1px solid rgba(255,23,56,.45);
+
     box-shadow:
         inset 0 0 35px rgba(255,23,56,.15),
         0 0 35px rgba(255,23,56,.18),
@@ -237,19 +323,29 @@ body {
     position: absolute;
     width: 270px;
     height: 100px;
-    border: 1px solid rgba(0,245,223,.5);
-    border-radius: 50%;
+
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%) rotateX(68deg) rotateZ(20deg);
-    box-shadow: 0 0 12px rgba(0,245,223,.08);
+
+    border: 1px solid rgba(0,245,223,.5);
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotateX(68deg)
+        rotateZ(20deg);
 }
 
 .ring.r2 {
     width: 320px;
     height: 125px;
     border-color: rgba(255,23,56,.55);
-    transform: translate(-50%, -50%) rotateX(68deg) rotateZ(-35deg);
+
+    transform:
+        translate(-50%, -50%)
+        rotateX(68deg)
+        rotateZ(-35deg);
+
     animation: ringRotate 18s linear infinite;
 }
 
@@ -257,7 +353,11 @@ body {
     width: 220px;
     height: 220px;
     border-color: rgba(0,245,223,.18);
-    transform: translate(-50%, -50%) rotateY(70deg);
+
+    transform:
+        translate(-50%, -50%)
+        rotateY(70deg);
+
     animation: ringVertical 20s linear infinite;
 }
 
@@ -265,18 +365,27 @@ body {
     width: 350px;
     height: 350px;
     border-color: rgba(255,255,255,.08);
-    transform: translate(-50%, -50%) rotateX(70deg) rotateZ(15deg);
+
+    transform:
+        translate(-50%, -50%)
+        rotateX(70deg)
+        rotateZ(15deg);
 }
 
 @keyframes ringRotate {
     to {
-        transform: translate(-50%, -50%) rotateX(68deg) rotateZ(325deg);
+        transform:
+            translate(-50%, -50%)
+            rotateX(68deg)
+            rotateZ(325deg);
     }
 }
 
 @keyframes ringVertical {
     to {
-        transform: translate(-50%, -50%) rotateY(430deg);
+        transform:
+            translate(-50%, -50%)
+            rotateY(430deg);
     }
 }
 
@@ -284,79 +393,44 @@ body {
     position: absolute;
     width: 7px;
     height: 7px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
     border-radius: 50%;
     background: var(--cyan);
     box-shadow: 0 0 15px var(--cyan);
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
 }
 
-/* ==============================
-   ORBITS
-============================== */
-
-.orbit {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    border: 1px solid rgba(0,245,223,.1);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.orbit.o1 {
-    width: 540px;
-    height: 540px;
-}
-
-.orbit.o2 {
-    width: 720px;
-    height: 720px;
-    border-style: dashed;
-    animation: spin 80s linear infinite;
-}
-
-.orbit.o3 {
-    width: 920px;
-    height: 920px;
-    border-color: rgba(255,23,56,.07);
-}
-
-.orbit.o4 {
-    width: 1100px;
-    height: 420px;
-    transform: translate(-50%, -50%) rotate(-24deg);
-    border-color: rgba(0,245,223,.07);
-}
-
-@keyframes spin {
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
-}
-
-/* ==============================
+/* =================================
    CONTENT
-============================== */
+================================= */
 
 .content {
-    z-index: 5;
     position: relative;
-    width: min(950px, calc(100% - 40px));
+    z-index: 5;
+
+    width: min(1100px, calc(100% - 80px));
+    margin: 0 auto;
+
+    padding: 30px 15px;
+
     text-align: center;
-    padding: clamp(20px, 4vh, 40px) 10px;
+
     transition: transform .2s ease-out;
 }
 
 .eyebrow {
     color: var(--cyan);
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(8px, 1vw, 10px);
-    letter-spacing: clamp(2px, .5vw, 6px);
-    margin-bottom: clamp(18px, 3vh, 30px);
+
+    font-size: 10px;
+    letter-spacing: 5px;
+
+    margin-bottom: 30px;
+
     text-shadow: 0 0 12px rgba(0,245,223,.4);
 }
 
@@ -364,32 +438,42 @@ body {
 .eyebrow::after {
     content: "";
     display: inline-block;
-    width: clamp(12px, 3.5vw, 35px);
+
+    width: 35px;
     height: 1px;
+
     background: var(--cyan);
     vertical-align: middle;
-    margin: 0 clamp(5px, 1.3vw, 13px);
+
+    margin: 0 13px;
     opacity: .6;
 }
 
-/* MAIN TITLE */
+/* TITLE - DESKTOP FIX */
 
 h1 {
+    display: block;
     width: 100%;
     max-width: 100%;
+
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(24px, 6.6vw, 78px);
     font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: clamp(1px, .5vw, 6px);
-    white-space: normal;
-    overflow-wrap: break-word;
-    text-wrap: balance;
+
+    font-size: clamp(30px, 5vw, 68px);
+    line-height: 1.25;
+
+    letter-spacing: clamp(1px, .35vw, 5px);
+
+    white-space: nowrap;
+
+    text-align: center;
+
     text-shadow: 0 0 35px rgba(255,255,255,.06);
 }
 
 h1 span {
     color: var(--red);
+
     text-shadow:
         0 0 15px rgba(255,23,56,.5),
         0 0 50px rgba(255,23,56,.2);
@@ -397,25 +481,32 @@ h1 span {
 
 .subtitle {
     color: #b6c4c2;
-    font-size: clamp(11px, 1.6vw, 15px);
-    letter-spacing: clamp(2px, .5vw, 5px);
-    margin-top: clamp(15px, 2.5vh, 23px);
+
+    font-size: 15px;
+    letter-spacing: 5px;
+
+    margin-top: 23px;
+
     text-transform: uppercase;
 }
 
 .description {
     margin-top: 13px;
+
     color: #738183;
-    font-size: clamp(11px, 1.4vw, 13px);
-    letter-spacing: clamp(1px, .2vw, 2px);
+
+    font-size: 13px;
+    letter-spacing: 2px;
 }
 
-/* CENTER DECORATION */
+/* DIVIDER */
 
 .divider {
-    width: min(220px, 60%);
+    width: 220px;
     height: 1px;
-    margin: clamp(20px, 3vh, 28px) auto 0;
+
+    margin: 28px auto 0;
+
     background: linear-gradient(
         90deg,
         transparent,
@@ -423,25 +514,32 @@ h1 span {
         var(--cyan),
         transparent
     );
+
     position: relative;
+
     box-shadow: 0 0 12px rgba(0,245,223,.15);
 }
 
 .divider::after {
     content: "";
+
     position: absolute;
     left: 50%;
     top: 50%;
+
     width: 5px;
     height: 5px;
+
     background: var(--cyan);
+
     transform: translate(-50%, -50%) rotate(45deg);
+
     box-shadow: 0 0 12px var(--cyan);
 }
 
-/* ==============================
+/* =================================
    CORNERS
-============================== */
+================================= */
 
 .corner {
     position: absolute;
@@ -492,25 +590,31 @@ h1 span {
     transform: rotate(180deg);
 }
 
-/* ==============================
-   TOP / BOTTOM BARS
-============================== */
+/* =================================
+   HEADER / FOOTER
+================================= */
 
 .topbar,
 .bottombar {
     position: absolute;
     z-index: 10;
+
     left: 50%;
     transform: translateX(-50%);
+
     width: min(85%, 1200px);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    gap: 15px;
+
     font-family: 'Orbitron', sans-serif;
     font-size: 9px;
     letter-spacing: 2px;
+
     color: #778687;
-    gap: 12px;
 }
 
 .topbar {
@@ -542,10 +646,12 @@ h1 span {
 .online i {
     width: 6px;
     height: 6px;
-    flex-shrink: 0;
+
     border-radius: 50%;
+
     background: var(--cyan);
     box-shadow: 0 0 10px var(--cyan);
+
     animation: pulse 2s infinite;
 }
 
@@ -559,22 +665,53 @@ h1 span {
     color: var(--red);
 }
 
-/* ==============================
-   RESPONSIVE
-============================== */
+/* =================================
+   DESKTOP WINDOW ADJUSTMENTS
+================================= */
 
-@media(max-width: 900px) {
+@media (min-width: 1100px) {
+
+    .content {
+        width: min(1150px, calc(100% - 120px));
+    }
+
+    h1 {
+        font-size: clamp(48px, 4.7vw, 68px);
+        letter-spacing: 4px;
+    }
+
+    .core-wrap {
+        opacity: .8;
+    }
+
+}
+
+/* =================================
+   MEDIUM SCREENS
+================================= */
+
+@media (max-width: 1099px) {
+
+    .content {
+        width: calc(100% - 50px);
+    }
+
+    h1 {
+        font-size: clamp(30px, 5.5vw, 56px);
+        letter-spacing: 2px;
+    }
+
     .orbit.o4 {
         display: none;
     }
 
-    .topbar,
-    .bottombar {
-        width: 88%;
-    }
 }
 
-@media(max-width: 650px) {
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 650px) {
 
     .content {
         width: calc(100% - 24px);
@@ -582,19 +719,33 @@ h1 span {
     }
 
     h1 {
-        font-size: clamp(24px, 7.5vw, 48px);
-        letter-spacing: clamp(1px, .4vw, 3px);
-        line-height: 1.3;
+        white-space: normal;
+        font-size: clamp(24px, 7.5vw, 46px);
+        letter-spacing: 2px;
+        line-height: 1.35;
     }
 
     .subtitle {
         font-size: 11px;
         letter-spacing: 2px;
+        margin-top: 17px;
     }
 
     .description {
         font-size: 11px;
         letter-spacing: 1px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+        width: 14px;
+        margin: 0 5px;
     }
 
     .core-wrap {
@@ -661,22 +812,12 @@ h1 span {
         right: 18px;
     }
 
-    .eyebrow {
-        font-size: 8px;
-        letter-spacing: 2px;
-        margin-bottom: 20px;
-    }
-
-    .eyebrow::before,
-    .eyebrow::after {
-        width: 14px;
-        margin: 0 5px;
-    }
 }
 
-/* VERY SHORT WINDOWS */
+/* SHORT WINDOWS */
 
-@media(max-height: 520px) {
+@media (max-height: 520px) {
+
     .topbar {
         top: 14px;
     }
@@ -686,7 +827,7 @@ h1 span {
     }
 
     .content {
-        padding: 8px 10px;
+        padding: 8px;
     }
 
     .eyebrow {
@@ -709,29 +850,33 @@ h1 span {
         width: 25px;
         height: 25px;
     }
+
 }
 
 /* REDUCED MOTION */
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- BACKGROUND -->
+<!-- GLOBAL BACKGROUND -->
 
 <div class="background">
 
     <div class="grid"></div>
+
     <div class="noise"></div>
 
     <div class="ambient red"></div>
@@ -745,7 +890,7 @@ h1 span {
 
 <!-- MAIN SCENE -->
 
-<div class="screen">
+<main class="screen">
 
     <!-- ORBITS -->
 
@@ -792,9 +937,9 @@ h1 span {
 
     </header>
 
-    <!-- CONTENT -->
+    <!-- MAIN CONTENT -->
 
-    <main class="content" id="content">
+    <section class="content" id="content">
 
         <div class="eyebrow">
             PERSONAL DIGITAL SPACE
@@ -812,7 +957,7 @@ h1 span {
 
         <div class="divider"></div>
 
-    </main>
+    </section>
 
     <!-- FOOTER -->
 
@@ -826,13 +971,13 @@ h1 span {
 
     </footer>
 
-</div>
+</main>
 
 <script>
 
-/* ==============================
+/* =================================
    NETWORK PARTICLES
-============================== */
+================================= */
 
 const canvas = document.getElementById("network");
 const ctx = canvas.getContext("2d");
@@ -894,8 +1039,6 @@ function draw() {
         if (a.x < 0 || a.x > w) a.vx *= -1;
         if (a.y < 0 || a.y > h) a.vy *= -1;
 
-        /* PARTICLES */
-
         ctx.beginPath();
 
         ctx.arc(
@@ -908,8 +1051,6 @@ function draw() {
 
         ctx.fillStyle = "#00f5df";
         ctx.fill();
-
-        /* CONNECTIONS */
 
         for (let j = i + 1; j < nodes.length; j++) {
 
@@ -948,12 +1089,14 @@ window.addEventListener("resize", setup);
 setup();
 draw();
 
-/* ==============================
+/* =================================
    MOUSE DEPTH
-============================== */
+================================= */
 
 const content = document.getElementById("content");
 const core = document.getElementById("core");
+
+let mouseFrame = null;
 
 window.addEventListener("mousemove", e => {
 
@@ -962,11 +1105,17 @@ window.addEventListener("mousemove", e => {
     const x = e.clientX / window.innerWidth - .5;
     const y = e.clientY / window.innerHeight - .5;
 
-    content.style.transform =
-        `translate(${x * 12}px, ${y * 12}px)`;
+    if (mouseFrame) cancelAnimationFrame(mouseFrame);
 
-    core.style.marginLeft = `${x * -25}px`;
-    core.style.marginTop = `${y * -25}px`;
+    mouseFrame = requestAnimationFrame(() => {
+
+        content.style.transform =
+            `translate(${x * 12}px, ${y * 12}px)`;
+
+        core.style.marginLeft = `${x * -25}px`;
+        core.style.marginTop = `${y * -25}px`;
+
+    });
 
 });
 
