@@ -9,7 +9,7 @@
 <style>
 :root {
     --bg: #080a0f;
-    --panel: rgba(15, 19, 28, .88);
+    --panel: rgba(15, 19, 28, .94);
     --line: rgba(175, 195, 220, .15);
     --muted: #7d899b;
     --text: #dce5f1;
@@ -24,13 +24,16 @@
 }
 
 html, body {
+    width: 100%;
     height: 100%;
+    min-height: 0;
 }
 
 body {
-    display: grid;
-    place-items: center;
-    padding: 24px;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
     color: var(--text);
 
     background:
@@ -50,11 +53,9 @@ body::before {
     inset: 0;
     pointer-events: none;
     opacity: .13;
-
     background-image:
         linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
         linear-gradient(90deg,rgba(255,255,255,.035) 1px, transparent 1px);
-
     background-size: 42px 42px;
 }
 
@@ -81,14 +82,19 @@ body::before {
 }
 
 .shell {
-    width: min(920px, 100%);
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
     position: relative;
-
     border: 1px solid var(--line);
-    border-radius: 17px;
-
+    border-radius: 0;
     background: var(--panel);
-    box-shadow: 0 24px 80px rgba(0,0,0,.55);
+    box-shadow: 0 24px 80px rgba(0,0,0,.4);
 
     overflow: hidden;
     backdrop-filter: blur(22px);
@@ -97,12 +103,14 @@ body::before {
 /* TOP BAR */
 
 .topbar {
-    height: 54px;
+    height: 58px;
+    min-height: 58px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 19px;
+    padding: 0 25px;
     border-bottom: 1px solid var(--line);
     background: rgba(255,255,255,.025);
 }
@@ -138,10 +146,15 @@ body::before {
 /* TERMINAL */
 
 .terminal {
-    padding: 27px 30px 22px;
-    min-height: 480px;
-    max-height: min(70vh, 680px);
-    overflow: auto;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    padding: 36px clamp(24px, 5vw, 75px) 25px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
     scrollbar-width: thin;
     scrollbar-color: #354052 transparent;
 }
@@ -150,39 +163,39 @@ body::before {
     font-size: 11px;
     letter-spacing: 3px;
     color: var(--accent);
-    margin-bottom: 13px;
+    margin-bottom: 16px;
 }
 
 h1 {
     font-family: Arial, sans-serif;
-    font-size: clamp(25px, 4vw, 36px);
+    font-size: clamp(28px, 4vw, 42px);
     font-weight: 500;
     letter-spacing: -1.3px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     color: #f0f4fa;
 }
 
 .subtitle {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
-    margin-bottom: 26px;
+    margin-bottom: 30px;
 }
 
 .rule {
     height: 1px;
     background: var(--line);
-    margin: 18px 0 20px;
+    margin: 20px 0 25px;
 }
 
 .output {
-    font-size: 12px;
-    line-height: 1.85;
+    font-size: 13px;
+    line-height: 2;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
 .line {
-    margin: 3px 0;
+    margin: 4px 0;
 }
 
 .muted { color: var(--muted); }
@@ -194,15 +207,17 @@ h1 {
 /* INPUT */
 
 .input-area {
-    padding: 0 30px 23px;
+    flex-shrink: 0;
+    padding: 0 clamp(24px, 5vw, 75px) 24px;
 }
 
 .command-row {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 13px;
+    min-height: 30px;
 }
 
 .prompt {
@@ -213,11 +228,9 @@ h1 {
 #command {
     flex: 1;
     min-width: 0;
-
     background: transparent;
     border: 0;
     outline: 0;
-
     color: #f1f5fb;
     font: inherit;
     caret-color: var(--accent);
@@ -244,11 +257,13 @@ kbd {
 /* FOOTER */
 
 .footer {
+    flex-shrink: 0;
+
     display: flex;
     justify-content: space-between;
     gap: 12px;
 
-    padding: 12px 19px;
+    padding: 14px 25px;
     border-top: 1px solid var(--line);
 
     font-size: 10px;
@@ -258,24 +273,39 @@ kbd {
 /* MOBILE */
 
 @media(max-width:600px) {
-    body {
-        padding: 12px;
+    .topbar {
+        height: 50px;
+        min-height: 50px;
+        padding: 0 14px;
     }
 
     .terminal {
-        padding: 22px 18px;
-        min-height: 420px;
+        padding: 25px 18px 20px;
     }
 
     .input-area {
-        padding: 0 18px 20px;
+        padding: 0 18px 18px;
     }
 
     .footer {
-        font-size: 9px;
+        padding: 12px 14px;
+        font-size: 8px;
     }
 
     .window-title {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .status {
+        font-size: 8px;
+    }
+
+    .output {
+        font-size: 12px;
+    }
+
+    .hint {
         font-size: 9px;
     }
 }
@@ -290,7 +320,6 @@ kbd {
 <main class="shell">
 
     <header class="topbar">
-
         <div class="traffic">
             <i class="dot red"></i>
             <i class="dot yellow"></i>
@@ -304,7 +333,6 @@ kbd {
         <div class="status">
             ● ONLINE
         </div>
-
     </header>
 
     <section class="terminal" id="terminal">
@@ -396,7 +424,6 @@ let historyIndex = 0;
 const commands = {
 
     help() {
-
         return `<span class="green">AVAILABLE COMMANDS</span>
 
   <span class="blue">help</span>       Show this command list
@@ -406,12 +433,9 @@ const commands = {
   <span class="blue">projects</span>   Project area
   <span class="blue">whoami</span>     Current user
   <span class="blue">clear</span>      Clear the terminal`;
-
     },
 
-
     about() {
-
         return `<span class="green">ABOUT</span>
 
   I'm a programmer working in desktop software development
@@ -422,12 +446,9 @@ const commands = {
 
   <span class="muted">This terminal is a small interactive extension
   of the NEXUS website.</span>`;
-
     },
 
-
     skills() {
-
         return `<span class="green">SKILLS</span>
 
   <span class="white">Programming</span>
@@ -441,50 +462,37 @@ const commands = {
     UI / Low-level UI
     Desktop Software Development
     Game Development`;
-
     },
 
-
     stack() {
-
         return `<span class="green">DEVELOPMENT STACK</span>
 
   <span class="blue">Languages</span>   C++ / Lua
   <span class="blue">Engines</span>     Unreal Engine / O3DE
   <span class="blue">Focus</span>       Gameplay systems / UI / desktop software`;
-
     },
 
-
     projects() {
-
         return `<span class="green">PROJECTS</span>
 
   Project details can be added here later.
 
   This section is intentionally kept open for selected work,
   experiments, tools, and technical breakdowns.`;
-
     },
 
-
     whoami() {
-
         return `<span class="green">VISITOR SESSION</span>
 
   user: visitor
   host: nexus
   access: public
   session: active`;
-
     },
 
-
     clear() {
-
         output.innerHTML = '';
         return null;
-
     }
 
 };
@@ -495,20 +503,17 @@ const commands = {
 function printCommand(command) {
 
     const row = document.createElement('div');
-
     row.className = 'line';
 
     row.innerHTML =
         `<span class="green">visitor@nexus:~$</span> `;
 
     const text = document.createElement('span');
-
     text.className = 'white';
     text.textContent = command;
 
     row.appendChild(text);
     output.appendChild(row);
-
 }
 
 
@@ -523,10 +528,9 @@ function run(raw) {
     printCommand(raw.trim());
 
     if (command === 'clear') {
-
         commands.clear();
+        terminal.scrollTop = 0;
         return;
-
     }
 
     if (commands[command]) {
@@ -536,36 +540,30 @@ function run(raw) {
         if (result !== null) {
 
             const block = document.createElement('div');
-
             block.className = 'line';
             block.innerHTML = result;
 
             output.appendChild(block);
-
         }
 
     } else {
 
         const error = document.createElement('div');
-
         error.className = 'line yellow';
 
         error.textContent =
             `command not found: ${raw.trim()}. Type "help" to see available commands.`;
 
         output.appendChild(error);
-
     }
 
     const spacer = document.createElement('div');
-
     spacer.className = 'line';
     spacer.innerHTML = '&nbsp;';
 
     output.appendChild(spacer);
 
     terminal.scrollTop = terminal.scrollHeight;
-
 }
 
 
@@ -580,14 +578,11 @@ input.addEventListener('keydown', e => {
         run(value);
 
         if (value.trim()) {
-
             history.push(value);
             historyIndex = history.length;
-
         }
 
         input.value = '';
-
     }
 
     else if (e.key === 'ArrowUp') {
@@ -595,12 +590,9 @@ input.addEventListener('keydown', e => {
         e.preventDefault();
 
         if (historyIndex > 0) {
-
             historyIndex--;
             input.value = history[historyIndex];
-
         }
-
     }
 
     else if (e.key === 'ArrowDown') {
@@ -608,17 +600,12 @@ input.addEventListener('keydown', e => {
         e.preventDefault();
 
         if (historyIndex < history.length - 1) {
-
             historyIndex++;
             input.value = history[historyIndex];
-
         } else {
-
             historyIndex = history.length;
             input.value = '';
-
         }
-
     }
 
 });
@@ -627,9 +614,7 @@ input.addEventListener('keydown', e => {
 /* FOCUS INPUT */
 
 document.querySelector('.shell').addEventListener('click', () => {
-
     input.focus();
-
 });
 
 </script>
