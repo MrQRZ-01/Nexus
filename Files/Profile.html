@@ -4,22 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS OS</title>
+<title>NEXUS // Profile</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --bg: #07090c;
-    --panel: rgba(13,17,23,.94);
-    --panel2: rgba(20,25,32,.96);
+    --bg: #080909;
+    --panel: #0d1010;
+    --panel-light: #111515;
     --red: #ff263f;
-    --cyan: #00f0df;
-    --text: #e7edf2;
-    --muted: #78838e;
-    --line: rgba(255,255,255,.09);
-    --taskbar: rgba(5,8,12,.91);
-    --shadow: 0 18px 70px rgba(0,0,0,.65);
+    --cyan: #00f5d4;
+    --text: #e8eeee;
+    --muted: #737d7b;
+    --border: rgba(255,255,255,0.075);
+    --mono: 'JetBrains Mono', monospace;
+    --main: 'Space Grotesk', sans-serif;
 }
 
 * {
@@ -28,1774 +28,817 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Rajdhani', sans-serif;
-    user-select: none;
+    font-family: var(--main);
+    overflow-x: hidden;
 }
 
-button {
-    font: inherit;
-    color: inherit;
-    border: 0;
-    cursor: pointer;
-}
+/* BACKGROUND */
 
-.desktop {
-    position: relative;
-    height: 100vh;
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 45%, rgba(0,240,223,.075), transparent 40%),
-        radial-gradient(ellipse at 15% 85%, rgba(255,38,63,.12), transparent 36%),
-        linear-gradient(135deg,#080b10,#05070a 65%,#0b0e13);
 }
 
-/* BACKGROUND GRID */
-
-.desktop::before {
-    content: "";
+.grid-bg {
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    opacity: .13;
     background-image:
-        linear-gradient(rgba(0,240,223,.12) 1px, transparent 1px),
-        linear-gradient(90deg,rgba(0,240,223,.12) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
     background-size: 55px 55px;
-    mask-image: radial-gradient(ellipse at center,black,transparent 85%);
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
 
-.desktop::after {
-    content: "";
+.glow {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 3px,
-        rgba(255,255,255,.012) 4px
-    );
-    z-index: 999;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: .10;
+    animation: glowFloat 12s ease-in-out infinite alternate;
 }
 
-/* DESKTOP HEADER */
+.glow.red {
+    background: var(--red);
+    top: -250px;
+    right: -150px;
+}
+
+.glow.cyan {
+    background: var(--cyan);
+    bottom: -300px;
+    left: -200px;
+    animation-delay: -5s;
+}
+
+@keyframes glowFloat {
+    from { transform: translate(0,0); }
+    to { transform: translate(-80px,60px); }
+}
+
+/* MAIN */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(1050px, calc(100% - 60px));
+    margin: auto;
+    padding: 65px 0 90px;
+}
+
+/* TOP BAR */
 
 .topbar {
-    position: absolute;
-    z-index: 10;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 43px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
-    background: rgba(4,7,10,.78);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(15px);
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
 }
 
-.brand {
+.topbar-left {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    font-size: 17px;
+    gap: 10px;
 }
 
-.brand-mark {
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--red);
-    transform: rotate(45deg);
-    position: relative;
-}
-
-.brand-mark::after {
-    content: "";
-    position: absolute;
+.status-dot {
     width: 7px;
     height: 7px;
     background: var(--cyan);
-    right: -4px;
-    bottom: -4px;
-}
-
-.top-center {
-    display: flex;
-    gap: 25px;
-    color: var(--muted);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.status-light {
-    color: var(--cyan);
-}
-
-.top-right {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-}
-
-.connection {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--cyan);
-}
-
-.connection i {
-    width: 6px;
-    height: 6px;
     border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 10px var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    animation: pulse 2s infinite;
 }
 
-/* DESKTOP ICONS */
-
-.desktop-icons {
-    position: absolute;
-    top: 75px;
-    left: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    z-index: 2;
+@keyframes pulse {
+    50% { opacity: .35; box-shadow: 0 0 3px var(--cyan); }
 }
 
-.desktop-icon {
-    width: 75px;
-    text-align: center;
-    cursor: pointer;
-    padding: 8px 3px;
-    border: 1px solid transparent;
-    transition: .2s;
-}
-
-.desktop-icon:hover {
-    background: rgba(0,240,223,.07);
-    border-color: rgba(0,240,223,.2);
-}
-
-.desktop-icon .ico {
-    width: 40px;
-    height: 40px;
-    margin: auto auto 7px;
-    display: grid;
-    place-items: center;
-    font-size: 23px;
-    background: linear-gradient(145deg,#17232b,#0c1118);
-    border: 1px solid rgba(0,240,223,.3);
-    box-shadow: 0 0 18px rgba(0,240,223,.08);
-    color: var(--cyan);
-}
-
-.desktop-icon span {
-    display: block;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-/* CENTER BRAND */
-
-.wallpaper-title {
-    position: absolute;
-    left: 50%;
-    top: 45%;
-    transform: translate(-50%,-50%);
-    text-align: center;
-    pointer-events: none;
-    opacity: .55;
-}
-
-.wallpaper-title h1 {
-    font-size: clamp(70px,12vw,160px);
-    font-weight: 700;
-    letter-spacing: 25px;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(0,240,223,.23);
-    text-shadow: 0 0 60px rgba(0,240,223,.08);
-}
-
-.wallpaper-title p {
-    font-family: 'Share Tech Mono', monospace;
-    letter-spacing: 8px;
-    font-size: 10px;
+.topbar-right {
     color: var(--red);
 }
 
-/* DESKTOP HUD */
+/* HERO */
 
-.desktop-hud {
-    position: absolute;
-    right: 28px;
-    top: 85px;
-    width: 195px;
-    z-index: 2;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
+.hero {
+    padding: 95px 0 75px;
+    position: relative;
+    animation: reveal .9s ease both;
 }
 
-.hud-heading {
-    color: var(--cyan);
-    letter-spacing: 2px;
-    border-bottom: 1px solid rgba(0,240,223,.25);
-    padding-bottom: 9px;
-    margin-bottom: 13px;
-}
-
-.hud-row {
-    display: flex;
-    justify-content: space-between;
-    margin: 10px 0;
-    color: var(--muted);
-}
-
-.hud-row b {
-    color: var(--text);
-    font-weight: normal;
-}
-
-.hud-bar {
-    height: 3px;
-    background: #222b33;
-    margin-top: 5px;
-}
-
-.hud-bar div {
-    height: 100%;
-    width: 40%;
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
-    transition: width .5s;
-}
-
-/* WINDOWS */
-
-.window {
-    position: absolute;
-    width: 650px;
-    height: 430px;
-    min-width: 310px;
-    min-height: 220px;
-    background: var(--panel);
-    border: 1px solid rgba(0,240,223,.25);
-    box-shadow: var(--shadow),0 0 30px rgba(0,240,223,.035);
-    backdrop-filter: blur(25px);
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    z-index: 20;
-    animation: openWindow .22s ease-out;
-}
-
-@keyframes openWindow {
-    from { opacity: 0; transform: scale(.97) translateY(8px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.window.active {
-    display: flex;
-}
-
-.window.maximized {
-    top: 43px !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: calc(100vh - 105px) !important;
-    border-left: 0;
-    border-right: 0;
-}
-
-.window-header {
-    height: 42px;
-    min-height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 12px;
-    background: rgba(25,32,40,.96);
-    border-bottom: 1px solid var(--line);
-    cursor: move;
-}
-
-.window-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Share Tech Mono', monospace;
+.eyebrow {
+    font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 1px;
-}
-
-.window-title .window-symbol {
     color: var(--cyan);
-    font-size: 15px;
-}
-
-.window-controls {
-    display: flex;
-    gap: 7px;
-}
-
-.win-btn {
-    width: 23px;
-    height: 23px;
-    display: grid;
-    place-items: center;
-    background: rgba(255,255,255,.05);
-    color: #b7c0c8;
-    font-size: 12px;
-    transition: .2s;
-}
-
-.win-btn:hover {
-    background: var(--cyan);
-    color: #000;
-}
-
-.win-btn.close:hover {
-    background: var(--red);
-    color: white;
-}
-
-.window-body {
-    flex: 1;
-    overflow: auto;
-    position: relative;
-    padding: 20px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--cyan) #111;
-}
-
-/* PROFILE WINDOW */
-
-.profile-layout {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 25px;
-    height: 100%;
-}
-
-.profile-photo {
-    height: 270px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(0,240,223,.4);
-    background: #111820;
-}
-
-.profile-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: contrast(1.08) saturate(.8);
-}
-
-.profile-photo::after {
-    content: "IDENTITY VERIFIED";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 9px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: var(--cyan);
-    background: rgba(0,0,0,.8);
-    border-top: 1px solid rgba(0,240,223,.3);
-}
-
-.profile-id {
-    margin-top: 13px;
-    color: var(--muted);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
-    line-height: 2;
-}
-
-.profile-info h2 {
-    font-size: 37px;
     letter-spacing: 3px;
-    line-height: 1;
+    margin-bottom: 25px;
 }
 
-.profile-info h2 span {
+.hero h1 {
+    font-size: clamp(48px, 9vw, 100px);
+    line-height: .96;
+    letter-spacing: -6px;
+    font-weight: 600;
+}
+
+.hero h1 span {
     color: var(--red);
 }
 
-.profile-role {
-    color: var(--cyan);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
-    margin: 12px 0 22px;
-    letter-spacing: 1px;
-}
-
-.profile-description {
+.hero-description {
+    max-width: 470px;
+    margin-top: 28px;
+    color: #929b99;
     font-size: 15px;
-    line-height: 1.65;
-    color: #aab4bd;
-    max-width: 350px;
-}
-
-.profile-divider {
-    height: 1px;
-    background: var(--line);
-    margin: 20px 0;
-}
-
-.profile-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.profile-tags span {
-    border: 1px solid rgba(0,240,223,.23);
-    color: var(--cyan);
-    padding: 5px 9px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
-}
-
-.profile-footer {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.action-btn {
-    padding: 9px 13px;
-    background: var(--red);
-    color: white;
-    font-size: 11px;
-    letter-spacing: 1px;
-    transition: .2s;
-}
-
-.action-btn:hover {
-    box-shadow: 0 0 20px rgba(255,38,63,.4);
-    transform: translateY(-2px);
-}
-
-.action-btn.secondary {
-    background: transparent;
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-}
-
-/* TERMINAL */
-
-.terminal {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    background: #05080b;
-    padding: 16px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 12px;
-}
-
-.terminal-output {
-    flex: 1;
-    overflow-y: auto;
     line-height: 1.9;
-    color: #a6b5b9;
 }
 
-.terminal-output .green { color: var(--cyan); }
-.terminal-output .red { color: var(--red); }
-.terminal-output .white { color: white; }
-
-.terminal-input-line {
+.hero-bottom {
+    margin-top: 48px;
     display: flex;
-    gap: 9px;
-    border-top: 1px solid var(--line);
-    padding-top: 12px;
-    margin-top: 10px;
-}
-
-.terminal-input-line span {
-    color: var(--cyan);
-}
-
-.terminal-input-line input {
-    flex: 1;
-    background: transparent;
-    border: 0;
-    outline: none;
-    color: white;
-    font-family: inherit;
-    font-size: 12px;
-}
-
-/* MONITOR */
-
-.monitor-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
-}
-
-.monitor-card {
-    padding: 15px;
-    background: rgba(255,255,255,.025);
-    border: 1px solid var(--line);
-    min-height: 145px;
-}
-
-.monitor-card .metric-label {
-    color: var(--muted);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.metric-value {
-    font-size: 32px;
-    margin-top: 7px;
-}
-
-.metric-value small {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.monitor-progress {
-    height: 4px;
-    background: #222a31;
-    margin: 12px 0;
-}
-
-.monitor-progress div {
-    height: 100%;
-    background: var(--cyan);
-    box-shadow: 0 0 10px var(--cyan);
-    transition: width .5s;
-}
-
-.graph {
-    display: flex;
-    align-items: end;
-    gap: 3px;
-    height: 35px;
-    margin-top: 9px;
-}
-
-.graph span {
-    flex: 1;
-    min-width: 2px;
-    background: rgba(0,240,223,.7);
-    transition: height .3s;
-}
-
-/* FILE EXPLORER */
-
-.explorer {
-    display: grid;
-    grid-template-columns: 155px 1fr;
-    height: 100%;
-    margin: -20px;
-}
-
-.explorer-sidebar {
-    border-right: 1px solid var(--line);
-    background: rgba(0,0,0,.2);
-    padding: 16px 10px;
-}
-
-.explorer-sidebar h4 {
-    color: var(--muted);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
-    margin: 0 0 13px 8px;
-}
-
-.folder-item {
-    padding: 9px;
-    color: #aab5bf;
-    font-size: 13px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.folder-item:hover,
-.folder-item.selected {
-    color: var(--cyan);
-    background: rgba(0,240,223,.07);
-}
-
-.explorer-content {
-    padding: 17px;
-}
-
-.explorer-path {
-    font-family: 'Share Tech Mono', monospace;
-    color: var(--cyan);
-    font-size: 10px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--line);
-}
-
-.file-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(95px,1fr));
-    gap: 12px;
-    padding-top: 18px;
-}
-
-.file-item {
-    text-align: center;
-    padding: 14px 5px;
-    border: 1px solid transparent;
-    cursor: pointer;
-}
-
-.file-item:hover {
-    background: rgba(0,240,223,.06);
-    border-color: rgba(0,240,223,.2);
-}
-
-.file-item div {
-    font-size: 27px;
-    margin-bottom: 7px;
-}
-
-.file-item span {
-    font-size: 11px;
-    color: #aab5bf;
-}
-
-/* CODE EDITOR */
-
-.editor {
-    display: grid;
-    grid-template-columns: 43px 1fr;
-    height: 100%;
-    margin: -20px;
-    background: #080c11;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 12px;
-    overflow: auto;
-}
-
-.line-numbers {
-    padding: 18px 10px;
-    color: #505b65;
-    text-align: right;
-    line-height: 1.9;
-    border-right: 1px solid var(--line);
-}
-
-.code-content {
-    padding: 18px;
-    line-height: 1.9;
-    white-space: pre;
-    color: #b6c4ca;
-}
-
-.code-content .kw { color: #ff5270; }
-.code-content .fn { color: #00e9d8; }
-.code-content .str { color: #e8c477; }
-.code-content .cm { color: #63727b; }
-.code-content .type { color: #8db9ff; }
-
-/* TASKBAR */
-
-.taskbar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 62px;
-    z-index: 500;
-    background: var(--taskbar);
-    backdrop-filter: blur(25px);
-    border-top: 1px solid rgba(0,240,223,.17);
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    align-items: end;
+    gap: 20px;
 }
 
-.task-left,
-.task-center,
-.task-right {
-    display: flex;
-    align-items: center;
-}
-
-.task-left {
-    gap: 13px;
-    min-width: 150px;
-}
-
-.start-button {
-    width: 39px;
-    height: 39px;
-    border: 1px solid rgba(255,38,63,.5);
-    color: var(--red);
-    background: rgba(255,38,63,.08);
-    font-size: 20px;
-    transition: .2s;
-}
-
-.start-button:hover {
-    background: var(--red);
-    color: white;
-    box-shadow: 0 0 20px rgba(255,38,63,.35);
-}
-
-.task-label {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
+.hero-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
     color: var(--muted);
+}
+
+.hero-tag strong {
+    color: var(--text);
+    font-weight: 400;
+}
+
+/* SECTION HEADER */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-title {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.section-number {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--red);
     letter-spacing: 2px;
 }
 
-.task-center {
-    gap: 8px;
-    justify-content: center;
-    flex: 1;
-}
+/* PANELS */
 
-.task-app {
+.panel {
+    background: rgba(13,16,16,.82);
+    border: 1px solid var(--border);
     position: relative;
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    font-size: 19px;
-    background: rgba(255,255,255,.035);
-    border: 1px solid transparent;
-    color: #aab5bf;
-    transition: .2s;
+    overflow: hidden;
+    transition: border-color .4s, transform .4s, background .4s;
 }
 
-.task-app:hover,
-.task-app.opened {
-    background: rgba(0,240,223,.1);
-    color: var(--cyan);
-    border-color: rgba(0,240,223,.25);
+.panel:hover {
+    border-color: rgba(0,245,212,.25);
+    background: rgba(16,21,21,.95);
 }
 
-.task-app.opened::after {
+.panel::before {
     content: "";
     position: absolute;
-    bottom: -5px;
-    left: 12px;
-    right: 12px;
-    height: 2px;
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    transition: left .8s;
 }
 
-.task-right {
-    min-width: 150px;
-    justify-content: flex-end;
-    gap: 15px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
+.panel:hover::before {
+    left: 100%;
 }
 
-.task-time {
-    text-align: right;
-}
+/* HOW I THINK */
 
-.task-time strong {
-    display: block;
-    font-size: 14px;
-    color: white;
-}
-
-.task-time small {
-    color: var(--muted);
-}
-
-/* START MENU */
-
-.start-menu {
-    position: absolute;
-    z-index: 600;
-    bottom: 72px;
-    left: 18px;
-    width: 320px;
-    padding: 19px;
-    background: rgba(10,14,19,.97);
-    border: 1px solid rgba(0,240,223,.3);
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(25px);
-    display: none;
-    animation: openWindow .2s ease-out;
-}
-
-.start-menu.show {
-    display: block;
-}
-
-.start-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-bottom: 17px;
-    border-bottom: 1px solid var(--line);
-}
-
-.start-avatar {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--cyan);
+.thinking {
     display: grid;
-    place-items: center;
-    color: var(--cyan);
-    font-size: 18px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
-.start-header strong {
+.thought {
+    min-height: 180px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.thought-index {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--red);
+}
+
+.thought h3 {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -.5px;
+}
+
+.thought p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+.thought-symbol {
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    font-family: var(--mono);
+    color: rgba(0,245,212,.17);
+    font-size: 34px;
+}
+
+/* EXPLORATION */
+
+.exploration {
+    margin-top: 90px;
+}
+
+.explore-panel {
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.explore-label {
+    font-family: var(--mono);
+    color: var(--cyan);
+    font-size: 10px;
     letter-spacing: 2px;
 }
 
-.start-header small {
-    display: block;
+.explore-panel h3 {
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.explore-panel p {
     color: var(--muted);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
-    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 390px;
 }
 
-.start-section {
-    color: var(--muted);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
-    margin: 18px 0 9px;
+/* ORBIT VISUAL */
+
+.orbit {
+    width: 240px;
+    height: 240px;
+    position: relative;
+    margin: auto;
+    display: grid;
+    place-items: center;
 }
 
-.start-app {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: .2s;
-}
-
-.start-app:hover {
-    background: rgba(0,240,223,.08);
-    color: var(--cyan);
-}
-
-.start-app span {
-    width: 25px;
-    text-align: center;
-    font-size: 17px;
-}
-
-/* NOTIFICATION */
-
-.notification {
+.orbit-ring {
     position: absolute;
-    right: 25px;
-    bottom: 80px;
-    width: 260px;
-    padding: 15px;
-    background: rgba(10,15,20,.96);
-    border: 1px solid rgba(0,240,223,.3);
-    box-shadow: var(--shadow);
-    z-index: 700;
-    opacity: 0;
-    transform: translateY(15px);
-    pointer-events: none;
+    inset: 10px;
+    border: 1px solid rgba(0,245,212,.18);
+    border-radius: 50%;
+    animation: rotate 18s linear infinite;
+}
+
+.orbit-ring:nth-child(2) {
+    inset: 35px;
+    border-color: rgba(255,38,63,.3);
+    animation-direction: reverse;
+    animation-duration: 12s;
+}
+
+.orbit-ring:nth-child(3) {
+    inset: 60px;
+    border-style: dashed;
+    border-color: rgba(255,255,255,.15);
+    animation-duration: 30s;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.orbit-core {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,245,212,.35), rgba(0,245,212,.03));
+    border: 1px solid var(--cyan);
+    box-shadow: 0 0 30px rgba(0,245,212,.2);
+    display: grid;
+    place-items: center;
+    color: var(--cyan);
+    font-family: var(--mono);
+    font-size: 20px;
+    animation: corePulse 3s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+    50% { box-shadow: 0 0 55px rgba(0,245,212,.4); }
+}
+
+.orbit-point {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 12px var(--red);
+}
+
+.point-one { top: 12px; left: 110px; }
+.point-two { bottom: 30px; right: 15px; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+.point-three { left: 22px; bottom: 60px; }
+
+/* INTERESTS */
+
+.interest-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 27px;
+}
+
+.interest {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #a4afac;
     transition: .3s;
 }
 
-.notification.show {
+.interest:hover {
+    border-color: var(--red);
+    color: var(--red);
+    transform: translateY(-3px);
+}
+
+/* THOUGHTS */
+
+.thoughts-section {
+    margin-top: 90px;
+}
+
+.thoughts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.note {
+    padding: 28px;
+    min-height: 160px;
+}
+
+.note small {
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.note p {
+    font-size: 18px;
+    line-height: 1.55;
+    margin-top: 22px;
+    color: #d3dcda;
+}
+
+/* FOOTER */
+
+.footer {
+    border-top: 1px solid var(--border);
+    margin-top: 100px;
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.footer span:last-child {
+    color: var(--cyan);
+}
+
+/* ANIMATION ON SCROLL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-.notification strong {
-    display: block;
-    color: var(--cyan);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
-    margin-bottom: 7px;
-}
-
-.notification p {
-    color: #aab5bf;
-    font-size: 12px;
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* RESPONSIVE */
 
-@media(max-width:700px) {
-    .top-center { display:none; }
-    .topbar { padding: 0 12px; }
-    .desktop-icons { left: 8px; top: 65px; gap: 8px; }
-    .desktop-icon { width: 60px; }
-    .desktop-icon .ico { width: 34px; height: 34px; }
-    .desktop-hud { display:none; }
-    .wallpaper-title h1 { font-size: 65px; letter-spacing: 9px; }
-    .window {
-        width: calc(100vw - 20px) !important;
-        height: calc(100vh - 130px) !important;
-        left: 10px !important;
-        top: 55px !important;
+@media(max-width: 650px) {
+    .container {
+        width: calc(100% - 34px);
+        padding-top: 35px;
     }
-    .profile-layout { grid-template-columns: 1fr; overflow:auto; }
-    .profile-photo { height: 180px; width: 150px; }
-    .profile-info h2 { font-size: 27px; }
-    .task-label { display:none; }
-    .taskbar { padding: 0 8px; }
-    .task-left,.task-right { min-width: auto; }
-    .task-center { gap: 4px; }
-    .task-app { width: 34px; height: 36px; }
-    .monitor-grid { grid-template-columns: 1fr 1fr; }
+
+    .hero {
+        padding: 75px 0 55px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-bottom {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .thinking,
+    .thoughts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .thought {
+        min-height: 150px;
+    }
+
+    .explore-panel {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .orbit {
+        width: 210px;
+        height: 210px;
+    }
+
+    .exploration,
+    .thoughts-section {
+        margin-top: 65px;
+    }
+
+    .footer {
+        gap: 15px;
+        flex-wrap: wrap;
+        line-height: 1.8;
+    }
+
+    .topbar {
+        font-size: 8px;
+    }
 }
 
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="desktop">
+<div class="background">
+    <div class="grid-bg"></div>
+    <div class="glow red"></div>
+    <div class="glow cyan"></div>
+</div>
+
+<main class="container">
+
+    <!-- TOP BAR -->
 
     <header class="topbar">
-        <div class="brand">
-            <div class="brand-mark"></div>
-            NEXUS
+        <div class="topbar-left">
+            <span class="status-dot"></span>
+            <span>PERSONAL SPACE / ONLINE</span>
         </div>
 
-        <div class="top-center">
-            <span class="status-light">● SYSTEM ONLINE</span>
-            <span>BUILD 26.12.03</span>
-            <span>SESSION: NX-001</span>
-        </div>
-
-        <div class="top-right">
-            <div class="connection"><i></i> CONNECTED</div>
-            <span id="topClock">00:00:00</span>
+        <div class="topbar-right">
+            NEXUS — 001
         </div>
     </header>
 
-    <div class="desktop-icons">
-        <div class="desktop-icon" onclick="openWindow('profile')">
-            <div class="ico">◈</div>
-            <span>Profile</span>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            // DIGITAL MINDSPACE
         </div>
 
-        <div class="desktop-icon" onclick="openWindow('explorer')">
-            <div class="ico">▣</div>
-            <span>Explorer</span>
-        </div>
+        <h1>
+            BEYOND<br>
+            THE <span>CODE.</span>
+        </h1>
 
-        <div class="desktop-icon" onclick="openWindow('terminal')">
-            <div class="ico">⌘</div>
-            <span>Terminal</span>
-        </div>
+        <p class="hero-description">
+            A space for ideas, curiosity and exploration.
+            Not everything needs a definition.
+            Some things are better experienced.
+        </p>
 
-        <div class="desktop-icon" onclick="openWindow('monitor')">
-            <div class="ico">⌁</div>
-            <span>Monitor</span>
-        </div>
-
-        <div class="desktop-icon" onclick="openWindow('editor')">
-            <div class="ico">‹/›</div>
-            <span>Code Editor</span>
-        </div>
-    </div>
-
-    <div class="wallpaper-title">
-        <h1>NEXUS</h1>
-        <p>PERSONAL DIGITAL ENVIRONMENT</p>
-    </div>
-
-    <aside class="desktop-hud">
-        <div class="hud-heading">SYSTEM OVERVIEW</div>
-
-        <div class="hud-row">
-            <span>CPU LOAD</span>
-            <b id="hudCPU">32%</b>
-        </div>
-        <div class="hud-bar"><div id="hudCPUBar"></div></div>
-
-        <div class="hud-row">
-            <span>GPU LOAD</span>
-            <b id="hudGPU">47%</b>
-        </div>
-        <div class="hud-bar"><div id="hudGPUBar"></div></div>
-
-        <div class="hud-row">
-            <span>MEMORY</span>
-            <b id="hudRAM">61%</b>
-        </div>
-        <div class="hud-bar"><div id="hudRAMBar"></div></div>
-
-        <div style="margin-top:24px;color:var(--muted);line-height:2">
-            KERNEL STATUS: <span style="color:var(--cyan)">STABLE</span><br>
-            NETWORK: <span style="color:var(--cyan)">ACTIVE</span><br>
-            SECURITY: <span style="color:var(--cyan)">ENABLED</span>
-        </div>
-    </aside>
-
-    <!-- PROFILE -->
-
-    <section class="window active" id="profile"
-        style="left:50%;top:50%;transform:translate(-50%,-50%);width:720px;height:430px;">
-
-        <div class="window-header">
-            <div class="window-title">
-                <span class="window-symbol">◈</span>
-                USER / PROFILE.EXE
+        <div class="hero-bottom">
+            <div class="hero-tag">
+                CURRENT MODE<br>
+                <strong>Curiosity / Exploration</strong>
             </div>
-            <div class="window-controls">
-                <button class="win-btn" onclick="minimizeWindow('profile')">−</button>
-                <button class="win-btn" onclick="maximizeWindow('profile')">□</button>
-                <button class="win-btn close" onclick="closeWindow('profile')">×</button>
+
+            <div class="hero-tag">
+                <strong>NO FIXED LIMITS</strong><br>
+                ALWAYS QUESTIONING.
             </div>
         </div>
 
-        <div class="window-body">
-            <div class="profile-layout">
+    </section>
+
+
+    <!-- HOW I THINK -->
+
+    <section class="reveal">
+
+        <div class="section-header">
+            <h2 class="section-title">How I Think</h2>
+            <span class="section-number">01 / MINDSET</span>
+        </div>
+
+        <div class="thinking">
+
+            <article class="panel thought">
+                <span class="thought-index">01 — APPROACH</span>
+                <span class="thought-symbol">↗</span>
                 <div>
-                    <div class="profile-photo">
-                        <img src="Assets/file_00000000de20820a85a3d28d8de937e9.png" alt="Profile photo">
-                    </div>
-                    <div class="profile-id">
-                        USER ID: NX-001<br>
-                        ACCESS: DEVELOPER<br>
-                        STATUS: AVAILABLE
-                    </div>
+                    <h3>Understand First.</h3>
+                    <p>Understanding the problem is the beginning of every solution.</p>
                 </div>
+            </article>
 
-                <div class="profile-info">
-                    <h2>DANIEL <span>SPINOZA</span></h2>
-                    <div class="profile-role">SOFTWARE / GAME DEVELOPER</div>
-
-                    <p class="profile-description">
-                        I build interactive systems, explore technical ideas,
-                        and turn concepts into working experiences.
-                        My interests live somewhere between software
-                        engineering, game development, and real-time graphics.
-                    </p>
-
-                    <div class="profile-divider"></div>
-
-                    <div class="profile-tags">
-                        <span>C++</span>
-                        <span>LUA</span>
-                        <span>UNREAL ENGINE</span>
-                        <span>O3DE</span>
-                        <span>SHADERS</span>
-                        <span>UI SYSTEMS</span>
-                    </div>
-
-                    <div class="profile-footer">
-                        <button class="action-btn" onclick="notify('IDENTITY','Profile module is active.')">
-                            IDENTITY DATA
-                        </button>
-                        <button class="action-btn secondary" onclick="openWindow('terminal')">
-                            OPEN TERMINAL
-                        </button>
-                    </div>
+            <article class="panel thought">
+                <span class="thought-index">02 — CURIOSITY</span>
+                <span class="thought-symbol">⌘</span>
+                <div>
+                    <h3>Question Everything.</h3>
+                    <p>There is always another way to look at things.</p>
                 </div>
-            </div>
+            </article>
+
+            <article class="panel thought">
+                <span class="thought-index">03 — CREATION</span>
+                <span class="thought-symbol">◇</span>
+                <div>
+                    <h3>Build Beyond Limits.</h3>
+                    <p>Ideas become interesting when you start bringing them to life.</p>
+                </div>
+            </article>
+
+            <article class="panel thought">
+                <span class="thought-index">04 — DETAILS</span>
+                <span class="thought-symbol">⌬</span>
+                <div>
+                    <h3>Details Matter.</h3>
+                    <p>Small decisions often create the biggest differences.</p>
+                </div>
+            </article>
+
         </div>
+
     </section>
 
-    <!-- TERMINAL -->
 
-    <section class="window" id="terminal"
-        style="left:25%;top:18%;width:650px;height:390px;">
+    <!-- CURRENT EXPLORATION -->
 
-        <div class="window-header">
-            <div class="window-title">
-                <span class="window-symbol">⌘</span>
-                NEXUS TERMINAL
-            </div>
-            <div class="window-controls">
-                <button class="win-btn" onclick="minimizeWindow('terminal')">−</button>
-                <button class="win-btn" onclick="maximizeWindow('terminal')">□</button>
-                <button class="win-btn close" onclick="closeWindow('terminal')">×</button>
-            </div>
+    <section class="exploration reveal">
+
+        <div class="section-header">
+            <h2 class="section-title">Current Exploration</h2>
+            <span class="section-number">02 / DISCOVERY</span>
         </div>
 
-        <div class="terminal">
-            <div class="terminal-output" id="terminalOutput">
-                <div class="green">NEXUS TERMINAL [Version 26.12.03]</div>
-                <div>Copyright (c) NEXUS Digital Environment.</div>
-                <br>
-                <div class="white">Welcome back, Developer.</div>
-                <div>Type <span class="green">help</span> to see available commands.</div>
-                <br>
-            </div>
+        <div class="panel explore-panel">
 
-            <div class="terminal-input-line">
-                <span>NX://root $</span>
-                <input id="terminalInput" autocomplete="off" spellcheck="false"
-                    placeholder="Enter command...">
-            </div>
-        </div>
-    </section>
-
-    <!-- SYSTEM MONITOR -->
-
-    <section class="window" id="monitor"
-        style="left:34%;top:14%;width:570px;height:410px;">
-
-        <div class="window-header">
-            <div class="window-title">
-                <span class="window-symbol">⌁</span>
-                SYSTEM PERFORMANCE MONITOR
-            </div>
-            <div class="window-controls">
-                <button class="win-btn" onclick="minimizeWindow('monitor')">−</button>
-                <button class="win-btn" onclick="maximizeWindow('monitor')">□</button>
-                <button class="win-btn close" onclick="closeWindow('monitor')">×</button>
-            </div>
-        </div>
-
-        <div class="window-body">
-            <div class="monitor-grid">
-
-                <div class="monitor-card">
-                    <div class="metric-label">CPU UTILIZATION</div>
-                    <div class="metric-value" id="cpuValue">32<small>%</small></div>
-                    <div class="monitor-progress"><div id="cpuBar" style="width:32%"></div></div>
-                    <div class="graph" id="cpuGraph"></div>
-                </div>
-
-                <div class="monitor-card">
-                    <div class="metric-label">GPU UTILIZATION</div>
-                    <div class="metric-value" id="gpuValue">47<small>%</small></div>
-                    <div class="monitor-progress"><div id="gpuBar" style="width:47%"></div></div>
-                    <div class="graph" id="gpuGraph"></div>
-                </div>
-
-                <div class="monitor-card">
-                    <div class="metric-label">MEMORY USAGE</div>
-                    <div class="metric-value" id="ramValue">61<small>%</small></div>
-                    <div class="monitor-progress"><div id="ramBar" style="width:61%"></div></div>
-                    <div style="font-size:10px;color:var(--muted)">SYSTEM MEMORY</div>
-                </div>
-
-                <div class="monitor-card">
-                    <div class="metric-label">FRAME RATE</div>
-                    <div class="metric-value" id="fpsValue">144<small> FPS</small></div>
-                    <div style="color:var(--cyan);font-size:11px;margin-top:12px">
-                        ● RENDER PIPELINE ACTIVE
-                    </div>
-                </div>
-
-            </div>
-
-            <div style="margin-top:18px;font-family:'Share Tech Mono';font-size:9px;color:var(--muted)">
-                LIVE TELEMETRY SIMULATION / DATA IS FOR DISPLAY ONLY
-            </div>
-        </div>
-    </section>
-
-    <!-- EXPLORER -->
-
-    <section class="window" id="explorer"
-        style="left:28%;top:17%;width:650px;height:420px;">
-
-        <div class="window-header">
-            <div class="window-title">
-                <span class="window-symbol">▣</span>
-                FILE EXPLORER
-            </div>
-            <div class="window-controls">
-                <button class="win-btn" onclick="minimizeWindow('explorer')">−</button>
-                <button class="win-btn" onclick="maximizeWindow('explorer')">□</button>
-                <button class="win-btn close" onclick="closeWindow('explorer')">×</button>
-            </div>
-        </div>
-
-        <div class="window-body">
-            <div class="explorer">
-                <div class="explorer-sidebar">
-                    <h4>LOCATIONS</h4>
-                    <div class="folder-item selected" onclick="showFolder('Projects',this)">▸ Projects</div>
-                    <div class="folder-item" onclick="showFolder('Source',this)">▸ Source</div>
-                    <div class="folder-item" onclick="showFolder('Assets',this)">▸ Assets</div>
-                    <div class="folder-item" onclick="showFolder('Shaders',this)">▸ Shaders</div>
-                    <div class="folder-item" onclick="showFolder('Archive',this)">▸ Archive</div>
-                </div>
-
-                <div class="explorer-content">
-                    <div class="explorer-path" id="explorerPath">NEXUS / Projects</div>
-                    <div class="file-grid" id="fileGrid">
-                        <div class="file-item"><div>📁</div><span>GameProject</span></div>
-                        <div class="file-item"><div>📁</div><span>UI Editor</span></div>
-                        <div class="file-item"><div>📁</div><span>Prototype</span></div>
-                        <div class="file-item"><div>📄</div><span>README.md</span></div>
-                        <div class="file-item"><div>⚙️</div><span>Build.config</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CODE EDITOR -->
-
-    <section class="window" id="editor"
-        style="left:22%;top:13%;width:700px;height:440px;">
-
-        <div class="window-header">
-            <div class="window-title">
-                <span class="window-symbol">‹/›</span>
-                NEXUS CODE EDITOR / main.cpp
-            </div>
-            <div class="window-controls">
-                <button class="win-btn" onclick="minimizeWindow('editor')">−</button>
-                <button class="win-btn" onclick="maximizeWindow('editor')">□</button>
-                <button class="win-btn close" onclick="closeWindow('editor')">×</button>
-            </div>
-        </div>
-
-        <div class="window-body">
-            <div class="editor">
-                <div class="line-numbers" id="lineNumbers"></div>
-                <div class="code-content" id="codeContent">
-<span class="cm">// NEXUS / Core / main.cpp</span>
-
-<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
-<span class="kw">#include</span> <span class="str">&lt;memory&gt;</span>
-
-<span class="kw">namespace</span> <span class="type">Nexus</span>
-{
-    <span class="kw">class</span> <span class="type">Developer</span>
-    {
-    <span class="kw">public</span>:
-        <span class="kw">void</span> <span class="fn">Initialize</span>()
-        {
-            std::cout &lt;&lt;
-                <span class="str">"Welcome to NEXUS."</span>;
-
-            <span class="fn">BuildSystems</span>();
-            <span class="fn">CreateExperiences</span>();
-        }
-
-    <span class="kw">private</span>:
-        <span class="kw">void</span> <span class="fn">BuildSystems</span>();
-        <span class="kw">void</span> <span class="fn">CreateExperiences</span>();
-    };
-}
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- START MENU -->
-
-    <div class="start-menu" id="startMenu">
-        <div class="start-header">
-            <div class="start-avatar">◈</div>
             <div>
-                <strong>NEXUS</strong>
-                <small>PERSONAL WORKSPACE</small>
+
+                <div class="explore-label">
+                    // ALWAYS IN PROGRESS
+                </div>
+
+                <h3>
+                    The joy of<br>
+                    discovering<br>
+                    what's possible.
+                </h3>
+
+                <p>
+                    Exploring the intersection of technology,
+                    visual experiences and creative thinking.
+                    There is always something new worth understanding.
+                </p>
+
+                <div class="interest-list">
+                    <span class="interest">COMPUTER GRAPHICS</span>
+                    <span class="interest">RENDERING</span>
+                    <span class="interest">NEW TECHNOLOGIES</span>
+                    <span class="interest">CREATIVE SYSTEMS</span>
+                </div>
+
             </div>
-        </div>
 
-        <div class="start-section">APPLICATIONS</div>
+            <div class="orbit">
 
-        <div class="start-app" onclick="openWindow('profile')">
-            <span>◈</span> Profile
-        </div>
-        <div class="start-app" onclick="openWindow('terminal')">
-            <span>⌘</span> Developer Terminal
-        </div>
-        <div class="start-app" onclick="openWindow('monitor')">
-            <span>⌁</span> System Monitor
-        </div>
-        <div class="start-app" onclick="openWindow('explorer')">
-            <span>▣</span> File Explorer
-        </div>
-        <div class="start-app" onclick="openWindow('editor')">
-            <span>‹/›</span> Code Editor
-        </div>
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring"></div>
 
-        <div class="start-section">SYSTEM</div>
-        <div class="start-app" onclick="changeTheme()">
-            <span>◉</span> Switch Accent Color
-        </div>
-        <div class="start-app" onclick="notify('SYSTEM','NEXUS OS is running normally.')">
-            <span>⚙</span> System Information
-        </div>
-    </div>
+                <div class="orbit-point point-one"></div>
+                <div class="orbit-point point-two"></div>
+                <div class="orbit-point point-three"></div>
 
-    <!-- NOTIFICATION -->
+                <div class="orbit-core">N.</div>
 
-    <div class="notification" id="notification">
-        <strong id="notificationTitle">SYSTEM</strong>
-        <p id="notificationText">Notification message.</p>
-    </div>
-
-    <!-- TASKBAR -->
-
-    <footer class="taskbar">
-        <div class="task-left">
-            <button class="start-button" onclick="toggleStart()">◈</button>
-            <div class="task-label">NEXUS OS</div>
-        </div>
-
-        <div class="task-center">
-            <button class="task-app" data-app="profile" title="Profile"
-                onclick="toggleWindow('profile')">◈</button>
-            <button class="task-app" data-app="explorer" title="Explorer"
-                onclick="toggleWindow('explorer')">▣</button>
-            <button class="task-app" data-app="terminal" title="Terminal"
-                onclick="toggleWindow('terminal')">⌘</button>
-            <button class="task-app" data-app="monitor" title="Monitor"
-                onclick="toggleWindow('monitor')">⌁</button>
-            <button class="task-app" data-app="editor" title="Code Editor"
-                onclick="toggleWindow('editor')">‹/›</button>
-        </div>
-
-        <div class="task-right">
-            <span style="color:var(--cyan)">●</span>
-            <div class="task-time">
-                <strong id="taskClock">00:00</strong>
-                <small id="taskDate">00.00.0000</small>
             </div>
+
         </div>
+
+    </section>
+
+
+    <!-- UNFILTERED THOUGHTS -->
+
+    <section class="thoughts-section reveal">
+
+        <div class="section-header">
+            <h2 class="section-title">Unfiltered Thoughts</h2>
+            <span class="section-number">03 / NOTES</span>
+        </div>
+
+        <div class="thoughts-grid">
+
+            <article class="panel note">
+                <small>THOUGHT_001</small>
+                <p>
+                    Technology is interesting.
+                    Understanding what happens beneath it is even more interesting.
+                </p>
+            </article>
+
+            <article class="panel note">
+                <small>THOUGHT_002</small>
+                <p>
+                    The best ideas often begin with a question nobody thought to ask.
+                </p>
+            </article>
+
+            <article class="panel note">
+                <small>THOUGHT_003</small>
+                <p>
+                    Creativity is not about having no limitations.
+                    It's about finding ways around them.
+                </p>
+            </article>
+
+            <article class="panel note">
+                <small>THOUGHT_004</small>
+                <p>
+                    There is always another layer beneath what we see.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <span>NEXUS / PERSONAL SPACE</span>
+        <span>THINK. EXPLORE. CREATE.</span>
     </footer>
 
-</div>
+</main>
+
 
 <script>
 
-/* WINDOW MANAGEMENT */
+// REVEAL ANIMATION
 
-let highestZ = 30;
+const revealElements = document.querySelectorAll('.reveal');
 
-const windows = document.querySelectorAll('.window');
+const observer = new IntersectionObserver((entries) => {
 
-function bringToFront(win) {
-    highestZ++;
-    win.style.zIndex = highestZ;
-}
+    entries.forEach(entry => {
 
-function openWindow(id) {
-    const win = document.getElementById(id);
-    win.classList.add('active');
-    win.style.display = 'flex';
-    bringToFront(win);
-    updateTaskbar();
-    document.getElementById('startMenu').classList.remove('show');
-}
+        if (entry.isIntersecting) {
 
-function closeWindow(id) {
-    const win = document.getElementById(id);
-    win.classList.remove('active');
-    win.style.display = 'none';
-    win.classList.remove('maximized');
-    updateTaskbar();
-}
+            entry.target.classList.add('visible');
 
-function minimizeWindow(id) {
-    const win = document.getElementById(id);
-    win.classList.remove('active');
-    win.style.display = 'none';
-    updateTaskbar();
-}
+            observer.unobserve(entry.target);
 
-function maximizeWindow(id) {
-    const win = document.getElementById(id);
-    win.classList.toggle('maximized');
-    bringToFront(win);
-}
-
-function toggleWindow(id) {
-    const win = document.getElementById(id);
-
-    if (win.style.display === 'none' || !win.classList.contains('active')) {
-        openWindow(id);
-    } else {
-        minimizeWindow(id);
-    }
-}
-
-function updateTaskbar() {
-    document.querySelectorAll('.task-app').forEach(btn => {
-        const id = btn.dataset.app;
-        const win = document.getElementById(id);
-        btn.classList.toggle('opened',
-            win.classList.contains('active') &&
-            win.style.display !== 'none'
-        );
-    });
-}
-
-/* DRAG WINDOWS */
-
-let dragData = null;
-
-document.querySelectorAll('.window-header').forEach(header => {
-    header.addEventListener('pointerdown', e => {
-        if (e.target.closest('.window-controls')) return;
-
-        const win = header.closest('.window');
-        if (win.classList.contains('maximized')) return;
-
-        bringToFront(win);
-
-        const rect = win.getBoundingClientRect();
-
-        dragData = {
-            win,
-            startX: e.clientX,
-            startY: e.clientY,
-            left: rect.left,
-            top: rect.top
-        };
-
-        header.setPointerCapture(e.pointerId);
-    });
-
-    header.addEventListener('pointermove', e => {
-        if (!dragData || dragData.win !== header.closest('.window')) return;
-
-        const dx = e.clientX - dragData.startX;
-        const dy = e.clientY - dragData.startY;
-
-        const win = dragData.win;
-
-        win.style.left = Math.max(
-            0,
-            Math.min(window.innerWidth - 100, dragData.left + dx)
-        ) + 'px';
-
-        win.style.top = Math.max(
-            43,
-            Math.min(window.innerHeight - 100, dragData.top + dy)
-        ) + 'px';
-
-        win.style.transform = 'none';
-    });
-
-    header.addEventListener('pointerup', () => {
-        dragData = null;
-    });
-
-    header.addEventListener('pointercancel', () => {
-        dragData = null;
-    });
-});
-
-windows.forEach(win => {
-    win.addEventListener('pointerdown', () => bringToFront(win));
-});
-
-/* START MENU */
-
-function toggleStart() {
-    document.getElementById('startMenu').classList.toggle('show');
-}
-
-document.addEventListener('pointerdown', e => {
-    const menu = document.getElementById('startMenu');
-    const startButton = document.querySelector('.start-button');
-
-    if (!menu.contains(e.target) && !startButton.contains(e.target)) {
-        menu.classList.remove('show');
-    }
-});
-
-/* NOTIFICATIONS */
-
-let notificationTimer;
-
-function notify(title, message) {
-    const box = document.getElementById('notification');
-
-    document.getElementById('notificationTitle').textContent = title;
-    document.getElementById('notificationText').textContent = message;
-
-    box.classList.add('show');
-
-    clearTimeout(notificationTimer);
-
-    notificationTimer = setTimeout(() => {
-        box.classList.remove('show');
-    }, 3000);
-}
-
-/* TERMINAL */
-
-const terminalInput = document.getElementById('terminalInput');
-const terminalOutput = document.getElementById('terminalOutput');
-
-function terminalWrite(html) {
-    const line = document.createElement('div');
-    line.innerHTML = html;
-    terminalOutput.appendChild(line);
-    terminalOutput.scrollTop = terminalOutput.scrollHeight;
-}
-
-terminalInput.addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-
-    const command = terminalInput.value.trim();
-    if (!command) return;
-
-    terminalWrite('<span class="green">NX://root $</span> ' +
-        escapeHTML(command));
-
-    const cmd = command.toLowerCase();
-
-    switch (cmd) {
-        case 'help':
-            terminalWrite('<span class="white">Available commands:</span>');
-            terminalWrite('help, about, profile, monitor, explorer, editor, clear, date, status, theme');
-            break;
-
-        case 'about':
-            terminalWrite('<span class="green">NEXUS OS</span> / Personal Developer Environment');
-            terminalWrite('Version 26.12.03');
-            break;
-
-        case 'profile':
-            openWindow('profile');
-            terminalWrite('Opening profile module...');
-            break;
-
-        case 'monitor':
-            openWindow('monitor');
-            terminalWrite('Initializing system monitor...');
-            break;
-
-        case 'explorer':
-            openWindow('explorer');
-            terminalWrite('Mounting file explorer...');
-            break;
-
-        case 'editor':
-            openWindow('editor');
-            terminalWrite('Loading code editor...');
-            break;
-
-        case 'date':
-            terminalWrite(new Date().toString());
-            break;
-
-        case 'status':
-            terminalWrite('<span class="green">SYSTEM ONLINE</span> / All modules operational.');
-            break;
-
-        case 'theme':
-            changeTheme();
-            terminalWrite('Accent color changed.');
-            break;
-
-        case 'clear':
-            terminalOutput.innerHTML = '';
-            break;
-
-        default:
-            terminalWrite('<span class="red">Command not found:</span> ' +
-                escapeHTML(command));
-            terminalWrite('Type help to see available commands.');
-    }
-
-    terminalInput.value = '';
-});
-
-function escapeHTML(str) {
-    return str.replace(/[&<>"']/g, char => ({
-        '&':'&amp;',
-        '<':'&lt;',
-        '>':'&gt;',
-        '"':'&quot;',
-        "'":'&#039;'
-    }[char]));
-}
-
-/* EXPLORER */
-
-const folderData = {
-    Projects: [
-        ['📁','GameProject'],
-        ['📁','UI Editor'],
-        ['📁','Prototype'],
-        ['📄','README.md'],
-        ['⚙️','Build.config']
-    ],
-    Source: [
-        ['📁','Core'],
-        ['📁','Gameplay'],
-        ['📁','Systems'],
-        ['📄','main.cpp'],
-        ['📄','input.lua']
-    ],
-    Assets: [
-        ['📁','Textures'],
-        ['📁','Models'],
-        ['📁','Audio'],
-        ['📁','Fonts'],
-        ['🖼️','Profile.png']
-    ],
-    Shaders: [
-        ['📁','Materials'],
-        ['📁','Compute'],
-        ['📄','main.slang'],
-        ['📄','lighting.shader']
-    ],
-    Archive: [
-        ['📦','Build_001'],
-        ['📦','Build_002'],
-        ['📄','Notes.txt']
-    ]
-};
-
-function showFolder(folder, element) {
-    document.querySelectorAll('.folder-item').forEach(item =>
-        item.classList.remove('selected')
-    );
-
-    element.classList.add('selected');
-
-    document.getElementById('explorerPath').textContent =
-        'NEXUS / ' + folder;
-
-    const grid = document.getElementById('fileGrid');
-    grid.innerHTML = '';
-
-    folderData[folder].forEach(file => {
-        const item = document.createElement('div');
-        item.className = 'file-item';
-        item.innerHTML = `<div>${file[0]}</div><span>${file[1]}</span>`;
-        item.addEventListener('click', () => {
-            notify('FILE EXPLORER', file[1] + ' selected.');
-        });
-        grid.appendChild(item);
-    });
-}
-
-/* LIVE CLOCK */
-
-function updateClock() {
-    const now = new Date();
-
-    document.getElementById('topClock').textContent =
-        now.toLocaleTimeString('en-GB');
-
-    document.getElementById('taskClock').textContent =
-        now.toLocaleTimeString('en-GB', {
-            hour: '2-digit',
-            minute: '2-digit'
-        });
-
-    document.getElementById('taskDate').textContent =
-        now.toLocaleDateString('en-GB');
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-
-/* SYSTEM MONITOR SIMULATION */
-
-function randomValue(base, range) {
-    return Math.max(5, Math.min(98,
-        Math.round(base + (Math.random() * range * 2 - range))
-    ));
-}
-
-let cpu = 32;
-let gpu = 47;
-let ram = 61;
-
-function updateMonitor() {
-    cpu = randomValue(cpu, 8);
-    gpu = randomValue(gpu, 10);
-    ram = randomValue(ram, 2);
-
-    document.getElementById('cpuValue').innerHTML = cpu + '<small>%</small>';
-    document.getElementById('gpuValue').innerHTML = gpu + '<small>%</small>';
-    document.getElementById('ramValue').innerHTML = ram + '<small>%</small>';
-
-    document.getElementById('cpuBar').style.width = cpu + '%';
-    document.getElementById('gpuBar').style.width = gpu + '%';
-    document.getElementById('ramBar').style.width = ram + '%';
-
-    document.getElementById('hudCPU').textContent = cpu + '%';
-    document.getElementById('hudGPU').textContent = gpu + '%';
-    document.getElementById('hudRAM').textContent = ram + '%';
-
-    document.getElementById('hudCPUBar').style.width = cpu + '%';
-    document.getElementById('hudGPUBar').style.width = gpu + '%';
-    document.getElementById('hudRAMBar').style.width = ram + '%';
-
-    document.getElementById('fpsValue').innerHTML =
-        randomValue(144, 8) + '<small> FPS</small>';
-
-    ['cpuGraph','gpuGraph'].forEach((id,index) => {
-        const graph = document.getElementById(id);
-        const value = index === 0 ? cpu : gpu;
-
-        graph.innerHTML = '';
-
-        for (let i=0;i<24;i++) {
-            const bar = document.createElement('span');
-            bar.style.height = randomValue(value, 30) + '%';
-            graph.appendChild(bar);
         }
+
     });
+
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+
+// SUBTLE ORBIT INTERACTION
+
+const orbit = document.querySelector('.orbit');
+
+if (orbit && window.matchMedia('(hover: hover)').matches) {
+
+    orbit.addEventListener('mousemove', (e) => {
+
+        const rect = orbit.getBoundingClientRect();
+
+        const x = (e.clientX - rect.left - rect.width / 2) / 18;
+        const y = (e.clientY - rect.top - rect.height / 2) / 18;
+
+        orbit.style.transform =
+            `perspective(500px) rotateY(${x}deg) rotateX(${-y}deg)`;
+
+    });
+
+    orbit.addEventListener('mouseleave', () => {
+
+        orbit.style.transform =
+            'perspective(500px) rotateY(0deg) rotateX(0deg)';
+
+    });
+
 }
-
-updateMonitor();
-setInterval(updateMonitor, 1400);
-
-/* EDITOR LINE NUMBERS */
-
-const codeLines = document.getElementById('codeContent')
-    .textContent.split('\n').length;
-
-document.getElementById('lineNumbers').innerHTML =
-    Array.from({length:codeLines},(_,i)=>i+1).join('<br>');
-
-/* THEME SWITCH */
-
-let cyanTheme = true;
-
-function changeTheme() {
-    cyanTheme = !cyanTheme;
-
-    document.documentElement.style.setProperty(
-        '--cyan',
-        cyanTheme ? '#00f0df' : '#ff263f'
-    );
-
-    document.documentElement.style.setProperty(
-        '--red',
-        cyanTheme ? '#ff263f' : '#00f0df'
-    );
-
-    notify('THEME ENGINE',
-        cyanTheme ? 'Cyan accent enabled.' : 'Red accent enabled.');
-}
-
-/* INITIALIZATION */
-
-openWindow('profile');
-updateTaskbar();
 
 </script>
 
