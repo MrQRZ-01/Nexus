@@ -53,9 +53,11 @@ body::before {
     inset: 0;
     pointer-events: none;
     opacity: .13;
+
     background-image:
         linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
         linear-gradient(90deg,rgba(255,255,255,.035) 1px, transparent 1px);
+
     background-size: 42px 42px;
 }
 
@@ -81,6 +83,8 @@ body::before {
     right: -100px;
 }
 
+/* MAIN WINDOW */
+
 .shell {
     width: 100%;
     height: 100%;
@@ -91,8 +95,10 @@ body::before {
     flex-direction: column;
 
     position: relative;
+
     border: 1px solid var(--line);
     border-radius: 0;
+
     background: var(--panel);
     box-shadow: 0 24px 80px rgba(0,0,0,.4);
 
@@ -111,6 +117,7 @@ body::before {
     justify-content: space-between;
 
     padding: 0 25px;
+
     border-bottom: 1px solid var(--line);
     background: rgba(255,255,255,.025);
 }
@@ -143,7 +150,7 @@ body::before {
     letter-spacing: 1px;
 }
 
-/* TERMINAL */
+/* TERMINAL AREA */
 
 .terminal {
     flex: 1;
@@ -155,8 +162,14 @@ body::before {
     overflow-y: auto;
     overflow-x: hidden;
 
-    scrollbar-width: thin;
-    scrollbar-color: #354052 transparent;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    overscroll-behavior: contain;
+}
+
+.terminal::-webkit-scrollbar {
+    display: none;
 }
 
 .brand {
@@ -204,20 +217,20 @@ h1 {
 .white { color: #edf2f8; }
 .yellow { color: #e9c78a; }
 
-/* INPUT */
-
-.input-area {
-    flex-shrink: 0;
-    padding: 0 clamp(24px, 5vw, 75px) 24px;
-}
+/* COMMAND INPUT - INSIDE TERMINAL */
 
 .command-row {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 8px;
+
+    margin-top: 15px;
+    padding: 5px 0;
+
     font-size: 13px;
-    min-height: 30px;
+    min-height: 34px;
+
+    border-top: 1px solid rgba(175,195,220,.08);
 }
 
 .prompt {
@@ -228,30 +241,19 @@ h1 {
 #command {
     flex: 1;
     min-width: 0;
+
     background: transparent;
     border: 0;
     outline: 0;
+
     color: #f1f5fb;
     font: inherit;
+
     caret-color: var(--accent);
 }
 
 #command::placeholder {
     color: #586477;
-}
-
-.hint {
-    font-size: 10px;
-    color: #657184;
-    margin-top: 12px;
-}
-
-kbd {
-    font: inherit;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 2px 5px;
-    color: #aab5c5;
 }
 
 /* FOOTER */
@@ -264,6 +266,7 @@ kbd {
     gap: 12px;
 
     padding: 14px 25px;
+
     border-top: 1px solid var(--line);
 
     font-size: 10px;
@@ -273,6 +276,7 @@ kbd {
 /* MOBILE */
 
 @media(max-width:600px) {
+
     .topbar {
         height: 50px;
         min-height: 50px;
@@ -281,10 +285,6 @@ kbd {
 
     .terminal {
         padding: 25px 18px 20px;
-    }
-
-    .input-area {
-        padding: 0 18px 18px;
     }
 
     .footer {
@@ -305,8 +305,8 @@ kbd {
         font-size: 12px;
     }
 
-    .hint {
-        font-size: 9px;
+    .command-row {
+        font-size: 12px;
     }
 }
 </style>
@@ -320,6 +320,7 @@ kbd {
 <main class="shell">
 
     <header class="topbar">
+
         <div class="traffic">
             <i class="dot red"></i>
             <i class="dot yellow"></i>
@@ -333,7 +334,9 @@ kbd {
         <div class="status">
             ● ONLINE
         </div>
+
     </header>
+
 
     <section class="terminal" id="terminal">
 
@@ -351,6 +354,7 @@ kbd {
 
         <div class="rule"></div>
 
+
         <div id="output" class="output">
 
             <div class="line green">
@@ -367,9 +371,6 @@ kbd {
 
         </div>
 
-    </section>
-
-    <div class="input-area">
 
         <div class="command-row">
 
@@ -388,12 +389,8 @@ kbd {
 
         </div>
 
-        <div class="hint">
-            Press <kbd>Enter</kbd> to execute ·
-            <kbd>↑</kbd> / <kbd>↓</kbd> to browse command history
-        </div>
+    </section>
 
-    </div>
 
     <footer class="footer">
 
@@ -408,6 +405,7 @@ kbd {
     </footer>
 
 </main>
+
 
 <script>
 
@@ -424,6 +422,7 @@ let historyIndex = 0;
 const commands = {
 
     help() {
+
         return `<span class="green">AVAILABLE COMMANDS</span>
 
   <span class="blue">help</span>       Show this command list
@@ -433,9 +432,12 @@ const commands = {
   <span class="blue">projects</span>   Project area
   <span class="blue">whoami</span>     Current user
   <span class="blue">clear</span>      Clear the terminal`;
+
     },
 
+
     about() {
+
         return `<span class="green">ABOUT</span>
 
   I'm a programmer working in desktop software development
@@ -446,9 +448,12 @@ const commands = {
 
   <span class="muted">This terminal is a small interactive extension
   of the NEXUS website.</span>`;
+
     },
 
+
     skills() {
+
         return `<span class="green">SKILLS</span>
 
   <span class="white">Programming</span>
@@ -462,37 +467,50 @@ const commands = {
     UI / Low-level UI
     Desktop Software Development
     Game Development`;
+
     },
 
+
     stack() {
+
         return `<span class="green">DEVELOPMENT STACK</span>
 
   <span class="blue">Languages</span>   C++ / Lua
   <span class="blue">Engines</span>     Unreal Engine / O3DE
   <span class="blue">Focus</span>       Gameplay systems / UI / desktop software`;
+
     },
 
+
     projects() {
+
         return `<span class="green">PROJECTS</span>
 
   Project details can be added here later.
 
   This section is intentionally kept open for selected work,
   experiments, tools, and technical breakdowns.`;
+
     },
 
+
     whoami() {
+
         return `<span class="green">VISITOR SESSION</span>
 
   user: visitor
   host: nexus
   access: public
   session: active`;
+
     },
 
+
     clear() {
+
         output.innerHTML = '';
         return null;
+
     }
 
 };
@@ -503,17 +521,31 @@ const commands = {
 function printCommand(command) {
 
     const row = document.createElement('div');
+
     row.className = 'line';
 
     row.innerHTML =
         `<span class="green">visitor@nexus:~$</span> `;
 
     const text = document.createElement('span');
+
     text.className = 'white';
     text.textContent = command;
 
     row.appendChild(text);
     output.appendChild(row);
+
+}
+
+
+/* SCROLL TO LATEST CONTENT */
+
+function scrollToBottom() {
+
+    requestAnimationFrame(() => {
+        terminal.scrollTop = terminal.scrollHeight;
+    });
+
 }
 
 
@@ -528,9 +560,11 @@ function run(raw) {
     printCommand(raw.trim());
 
     if (command === 'clear') {
+
         commands.clear();
-        terminal.scrollTop = 0;
+        scrollToBottom();
         return;
+
     }
 
     if (commands[command]) {
@@ -540,30 +574,36 @@ function run(raw) {
         if (result !== null) {
 
             const block = document.createElement('div');
+
             block.className = 'line';
             block.innerHTML = result;
 
             output.appendChild(block);
+
         }
 
     } else {
 
         const error = document.createElement('div');
+
         error.className = 'line yellow';
 
         error.textContent =
             `command not found: ${raw.trim()}. Type "help" to see available commands.`;
 
         output.appendChild(error);
+
     }
 
     const spacer = document.createElement('div');
+
     spacer.className = 'line';
     spacer.innerHTML = '&nbsp;';
 
     output.appendChild(spacer);
 
-    terminal.scrollTop = terminal.scrollHeight;
+    scrollToBottom();
+
 }
 
 
@@ -578,11 +618,14 @@ input.addEventListener('keydown', e => {
         run(value);
 
         if (value.trim()) {
+
             history.push(value);
             historyIndex = history.length;
+
         }
 
         input.value = '';
+
     }
 
     else if (e.key === 'ArrowUp') {
@@ -590,9 +633,12 @@ input.addEventListener('keydown', e => {
         e.preventDefault();
 
         if (historyIndex > 0) {
+
             historyIndex--;
             input.value = history[historyIndex];
+
         }
+
     }
 
     else if (e.key === 'ArrowDown') {
@@ -600,12 +646,17 @@ input.addEventListener('keydown', e => {
         e.preventDefault();
 
         if (historyIndex < history.length - 1) {
+
             historyIndex++;
             input.value = history[historyIndex];
+
         } else {
+
             historyIndex = history.length;
             input.value = '';
+
         }
+
     }
 
 });
@@ -614,7 +665,9 @@ input.addEventListener('keydown', e => {
 /* FOCUS INPUT */
 
 document.querySelector('.shell').addEventListener('click', () => {
+
     input.focus();
+
 });
 
 </script>
