@@ -8,11 +8,14 @@
 
 <style>
 :root {
+    color-scheme: dark;
+
     --line: rgba(175,195,220,.15);
     --muted: #7d899b;
     --text: #dce5f1;
     --accent: #8de4c2;
     --blue: #8ebcff;
+    --background: #080a0f;
 }
 
 * {
@@ -26,6 +29,7 @@ body {
     width: 100%;
     height: 100%;
     background: transparent !important;
+    color-scheme: dark;
     overflow: hidden;
 }
 
@@ -108,6 +112,9 @@ body {
     -ms-overflow-style: none;
 
     overscroll-behavior: contain;
+
+    color: #dce5f1;
+    background: transparent;
 }
 
 .terminal::-webkit-scrollbar {
@@ -136,10 +143,10 @@ h1 {
     margin-bottom: 9px;
 }
 
+/* REMOVED SEPARATOR LINE */
+
 .rule {
-    height: 1px;
-    background: var(--line);
-    margin: 8px 0 10px;
+    display: none;
 }
 
 .output {
@@ -154,15 +161,15 @@ h1 {
 }
 
 .muted {
-    color: var(--muted);
+    color: #7d899b;
 }
 
 .green {
-    color: var(--accent);
+    color: #8de4c2;
 }
 
 .blue {
-    color: var(--blue);
+    color: #8ebcff;
 }
 
 .white {
@@ -208,10 +215,18 @@ h1 {
     font: inherit;
 
     caret-color: var(--accent);
+    color-scheme: dark;
 }
 
 #command::placeholder {
     color: #586477;
+}
+
+#command:-webkit-autofill,
+#command:-webkit-autofill:hover,
+#command:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f1f5fb;
+    transition: background-color 9999s ease-in-out 0s;
 }
 
 /* HIDE OLD FOOTER AND HINT */
@@ -265,7 +280,6 @@ h1 {
     }
 
 }
-
 </style>
 </head>
 
@@ -273,19 +287,13 @@ h1 {
 
 <main class="shell">
 
-    <!-- THREE DOTS -->
-
     <header class="topbar">
-
         <div class="traffic">
             <i class="dot red"></i>
             <i class="dot yellow"></i>
             <i class="dot green"></i>
         </div>
-
     </header>
-
-    <!-- TERMINAL -->
 
     <section class="terminal" id="terminal">
 
@@ -301,8 +309,6 @@ h1 {
             A small command-line window into my developer world.
         </div>
 
-        <div class="rule"></div>
-
         <div id="output" class="output">
 
             <div class="line green">
@@ -313,15 +319,9 @@ h1 {
                 Type <span class="white">help</span> to see available commands.
             </div>
 
-            <div class="line muted">
-                ────────────────────────────────────────────────────────
-            </div>
-
         </div>
 
     </section>
-
-    <!-- COMMAND INPUT -->
 
     <div class="input-area">
 
@@ -473,9 +473,7 @@ function printCommand(command) {
 function scrollToBottom() {
 
     requestAnimationFrame(() => {
-
         terminal.scrollTop = terminal.scrollHeight;
-
     });
 
 }
@@ -594,9 +592,7 @@ input.addEventListener('keydown', e => {
 /* FOCUS INPUT */
 
 document.querySelector('.shell').addEventListener('click', () => {
-
     input.focus();
-
 });
 
 </script>
