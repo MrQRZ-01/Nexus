@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Developer Terminal</title>
+<title>NEXUS — Interactive Shell</title>
 
 <style>
 :root {
     --bg: #080a0f;
-    --panel: rgba(15, 19, 28, .94);
+    --panel: rgba(15, 19, 28, .96);
     --line: rgba(175, 195, 220, .15);
     --muted: #7d899b;
     --text: #dce5f1;
@@ -31,9 +31,6 @@ html, body {
 
 body {
     display: flex;
-    align-items: stretch;
-    justify-content: stretch;
-    padding: 0;
     color: var(--text);
 
     background:
@@ -109,14 +106,14 @@ body::before {
 /* TOP BAR */
 
 .topbar {
-    height: 58px;
-    min-height: 58px;
+    height: 48px;
+    min-height: 48px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 25px;
+    padding: 0 22px;
 
     border-bottom: 1px solid var(--line);
     background: rgba(255,255,255,.025);
@@ -128,8 +125,8 @@ body::before {
 }
 
 .dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: #596273;
 }
@@ -139,25 +136,39 @@ body::before {
 .dot.green { background: #70c99a; }
 
 .window-title {
-    font-size: 11px;
-    letter-spacing: 1.6px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
     color: #8f9aab;
 }
 
 .status {
-    font-size: 10px;
+    font-size: 9px;
     color: var(--accent);
     letter-spacing: 1px;
 }
 
-/* TERMINAL AREA */
+/* TERMINAL LAYOUT */
 
 .terminal {
     flex: 1;
     min-height: 0;
     width: 100%;
 
-    padding: 36px clamp(24px, 5vw, 75px) 25px;
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px clamp(20px, 5vw, 65px) 20px;
+    gap: 14px;
+
+    overflow: hidden;
+}
+
+/* OUTPUT PANEL */
+
+.output-panel {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
 
     overflow-y: auto;
     overflow-x: hidden;
@@ -168,36 +179,8 @@ body::before {
     overscroll-behavior: contain;
 }
 
-.terminal::-webkit-scrollbar {
+.output-panel::-webkit-scrollbar {
     display: none;
-}
-
-.brand {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--accent);
-    margin-bottom: 16px;
-}
-
-h1 {
-    font-family: Arial, sans-serif;
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 500;
-    letter-spacing: -1.3px;
-    margin-bottom: 10px;
-    color: #f0f4fa;
-}
-
-.subtitle {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 30px;
-}
-
-.rule {
-    height: 1px;
-    background: var(--line);
-    margin: 20px 0 25px;
 }
 
 .output {
@@ -217,30 +200,57 @@ h1 {
 .white { color: #edf2f8; }
 .yellow { color: #e9c78a; }
 
-/* COMMAND INPUT - INSIDE TERMINAL */
+/* INPUT PANEL */
 
-.command-row {
+.command-panel {
+    flex-shrink: 0;
+    width: 100%;
+
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: flex-start;
+    gap: 12px;
 
-    margin-top: 15px;
-    padding: 5px 0;
+    padding: 12px 15px;
 
-    font-size: 13px;
-    min-height: 34px;
+    min-height: 56px;
+    max-height: 30vh;
 
-    border-top: 1px solid rgba(175,195,220,.08);
+    border: 1px solid rgba(175,195,220,.13);
+    border-radius: 5px;
+
+    background: rgba(255,255,255,.025);
+
+    transition:
+        border-color .2s ease,
+        background .2s ease;
+}
+
+.command-panel:focus-within {
+    border-color: rgba(141,228,194,.35);
+    background: rgba(141,228,194,.025);
 }
 
 .prompt {
     color: var(--accent);
     white-space: nowrap;
+    font-size: 12px;
+    line-height: 22px;
+}
+
+.input-wrapper {
+    flex: 1;
+    min-width: 0;
 }
 
 #command {
-    flex: 1;
-    min-width: 0;
+    display: block;
+
+    width: 100%;
+    min-height: 22px;
+    max-height: calc(30vh - 26px);
+
+    resize: none;
+    overflow-y: auto;
 
     background: transparent;
     border: 0;
@@ -248,29 +258,27 @@ h1 {
 
     color: #f1f5fb;
     font: inherit;
+    font-size: 12px;
+    line-height: 22px;
 
     caret-color: var(--accent);
+
+    scrollbar-width: none;
+}
+
+#command::-webkit-scrollbar {
+    display: none;
 }
 
 #command::placeholder {
     color: #586477;
 }
 
-/* FOOTER */
-
-.footer {
+.input-hint {
     flex-shrink: 0;
-
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-
-    padding: 14px 25px;
-
-    border-top: 1px solid var(--line);
-
+    color: #586477;
     font-size: 10px;
-    color: #667286;
+    line-height: 22px;
 }
 
 /* MOBILE */
@@ -278,23 +286,19 @@ h1 {
 @media(max-width:600px) {
 
     .topbar {
-        height: 50px;
-        min-height: 50px;
-        padding: 0 14px;
+        height: 44px;
+        min-height: 44px;
+        padding: 0 13px;
     }
 
     .terminal {
-        padding: 25px 18px 20px;
-    }
-
-    .footer {
-        padding: 12px 14px;
-        font-size: 8px;
+        padding: 17px 14px 14px;
+        gap: 11px;
     }
 
     .window-title {
         font-size: 8px;
-        letter-spacing: 1px;
+        letter-spacing: .8px;
     }
 
     .status {
@@ -303,12 +307,29 @@ h1 {
 
     .output {
         font-size: 12px;
+        line-height: 1.9;
     }
 
-    .command-row {
+    .command-panel {
+        padding: 11px 10px;
+        gap: 8px;
+        max-height: 28vh;
+    }
+
+    .prompt {
+        font-size: 10px;
+    }
+
+    #command {
         font-size: 12px;
+        max-height: calc(28vh - 24px);
+    }
+
+    .input-hint {
+        display: none;
     }
 }
+
 </style>
 </head>
 
@@ -318,6 +339,8 @@ h1 {
 <div class="ambient two"></div>
 
 <main class="shell">
+
+    <!-- TOP BAR -->
 
     <header class="topbar">
 
@@ -338,71 +361,59 @@ h1 {
     </header>
 
 
+    <!-- TERMINAL -->
+
     <section class="terminal" id="terminal">
 
-        <div class="brand">
-            N X S — PERSONAL INTERFACE
-        </div>
+        <!-- OUTPUT PANEL -->
 
-        <h1>
-            Developer Terminal<span class="green">.</span>
-        </h1>
+        <div class="output-panel" id="outputPanel">
 
-        <div class="subtitle">
-            A small command-line window into my developer world.
-        </div>
+            <div id="output" class="output">
 
-        <div class="rule"></div>
+                <div class="line green">
+                    System initialized successfully.
+                </div>
 
+                <div class="line muted">
+                    Type <span class="white">help</span> to see available commands.
+                </div>
 
-        <div id="output" class="output">
+                <div class="line muted">
+                    ────────────────────────────────────────────────────────
+                </div>
 
-            <div class="line green">
-                System initialized successfully.
-            </div>
-
-            <div class="line muted">
-                Type <span class="white">help</span> to see available commands.
-            </div>
-
-            <div class="line muted">
-                ────────────────────────────────────────────────────────
             </div>
 
         </div>
 
 
-        <div class="command-row">
+        <!-- INPUT PANEL -->
+
+        <div class="command-panel">
 
             <span class="prompt">
                 visitor@nexus:~$
             </span>
 
-            <input
-                id="command"
-                type="text"
-                placeholder="enter a command..."
-                autocomplete="off"
-                spellcheck="false"
-                autofocus
-            >
+            <div class="input-wrapper">
+
+                <textarea
+                    id="command"
+                    rows="1"
+                    placeholder="enter a command..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    autofocus
+                ></textarea>
+
+            </div>
+
+            <span class="input-hint">ENTER ↵</span>
 
         </div>
 
     </section>
-
-
-    <footer class="footer">
-
-        <span>
-            NEXUS TERMINAL // CONCEPT BUILD
-        </span>
-
-        <span>
-            INDEPENDENT PREVIEW · v0.1
-        </span>
-
-    </footer>
 
 </main>
 
@@ -411,7 +422,7 @@ h1 {
 
 const output = document.getElementById('output');
 const input = document.getElementById('command');
-const terminal = document.getElementById('terminal');
+const outputPanel = document.getElementById('outputPanel');
 
 const history = [];
 let historyIndex = 0;
@@ -543,8 +554,24 @@ function printCommand(command) {
 function scrollToBottom() {
 
     requestAnimationFrame(() => {
-        terminal.scrollTop = terminal.scrollHeight;
+
+        outputPanel.scrollTop = outputPanel.scrollHeight;
+
     });
+
+}
+
+
+/* AUTO RESIZE INPUT */
+
+function resizeInput() {
+
+    input.style.height = '22px';
+
+    const maxHeight = window.innerHeight * 0.30 - 26;
+
+    input.style.height =
+        Math.min(input.scrollHeight, maxHeight) + 'px';
 
 }
 
@@ -609,9 +636,13 @@ function run(raw) {
 
 /* INPUT HANDLING */
 
+input.addEventListener('input', resizeInput);
+
 input.addEventListener('keydown', e => {
 
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && !e.shiftKey) {
+
+        e.preventDefault();
 
         const value = input.value;
 
@@ -625,6 +656,7 @@ input.addEventListener('keydown', e => {
         }
 
         input.value = '';
+        resizeInput();
 
     }
 
@@ -636,6 +668,7 @@ input.addEventListener('keydown', e => {
 
             historyIndex--;
             input.value = history[historyIndex];
+            resizeInput();
 
         }
 
@@ -657,6 +690,8 @@ input.addEventListener('keydown', e => {
 
         }
 
+        resizeInput();
+
     }
 
 });
@@ -669,6 +704,11 @@ document.querySelector('.shell').addEventListener('click', () => {
     input.focus();
 
 });
+
+
+/* INITIALIZE */
+
+resizeInput();
 
 </script>
 
