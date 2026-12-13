@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Welcome 03</title>
+<title>NEXUS — Welcome</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
@@ -422,35 +422,6 @@ body {
     transition: transform .2s ease-out;
 }
 
-.eyebrow {
-    color: var(--cyan);
-    font-family: 'Orbitron', sans-serif;
-
-    font-size: 10px;
-    letter-spacing: 5px;
-
-    margin-bottom: 30px;
-
-    text-shadow: 0 0 12px rgba(0,245,223,.4);
-}
-
-.eyebrow::before,
-.eyebrow::after {
-    content: "";
-    display: inline-block;
-
-    width: 35px;
-    height: 1px;
-
-    background: var(--cyan);
-    vertical-align: middle;
-
-    margin: 0 13px;
-    opacity: .6;
-}
-
-/* TITLE - DESKTOP FIX */
-
 h1 {
     display: block;
     width: 100%;
@@ -477,64 +448,6 @@ h1 span {
     text-shadow:
         0 0 15px rgba(255,23,56,.5),
         0 0 50px rgba(255,23,56,.2);
-}
-
-.subtitle {
-    color: #b6c4c2;
-
-    font-size: 15px;
-    letter-spacing: 5px;
-
-    margin-top: 23px;
-
-    text-transform: uppercase;
-}
-
-.description {
-    margin-top: 13px;
-
-    color: #738183;
-
-    font-size: 13px;
-    letter-spacing: 2px;
-}
-
-/* DIVIDER */
-
-.divider {
-    width: 220px;
-    height: 1px;
-
-    margin: 28px auto 0;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        var(--red),
-        var(--cyan),
-        transparent
-    );
-
-    position: relative;
-
-    box-shadow: 0 0 12px rgba(0,245,223,.15);
-}
-
-.divider::after {
-    content: "";
-
-    position: absolute;
-    left: 50%;
-    top: 50%;
-
-    width: 5px;
-    height: 5px;
-
-    background: var(--cyan);
-
-    transform: translate(-50%, -50%) rotate(45deg);
-
-    box-shadow: 0 0 12px var(--cyan);
 }
 
 /* =================================
@@ -591,82 +504,7 @@ h1 span {
 }
 
 /* =================================
-   HEADER / FOOTER
-================================= */
-
-.topbar,
-.bottombar {
-    position: absolute;
-    z-index: 10;
-
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: min(85%, 1200px);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    font-family: 'Orbitron', sans-serif;
-    font-size: 9px;
-    letter-spacing: 2px;
-
-    color: #778687;
-}
-
-.topbar {
-    top: 35px;
-}
-
-.bottombar {
-    bottom: 35px;
-    color: #586466;
-}
-
-.logo {
-    color: white;
-    font-weight: 800;
-    letter-spacing: 5px;
-}
-
-.logo span {
-    color: var(--red);
-}
-
-.online {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    white-space: nowrap;
-}
-
-.online i {
-    width: 6px;
-    height: 6px;
-
-    border-radius: 50%;
-
-    background: var(--cyan);
-    box-shadow: 0 0 10px var(--cyan);
-
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    50% {
-        opacity: .25;
-    }
-}
-
-.red {
-    color: var(--red);
-}
-
-/* =================================
-   DESKTOP WINDOW ADJUSTMENTS
+   RESPONSIVE
 ================================= */
 
 @media (min-width: 1100px) {
@@ -685,10 +523,6 @@ h1 span {
     }
 
 }
-
-/* =================================
-   MEDIUM SCREENS
-================================= */
 
 @media (max-width: 1099px) {
 
@@ -725,29 +559,6 @@ h1 span {
         line-height: 1.35;
     }
 
-    .subtitle {
-        font-size: 11px;
-        letter-spacing: 2px;
-        margin-top: 17px;
-    }
-
-    .description {
-        font-size: 11px;
-        letter-spacing: 1px;
-    }
-
-    .eyebrow {
-        font-size: 8px;
-        letter-spacing: 2px;
-        margin-bottom: 20px;
-    }
-
-    .eyebrow::before,
-    .eyebrow::after {
-        width: 14px;
-        margin: 0 5px;
-    }
-
     .core-wrap {
         transform: translate(-50%, -50%) scale(.75);
     }
@@ -765,26 +576,6 @@ h1 span {
     .orbit.o3 {
         width: 650px;
         height: 650px;
-    }
-
-    .topbar,
-    .bottombar {
-        width: calc(100% - 48px);
-        font-size: 7px;
-        letter-spacing: 1px;
-        gap: 5px;
-    }
-
-    .topbar {
-        top: 22px;
-    }
-
-    .bottombar {
-        bottom: 22px;
-    }
-
-    .logo {
-        letter-spacing: 3px;
     }
 
     .corner {
@@ -818,32 +609,8 @@ h1 span {
 
 @media (max-height: 520px) {
 
-    .topbar {
-        top: 14px;
-    }
-
-    .bottombar {
-        bottom: 14px;
-    }
-
     .content {
         padding: 8px;
-    }
-
-    .eyebrow {
-        margin-bottom: 10px;
-    }
-
-    .subtitle {
-        margin-top: 10px;
-    }
-
-    .description {
-        margin-top: 6px;
-    }
-
-    .divider {
-        margin-top: 14px;
     }
 
     .corner {
@@ -924,52 +691,13 @@ h1 span {
     <div class="corner bl"></div>
     <div class="corner br"></div>
 
-    <!-- HEADER -->
-
-    <header class="topbar">
-
-        <div class="logo">NEXUS<span>.</span></div>
-
-        <div class="online">
-            <i></i>
-            SYSTEM ONLINE
-        </div>
-
-    </header>
-
     <!-- MAIN CONTENT -->
 
     <section class="content" id="content">
 
-        <div class="eyebrow">
-            PERSONAL DIGITAL SPACE
-        </div>
-
         <h1>WELCOME TO <span>NEXUS</span></h1>
 
-        <p class="subtitle">
-            Beyond the ordinary.
-        </p>
-
-        <p class="description">
-            A space for ideas, systems and creation.
-        </p>
-
-        <div class="divider"></div>
-
     </section>
-
-    <!-- FOOTER -->
-
-    <footer class="bottombar">
-
-        <div>EST. <span class="red">2026</span></div>
-
-        <div>DESIGNED TO EXPLORE</div>
-
-        <div>VERSION 03.0</div>
-
-    </footer>
 
 </main>
 
