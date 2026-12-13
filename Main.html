@@ -893,7 +893,7 @@ body {
     line-height: 1.8;
 }
 
-/* TRANSPARENT TERMINAL DOCK */
+/* DARK TERMINAL DOCK */
 
 .terminal-dock {
     position: fixed;
@@ -907,10 +907,12 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: transparent !important;
+    /* IMPORTANT: SOLID DARK BACKGROUND */
+    background: #08090B !important;
     border: none !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
+
     pointer-events: auto;
 }
 
@@ -923,7 +925,7 @@ body {
     border: none;
     outline: none;
 
-    background: transparent !important;
+    background: #08090B !important;
     color-scheme: dark;
 }
 
@@ -1183,8 +1185,6 @@ body {
 
     <nav class="navigation">
 
-        <!-- WELCOME / PROFILE -->
-
         <button class="nav-button"
                 data-page="profile"
                 data-tooltip="WELCOME"
@@ -1198,8 +1198,6 @@ body {
 
         </button>
 
-        <!-- EMAIL -->
-
         <button class="nav-button"
                 data-page="email"
                 data-tooltip="EMAIL"
@@ -1212,8 +1210,6 @@ body {
 
         </button>
 
-        <!-- TELEGRAM -->
-
         <button class="nav-button"
                 data-page="telegram"
                 data-tooltip="TELEGRAM"
@@ -1225,8 +1221,6 @@ body {
             </svg>
 
         </button>
-
-        <!-- DISCORD -->
 
         <button class="nav-button"
                 data-page="discord"
@@ -1244,8 +1238,6 @@ body {
 
         </button>
 
-        <!-- GITHUB -->
-
         <button class="nav-button"
                 data-page="github"
                 data-tooltip="GITHUB"
@@ -1257,8 +1249,6 @@ body {
             </svg>
 
         </button>
-
-        <!-- RESUME -->
 
         <button class="nav-button"
                 data-page="resume"
@@ -1288,15 +1278,12 @@ body {
 <main class="workspace-area">
 
     <section class="central-panel">
-
-        <div class="panel-content" id="panelContent">
-        </div>
-
+        <div class="panel-content" id="panelContent"></div>
     </section>
 
 </main>
 
-<!-- TRANSPARENT TERMINAL -->
+<!-- DARK TERMINAL -->
 
 <section class="terminal-dock">
 
@@ -1960,7 +1947,7 @@ window.addEventListener("resize", () => {
 
 });
 
-/* TERMINAL TRANSPARENCY */
+/* TERMINAL BACKGROUND */
 
 const terminalFrame = document.getElementById("terminalFrame");
 
@@ -1972,33 +1959,66 @@ function fixTerminalBackground() {
 
         if (!doc || !doc.documentElement || !doc.body) return;
 
+        let style = doc.getElementById("nexus-terminal-theme");
+
+        if (!style) {
+
+            style = doc.createElement("style");
+            style.id = "nexus-terminal-theme";
+
+            style.textContent = `
+
+                html,
+                body,
+                .shell,
+                .topbar,
+                .terminal,
+                .input-area {
+                    background: #08090B !important;
+                    background-color: #08090B !important;
+                    color-scheme: dark !important;
+                }
+
+                .brand,
+                h1,
+                .subtitle,
+                .rule {
+                    display: none !important;
+                }
+
+            `;
+
+            (doc.head || doc.documentElement).appendChild(style);
+
+        }
+
         doc.documentElement.style.setProperty(
             "background",
-            "transparent",
-            "important"
-        );
-
-        doc.body.style.setProperty(
-            "background",
-            "transparent",
+            "#08090B",
             "important"
         );
 
         doc.documentElement.style.setProperty(
             "background-color",
-            "transparent",
+            "#08090B",
+            "important"
+        );
+
+        doc.body.style.setProperty(
+            "background",
+            "#08090B",
             "important"
         );
 
         doc.body.style.setProperty(
             "background-color",
-            "transparent",
+            "#08090B",
             "important"
         );
 
     } catch (error) {
 
-        console.warn("Terminal transparency error:", error);
+        console.warn("Terminal theme error:", error);
 
     }
 
@@ -2009,9 +2029,7 @@ terminalFrame.addEventListener("load", fixTerminalBackground);
 /* LOAD PROFILE BY DEFAULT */
 
 window.addEventListener("DOMContentLoaded", () => {
-
     loadPage("profile");
-
 });
 
 </script>
