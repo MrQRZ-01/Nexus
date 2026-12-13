@@ -4,17 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Interactive Shell</title>
+<title>NEXUS — Terminal</title>
 
 <style>
 :root {
-    --bg: #080a0f;
-    --panel: rgba(15, 19, 28, .96);
-    --line: rgba(175, 195, 220, .15);
+    --line: rgba(175,195,220,.13);
     --muted: #7d899b;
     --text: #dce5f1;
     --accent: #8de4c2;
     --blue: #8ebcff;
+    --panel: #0c1018;
 }
 
 * {
@@ -92,13 +91,50 @@ body::before {
     position: relative;
 
     border: 1px solid var(--line);
-    border-radius: 0;
-
     background: var(--panel);
-    box-shadow: 0 24px 80px rgba(0,0,0,.4);
 
     overflow: hidden;
     backdrop-filter: blur(22px);
+}
+
+/* TOP BAR - WINDOWS TERMINAL STYLE */
+
+.topbar {
+    height: 42px;
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 16px;
+
+    background: #10151e;
+    border-bottom: 1px solid var(--line);
+}
+
+.traffic {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: block;
+}
+
+.dot.red {
+    background: #ff5f57;
+}
+
+.dot.yellow {
+    background: #febc2e;
+}
+
+.dot.green {
+    background: #28c840;
 }
 
 /* TERMINAL */
@@ -111,18 +147,20 @@ body::before {
     display: flex;
     flex-direction: column;
 
-    padding: 18px 22px 12px;
-    gap: 12px;
-
+    padding: 20px 0 0;
     overflow: hidden;
+
+    background: #0c1018;
 }
 
-/* OUTPUT AREA */
+/* OUTPUT */
 
 .output-panel {
     flex: 1;
     min-height: 0;
     width: 100%;
+
+    padding: 0 22px 15px;
 
     overflow-y: auto;
     overflow-x: hidden;
@@ -156,7 +194,7 @@ body::before {
 .white { color: #edf2f8; }
 .yellow { color: #e9c78a; }
 
-/* COMMAND INPUT */
+/* INPUT - FULL WIDTH, SAME BACKGROUND */
 
 .command-panel {
     flex-shrink: 0;
@@ -169,18 +207,12 @@ body::before {
     align-items: flex-start;
     gap: 9px;
 
-    padding: 9px 10px;
+    padding: 10px 22px;
 
-    border: 1px solid rgba(175,195,220,.13);
-    border-radius: 4px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(175,195,220,.10);
 
-    background: rgba(255,255,255,.025);
-
-    transition: border-color .2s ease;
-}
-
-.command-panel:focus-within {
-    border-color: rgba(141,228,194,.35);
 }
 
 .prompt {
@@ -240,9 +272,23 @@ body::before {
 
 @media(max-width:600px) {
 
+    .topbar {
+        height: 38px;
+        min-height: 38px;
+        padding: 0 12px;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+    }
+
     .terminal {
-        padding: 13px 12px 10px;
-        gap: 9px;
+        padding-top: 15px;
+    }
+
+    .output-panel {
+        padding: 0 12px 12px;
     }
 
     .output {
@@ -253,7 +299,7 @@ body::before {
     .command-panel {
         min-height: 40px;
         max-height: 21vh;
-        padding: 8px 8px;
+        padding: 9px 12px;
         gap: 7px;
     }
 
@@ -281,9 +327,17 @@ body::before {
 
 <main class="shell">
 
-    <section class="terminal" id="terminal">
+    <header class="topbar">
 
-        <!-- OUTPUT -->
+        <div class="traffic">
+            <i class="dot red"></i>
+            <i class="dot yellow"></i>
+            <i class="dot green"></i>
+        </div>
+
+    </header>
+
+    <section class="terminal" id="terminal">
 
         <div class="output-panel" id="outputPanel">
 
@@ -304,8 +358,6 @@ body::before {
             </div>
 
         </div>
-
-        <!-- INPUT -->
 
         <div class="command-panel">
 
@@ -332,7 +384,6 @@ body::before {
     </section>
 
 </main>
-
 
 <script>
 
