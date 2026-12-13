@@ -50,9 +50,7 @@ body {
         radial-gradient(ellipse at 50% 50%, #111317 0%, #08090B 70%);
 }
 
-/* =========================================
-   BACKGROUND GRID
-========================================= */
+/* BACKGROUND GRID */
 
 .background-grid {
     position: fixed;
@@ -71,9 +69,7 @@ body {
         radial-gradient(ellipse at center, black 15%, transparent 85%);
 }
 
-/* =========================================
-   BACKGROUND ARCHITECTURE
-========================================= */
+/* BACKGROUND ARCHITECTURE */
 
 .architecture {
     position: fixed;
@@ -152,9 +148,7 @@ body {
 .label-one { top: 22%; left: 5%; }
 .label-two { bottom: 24%; right: 5%; }
 
-/* =========================================
-   DIGITAL NETWORK
-========================================= */
+/* DIGITAL NETWORK */
 
 #networkCanvas {
     position: fixed;
@@ -166,9 +160,7 @@ body {
     opacity: .55;
 }
 
-/* =========================================
-   DIMENSIONAL PORTAL
-========================================= */
+/* DIMENSIONAL PORTAL */
 
 .portal-system {
     position: fixed;
@@ -235,9 +227,7 @@ body {
     to { transform: rotate(360deg); }
 }
 
-/* =========================================
-   ENERGY CORE
-========================================= */
+/* ENERGY CORE */
 
 .energy-core {
     position: fixed;
@@ -465,9 +455,7 @@ body {
     to { transform: rotate(360deg); }
 }
 
-/* =========================================
-   PLANETARY SYSTEM
-========================================= */
+/* PLANETARY SYSTEM */
 
 .planet-system {
     position: fixed;
@@ -552,9 +540,7 @@ body {
     to { transform: translate(-50%, -50%) rotate(430deg); }
 }
 
-/* =========================================
-   MOUSE REACTIVE ENERGY WAVE
-========================================= */
+/* ENERGY WAVE */
 
 #waveCanvas {
     position: fixed;
@@ -567,9 +553,7 @@ body {
     opacity: .55;
 }
 
-/* =========================================
-   DEPTH PARTICLES
-========================================= */
+/* DEPTH PARTICLES */
 
 #particleCanvas {
     position: fixed;
@@ -581,9 +565,7 @@ body {
     opacity: .7;
 }
 
-/* =========================================
-   HUD CORNERS
-========================================= */
+/* HUD CORNERS */
 
 .hud-corners {
     position: fixed;
@@ -641,9 +623,7 @@ body {
 .hud-detail.top { top: 7px; left: 45px; }
 .hud-detail.bottom { bottom: 7px; right: 45px; }
 
-/* =========================================
-   HEADER
-========================================= */
+/* HEADER */
 
 .topbar {
     position: relative;
@@ -842,9 +822,7 @@ body {
     animation: pulse 2s infinite;
 }
 
-/* =========================================
-   MAIN CONTENT
-========================================= */
+/* MAIN CONTENT */
 
 .workspace-area {
     position: relative;
@@ -892,9 +870,7 @@ body {
     transform: translateY(8px);
 }
 
-/* =========================================
-   CENTRAL IFRAME
-========================================= */
+/* CENTRAL IFRAME */
 
 .panel-content iframe {
     width: 100%;
@@ -917,9 +893,7 @@ body {
     line-height: 1.8;
 }
 
-/* =========================================
-   PERSISTENT TERMINAL DOCK
-========================================= */
+/* TRANSPARENT TERMINAL DOCK */
 
 .terminal-dock {
     position: fixed;
@@ -933,78 +907,27 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: rgba(8,9,11,.96);
-    border-top: 1px solid rgba(56,220,203,.25);
-
-    box-shadow:
-        0 -12px 40px rgba(0,0,0,.45),
-        0 -1px 15px rgba(56,220,203,.05);
-
-    backdrop-filter: blur(20px);
-}
-
-.terminal-dock-header {
-    height: 32px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 16px;
-
-    background: rgba(255,255,255,.035);
-    border-bottom: 1px solid rgba(255,255,255,.07);
-}
-
-.terminal-dock-title {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    font-family: monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--gray-light);
-}
-
-.terminal-dock-title span {
-    color: var(--cyan);
-}
-
-.terminal-dock-indicator {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    color: var(--cyan);
-    font-family: monospace;
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-.terminal-dock-indicator i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 9px var(--cyan);
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    pointer-events: auto;
 }
 
 .terminal-frame {
     width: 100%;
-    height: calc(100% - 32px);
+    height: 100%;
     flex: 1;
 
     display: block;
     border: none;
     outline: none;
-    background: transparent;
+
+    background: transparent !important;
+    color-scheme: dark;
 }
 
-/* =========================================
-   GENERAL ANIMATIONS
-========================================= */
+/* GENERAL ANIMATIONS */
 
 @keyframes pulse {
     0%, 100% { opacity: 1; }
@@ -1022,9 +945,7 @@ body {
     }
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
     :root {
@@ -1128,23 +1049,6 @@ body {
 
     .hud-detail.top { left: 30px; }
     .hud-detail.bottom { right: 30px; }
-
-    .terminal-dock-header {
-        height: 27px;
-        padding: 0 10px;
-    }
-
-    .terminal-dock-title {
-        font-size: 9px;
-    }
-
-    .terminal-dock-indicator {
-        font-size: 8px;
-    }
-
-    .terminal-frame {
-        height: calc(100% - 27px);
-    }
 }
 
 @media (max-width: 390px) {
@@ -1180,11 +1084,7 @@ body {
 
 <body>
 
-<!-- BACKGROUND GRID -->
-
 <div class="background-grid"></div>
-
-<!-- BACKGROUND ARCHITECTURE -->
 
 <div class="architecture">
 
@@ -1208,11 +1108,7 @@ body {
 
 </div>
 
-<!-- DIGITAL NETWORK -->
-
 <canvas id="networkCanvas"></canvas>
-
-<!-- DIMENSIONAL PORTAL -->
 
 <div class="portal-system" aria-hidden="true">
     <div class="portal-ring"></div>
@@ -1221,8 +1117,6 @@ body {
     <div class="portal-ring"></div>
     <div class="portal-core"></div>
 </div>
-
-<!-- PLANETARY SYSTEM -->
 
 <div class="planet-system" aria-hidden="true">
 
@@ -1239,8 +1133,6 @@ body {
     </div>
 
 </div>
-
-<!-- ENERGY CORE -->
 
 <div class="energy-core" aria-hidden="true">
 
@@ -1265,15 +1157,8 @@ body {
 
 </div>
 
-<!-- ENERGY WAVE -->
-
 <canvas id="waveCanvas"></canvas>
-
-<!-- DEPTH PARTICLES -->
-
 <canvas id="particleCanvas"></canvas>
-
-<!-- HUD CORNERS -->
 
 <div class="hud-corners">
 
@@ -1282,13 +1167,8 @@ body {
     <div class="hud-corner bl"></div>
     <div class="hud-corner br"></div>
 
-    <div class="hud-detail top">
-        NXS / 01
-    </div>
-
-    <div class="hud-detail bottom">
-        INTERFACE ACTIVE
-    </div>
+    <div class="hud-detail top">NXS / 01</div>
+    <div class="hud-detail bottom">INTERFACE ACTIVE</div>
 
 </div>
 
@@ -1303,17 +1183,22 @@ body {
 
     <nav class="navigation">
 
+        <!-- WELCOME / PROFILE -->
+
         <button class="nav-button"
                 data-page="profile"
-                data-tooltip="PROFILE"
-                aria-label="Profile">
+                data-tooltip="WELCOME"
+                aria-label="Welcome">
 
             <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="8" r="4"></circle>
-                <path d="M5 21c0-4 3-7 7-7s7 3 7 7"></path>
+                <path d="M12 3L13.8 9.2L20 11L13.8 12.8L12 19L10.2 12.8L4 11L10.2 9.2L12 3Z"></path>
+                <path d="M19 14L20 17L23 18L20 19L19 22L18 19L15 18L18 17L19 14Z"></path>
+                <path d="M5 2L5.8 4.2L8 5L5.8 5.8L5 8L4.2 5.8L2 5L4.2 4.2L5 2Z"></path>
             </svg>
 
         </button>
+
+        <!-- EMAIL -->
 
         <button class="nav-button"
                 data-page="email"
@@ -1327,6 +1212,8 @@ body {
 
         </button>
 
+        <!-- TELEGRAM -->
+
         <button class="nav-button"
                 data-page="telegram"
                 data-tooltip="TELEGRAM"
@@ -1338,6 +1225,8 @@ body {
             </svg>
 
         </button>
+
+        <!-- DISCORD -->
 
         <button class="nav-button"
                 data-page="discord"
@@ -1355,6 +1244,8 @@ body {
 
         </button>
 
+        <!-- GITHUB -->
+
         <button class="nav-button"
                 data-page="github"
                 data-tooltip="GITHUB"
@@ -1366,6 +1257,8 @@ body {
             </svg>
 
         </button>
+
+        <!-- RESUME -->
 
         <button class="nav-button"
                 data-page="resume"
@@ -1397,30 +1290,15 @@ body {
     <section class="central-panel">
 
         <div class="panel-content" id="panelContent">
-            <!-- Profile will be loaded automatically -->
         </div>
 
     </section>
 
 </main>
 
-<!-- PERSISTENT TERMINAL -->
+<!-- TRANSPARENT TERMINAL -->
 
 <section class="terminal-dock">
-
-    <div class="terminal-dock-header">
-
-        <div class="terminal-dock-title">
-            <span>⌘</span>
-            NEXUS TERMINAL
-        </div>
-
-        <div class="terminal-dock-indicator">
-            <i></i>
-            TERMINAL ACTIVE
-        </div>
-
-    </div>
 
     <iframe
         class="terminal-frame"
@@ -1433,9 +1311,7 @@ body {
 
 <script>
 
-/* =========================================
-   CANVAS SETUP
-========================================= */
+/* CANVAS SETUP */
 
 function setupCanvas(canvas) {
 
@@ -1472,9 +1348,7 @@ function setupCanvas(canvas) {
 
 }
 
-/* =========================================
-   SHARED MOUSE POSITION
-========================================= */
+/* SHARED MOUSE POSITION */
 
 const mouse = {
     x: -1000,
@@ -1495,9 +1369,7 @@ window.addEventListener("mouseout", event => {
 
 });
 
-/* =========================================
-   PARTICLES
-========================================= */
+/* PARTICLES */
 
 const particleCanvas = document.getElementById("particleCanvas");
 const particleSurface = setupCanvas(particleCanvas);
@@ -1592,9 +1464,7 @@ function drawParticles() {
 
 }
 
-/* =========================================
-   DIGITAL NETWORK
-========================================= */
+/* DIGITAL NETWORK */
 
 const networkCanvas = document.getElementById("networkCanvas");
 const networkSurface = setupCanvas(networkCanvas);
@@ -1701,9 +1571,7 @@ function drawNetwork() {
 
 }
 
-/* =========================================
-   MOUSE REACTIVE ENERGY WAVE
-========================================= */
+/* ENERGY WAVE */
 
 const waveCanvas = document.getElementById("waveCanvas");
 const waveSurface = setupCanvas(waveCanvas);
@@ -1721,10 +1589,6 @@ function drawWave() {
     ctx.clearRect(0, 0, width, height);
 
     waveTime += .012;
-
-    const mouseInfluence = mouse.x < 0
-        ? 0
-        : mouse.x / Math.max(width, 1);
 
     for (let layer = 0; layer < 5; layer++) {
 
@@ -1774,9 +1638,7 @@ function drawWave() {
 
 }
 
-/* =========================================
-   INITIALIZE CANVASES
-========================================= */
+/* INITIALIZE CANVASES */
 
 function resizeAllCanvases() {
 
@@ -1797,10 +1659,7 @@ drawWave();
 
 window.addEventListener("resize", resizeAllCanvases);
 
-
-/* =========================================
-   PAGE FILE PATHS
-========================================= */
+/* PAGE FILE PATHS */
 
 const pages = {
 
@@ -1813,10 +1672,7 @@ const pages = {
 
 };
 
-
-/* =========================================
-   CENTRAL CONTENT LOADER
-========================================= */
+/* CENTRAL CONTENT LOADER */
 
 const panelContent = document.getElementById("panelContent");
 
@@ -1826,10 +1682,7 @@ let currentPage = null;
 let currentFrame = null;
 let currentObserver = null;
 
-
-/* =========================================
-   TRANSPARENT IFRAME BACKGROUND
-========================================= */
+/* TRANSPARENT IFRAME BACKGROUND */
 
 function fixFrameTheme(frame) {
 
@@ -1915,10 +1768,7 @@ function fixFrameTheme(frame) {
 
 }
 
-
-/* =========================================
-   AUTO RESIZE IFRAME
-========================================= */
+/* AUTO RESIZE IFRAME */
 
 function resizeFrame(frame) {
 
@@ -1950,10 +1800,7 @@ function resizeFrame(frame) {
 
 }
 
-
-/* =========================================
-   LOAD PAGE
-========================================= */
+/* LOAD PAGE */
 
 function loadPage(pageName) {
 
@@ -2088,10 +1935,7 @@ function loadPage(pageName) {
 
 }
 
-
-/* =========================================
-   NAVIGATION EVENTS
-========================================= */
+/* NAVIGATION EVENTS */
 
 navigationButtons.forEach(button => {
 
@@ -2103,10 +1947,7 @@ navigationButtons.forEach(button => {
 
 });
 
-
-/* =========================================
-   RESIZE CENTRAL PAGE
-========================================= */
+/* RESIZE CENTRAL PAGE */
 
 window.addEventListener("resize", () => {
 
@@ -2119,10 +1960,53 @@ window.addEventListener("resize", () => {
 
 });
 
+/* TERMINAL TRANSPARENCY */
 
-/* =========================================
-   LOAD PROFILE BY DEFAULT
-========================================= */
+const terminalFrame = document.getElementById("terminalFrame");
+
+function fixTerminalBackground() {
+
+    try {
+
+        const doc = terminalFrame.contentDocument;
+
+        if (!doc || !doc.documentElement || !doc.body) return;
+
+        doc.documentElement.style.setProperty(
+            "background",
+            "transparent",
+            "important"
+        );
+
+        doc.body.style.setProperty(
+            "background",
+            "transparent",
+            "important"
+        );
+
+        doc.documentElement.style.setProperty(
+            "background-color",
+            "transparent",
+            "important"
+        );
+
+        doc.body.style.setProperty(
+            "background-color",
+            "transparent",
+            "important"
+        );
+
+    } catch (error) {
+
+        console.warn("Terminal transparency error:", error);
+
+    }
+
+}
+
+terminalFrame.addEventListener("load", fixTerminalBackground);
+
+/* LOAD PROFILE BY DEFAULT */
 
 window.addEventListener("DOMContentLoaded", () => {
 
