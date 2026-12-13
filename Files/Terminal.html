@@ -30,8 +30,9 @@ html, body {
 }
 
 body {
-    display: flex;
     color: var(--text);
+    font-family: monospace;
+    overflow: hidden;
 
     background:
         radial-gradient(ellipse at 18% 18%,
@@ -39,9 +40,6 @@ body {
         radial-gradient(ellipse at 82% 78%,
         rgba(77,69,123,.16), transparent 42%),
         linear-gradient(135deg,#07090d,#10141d 55%,#080a10);
-
-    font-family: monospace;
-    overflow: hidden;
 }
 
 body::before {
@@ -103,51 +101,7 @@ body::before {
     backdrop-filter: blur(22px);
 }
 
-/* TOP BAR */
-
-.topbar {
-    height: 48px;
-    min-height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 22px;
-
-    border-bottom: 1px solid var(--line);
-    background: rgba(255,255,255,.025);
-}
-
-.traffic {
-    display: flex;
-    gap: 8px;
-}
-
-.dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #596273;
-}
-
-.dot.red { background: #ed716d; }
-.dot.yellow { background: #e8bd68; }
-.dot.green { background: #70c99a; }
-
-.window-title {
-    font-size: 9px;
-    letter-spacing: 1.2px;
-    color: #8f9aab;
-}
-
-.status {
-    font-size: 9px;
-    color: var(--accent);
-    letter-spacing: 1px;
-}
-
-/* TERMINAL LAYOUT */
+/* TERMINAL */
 
 .terminal {
     flex: 1;
@@ -157,13 +111,13 @@ body::before {
     display: flex;
     flex-direction: column;
 
-    padding: 22px clamp(20px, 5vw, 65px) 20px;
-    gap: 14px;
+    padding: 18px 22px 12px;
+    gap: 12px;
 
     overflow: hidden;
 }
 
-/* OUTPUT PANEL */
+/* OUTPUT AREA */
 
 .output-panel {
     flex: 1;
@@ -184,8 +138,10 @@ body::before {
 }
 
 .output {
+    width: 100%;
     font-size: 13px;
-    line-height: 2;
+    line-height: 1.9;
+
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
@@ -200,41 +156,39 @@ body::before {
 .white { color: #edf2f8; }
 .yellow { color: #e9c78a; }
 
-/* INPUT PANEL */
+/* COMMAND INPUT */
 
 .command-panel {
     flex-shrink: 0;
+
     width: 100%;
+    min-height: 43px;
+    max-height: 22vh;
 
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: 9px;
 
-    padding: 12px 15px;
-
-    min-height: 56px;
-    max-height: 30vh;
+    padding: 9px 10px;
 
     border: 1px solid rgba(175,195,220,.13);
-    border-radius: 5px;
+    border-radius: 4px;
 
     background: rgba(255,255,255,.025);
 
-    transition:
-        border-color .2s ease,
-        background .2s ease;
+    transition: border-color .2s ease;
 }
 
 .command-panel:focus-within {
     border-color: rgba(141,228,194,.35);
-    background: rgba(141,228,194,.025);
 }
 
 .prompt {
     color: var(--accent);
     white-space: nowrap;
-    font-size: 12px;
-    line-height: 22px;
+
+    font-size: 11px;
+    line-height: 21px;
 }
 
 .input-wrapper {
@@ -246,8 +200,8 @@ body::before {
     display: block;
 
     width: 100%;
-    min-height: 22px;
-    max-height: calc(30vh - 26px);
+    height: 21px;
+    max-height: calc(22vh - 20px);
 
     resize: none;
     overflow-y: auto;
@@ -257,9 +211,9 @@ body::before {
     outline: 0;
 
     color: #f1f5fb;
-    font: inherit;
+    font-family: monospace;
     font-size: 12px;
-    line-height: 22px;
+    line-height: 21px;
 
     caret-color: var(--accent);
 
@@ -276,44 +230,31 @@ body::before {
 
 .input-hint {
     flex-shrink: 0;
+
     color: #586477;
-    font-size: 10px;
-    line-height: 22px;
+    font-size: 9px;
+    line-height: 21px;
 }
 
 /* MOBILE */
 
 @media(max-width:600px) {
 
-    .topbar {
-        height: 44px;
-        min-height: 44px;
-        padding: 0 13px;
-    }
-
     .terminal {
-        padding: 17px 14px 14px;
-        gap: 11px;
-    }
-
-    .window-title {
-        font-size: 8px;
-        letter-spacing: .8px;
-    }
-
-    .status {
-        font-size: 8px;
+        padding: 13px 12px 10px;
+        gap: 9px;
     }
 
     .output {
         font-size: 12px;
-        line-height: 1.9;
+        line-height: 1.85;
     }
 
     .command-panel {
-        padding: 11px 10px;
-        gap: 8px;
-        max-height: 28vh;
+        min-height: 40px;
+        max-height: 21vh;
+        padding: 8px 8px;
+        gap: 7px;
     }
 
     .prompt {
@@ -322,7 +263,7 @@ body::before {
 
     #command {
         font-size: 12px;
-        max-height: calc(28vh - 24px);
+        max-height: calc(21vh - 18px);
     }
 
     .input-hint {
@@ -340,32 +281,9 @@ body::before {
 
 <main class="shell">
 
-    <!-- TOP BAR -->
-
-    <header class="topbar">
-
-        <div class="traffic">
-            <i class="dot red"></i>
-            <i class="dot yellow"></i>
-            <i class="dot green"></i>
-        </div>
-
-        <div class="window-title">
-            NEXUS / INTERACTIVE SHELL
-        </div>
-
-        <div class="status">
-            ● ONLINE
-        </div>
-
-    </header>
-
-
-    <!-- TERMINAL -->
-
     <section class="terminal" id="terminal">
 
-        <!-- OUTPUT PANEL -->
+        <!-- OUTPUT -->
 
         <div class="output-panel" id="outputPanel">
 
@@ -387,8 +305,7 @@ body::before {
 
         </div>
 
-
-        <!-- INPUT PANEL -->
+        <!-- INPUT -->
 
         <div class="command-panel">
 
@@ -404,7 +321,6 @@ body::before {
                     placeholder="enter a command..."
                     autocomplete="off"
                     spellcheck="false"
-                    autofocus
                 ></textarea>
 
             </div>
@@ -446,7 +362,6 @@ const commands = {
 
     },
 
-
     about() {
 
         return `<span class="green">ABOUT</span>
@@ -461,7 +376,6 @@ const commands = {
   of the NEXUS website.</span>`;
 
     },
-
 
     skills() {
 
@@ -481,7 +395,6 @@ const commands = {
 
     },
 
-
     stack() {
 
         return `<span class="green">DEVELOPMENT STACK</span>
@@ -491,7 +404,6 @@ const commands = {
   <span class="blue">Focus</span>       Gameplay systems / UI / desktop software`;
 
     },
-
 
     projects() {
 
@@ -504,7 +416,6 @@ const commands = {
 
     },
 
-
     whoami() {
 
         return `<span class="green">VISITOR SESSION</span>
@@ -515,7 +426,6 @@ const commands = {
   session: active`;
 
     },
-
 
     clear() {
 
@@ -549,26 +459,24 @@ function printCommand(command) {
 }
 
 
-/* SCROLL TO LATEST CONTENT */
+/* SCROLL */
 
 function scrollToBottom() {
 
     requestAnimationFrame(() => {
-
         outputPanel.scrollTop = outputPanel.scrollHeight;
-
     });
 
 }
 
 
-/* AUTO RESIZE INPUT */
+/* RESIZE INPUT */
 
 function resizeInput() {
 
-    input.style.height = '22px';
+    input.style.height = '21px';
 
-    const maxHeight = window.innerHeight * 0.30 - 26;
+    const maxHeight = window.innerHeight * 0.22 - 20;
 
     input.style.height =
         Math.min(input.scrollHeight, maxHeight) + 'px';
@@ -697,12 +605,10 @@ input.addEventListener('keydown', e => {
 });
 
 
-/* FOCUS INPUT */
+/* FOCUS */
 
 document.querySelector('.shell').addEventListener('click', () => {
-
     input.focus();
-
 });
 
 
