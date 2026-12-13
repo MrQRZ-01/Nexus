@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Welcome</title>
+<title>NEXUS</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
@@ -49,6 +49,7 @@ body {
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
+
     background:
         radial-gradient(
             ellipse at 50% 48%,
@@ -405,7 +406,7 @@ body {
 }
 
 /* =================================
-   CONTENT
+   WELCOME CONTENT
 ================================= */
 
 .content {
@@ -504,7 +505,7 @@ h1 span {
 }
 
 /* =================================
-   RESPONSIVE
+   DESKTOP
 ================================= */
 
 @media (min-width: 1100px) {
@@ -523,6 +524,10 @@ h1 span {
     }
 
 }
+
+/* =================================
+   MEDIUM SCREENS
+================================= */
 
 @media (max-width: 1099px) {
 
@@ -638,8 +643,6 @@ h1 span {
 
 <body>
 
-<!-- GLOBAL BACKGROUND -->
-
 <div class="background">
 
     <div class="grid"></div>
@@ -655,18 +658,12 @@ h1 span {
 
 </div>
 
-<!-- MAIN SCENE -->
-
 <main class="screen">
-
-    <!-- ORBITS -->
 
     <div class="orbit o1"></div>
     <div class="orbit o2"></div>
     <div class="orbit o3"></div>
     <div class="orbit o4"></div>
-
-    <!-- CORE -->
 
     <div class="core-wrap" id="core">
 
@@ -684,14 +681,10 @@ h1 span {
 
     </div>
 
-    <!-- CORNERS -->
-
     <div class="corner tl"></div>
     <div class="corner tr"></div>
     <div class="corner bl"></div>
     <div class="corner br"></div>
-
-    <!-- MAIN CONTENT -->
 
     <section class="content" id="content">
 
