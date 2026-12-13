@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS — Terminal</title>
+<title>NEXUS</title>
 
 <style>
 :root {
@@ -97,16 +97,16 @@ body::before {
     backdrop-filter: blur(22px);
 }
 
-/* TOP BAR - WINDOWS TERMINAL STYLE */
+/* TOP BAR - THREE DOTS ONLY */
 
 .topbar {
-    height: 42px;
-    min-height: 42px;
+    height: 34px;
+    min-height: 34px;
 
     display: flex;
     align-items: center;
 
-    padding: 0 16px;
+    padding: 0 13px;
 
     background: #10151e;
     border-bottom: 1px solid var(--line);
@@ -115,12 +115,12 @@ body::before {
 .traffic {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 7px;
 }
 
 .dot {
-    width: 11px;
-    height: 11px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     display: block;
 }
@@ -194,7 +194,7 @@ body::before {
 .white { color: #edf2f8; }
 .yellow { color: #e9c78a; }
 
-/* INPUT - FULL WIDTH, SAME BACKGROUND */
+/* INPUT */
 
 .command-panel {
     flex-shrink: 0;
@@ -212,7 +212,6 @@ body::before {
     background: transparent;
     border: none;
     border-top: 1px solid rgba(175,195,220,.10);
-
 }
 
 .prompt {
@@ -273,14 +272,18 @@ body::before {
 @media(max-width:600px) {
 
     .topbar {
-        height: 38px;
-        min-height: 38px;
-        padding: 0 12px;
+        height: 32px;
+        min-height: 32px;
+        padding: 0 11px;
     }
 
     .dot {
-        width: 10px;
-        height: 10px;
+        width: 7px;
+        height: 7px;
+    }
+
+    .traffic {
+        gap: 6px;
     }
 
     .terminal {
@@ -327,17 +330,21 @@ body::before {
 
 <main class="shell">
 
-    <header class="topbar">
+    <!-- TOP BAR: NO TEXT -->
 
+    <header class="topbar">
         <div class="traffic">
             <i class="dot red"></i>
             <i class="dot yellow"></i>
             <i class="dot green"></i>
         </div>
-
     </header>
 
+    <!-- TERMINAL -->
+
     <section class="terminal" id="terminal">
+
+        <!-- OUTPUT -->
 
         <div class="output-panel" id="outputPanel">
 
@@ -358,6 +365,8 @@ body::before {
             </div>
 
         </div>
+
+        <!-- INPUT -->
 
         <div class="command-panel">
 
