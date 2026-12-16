@@ -4,227 +4,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume</title>
-
+<title>NEXUS - Resume</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ min-height:100vh;background:
+ radial-gradient(ellipse at 20% 15%,rgba(255,48,72,.09),transparent 45%),
+ radial-gradient(ellipse at 85% 85%,rgba(0,232,208,.045),transparent 40%),
+ #08090b;color:#f0f2f4;font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center;padding:28px;overflow-x:hidden
 }
-
-body {
-    min-height: 100vh;
-    background: #08090b;
-    color: #f2f2f2;
-    font-family: Arial, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
+.container{width:100%;max-width:560px;text-align:center;animation:appear .7s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.icon-box{
+ width:76px;height:76px;margin:0 auto 25px;border:1px solid rgba(255,48,72,.45);
+ border-radius:20px;display:flex;align-items:center;justify-content:center;color:#ff3048;
+ background:linear-gradient(135deg,rgba(255,48,72,.12),rgba(255,255,255,.015));
+ box-shadow:0 0 30px rgba(255,48,72,.08);position:relative
 }
-
-.container {
-    width: 100%;
-    max-width: 650px;
-    text-align: center;
+.icon-box:before{content:"";position:absolute;top:-1px;left:13px;width:22px;height:2px;background:#00e8d0}
+.icon-box svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(32px,6vw,44px);letter-spacing:2px}
+h1 span{color:#ff3048}
+.card{
+ position:relative;margin-top:30px;padding:25px 22px 20px;text-align:left;
+ border:1px solid rgba(255,48,72,.22);border-radius:10px;
+ background:linear-gradient(135deg,rgba(255,48,72,.065),rgba(255,255,255,.018));
+ box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden
 }
-
-.document {
-    width: 75px;
-    height: 75px;
-    margin: 0 auto 25px;
-    border: 1px solid #ff3048;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ff3048;
-    font-size: 28px;
-    font-weight: bold;
-    box-shadow: 0 0 30px #ff304820;
+.card:before,.card:after{content:"";position:absolute;height:2px}
+.card:before{top:0;right:0;width:55px;background:#ff3048}
+.card:after{bottom:0;left:0;width:35px;background:#00e8d0}
+.file-info{display:flex;align-items:center;gap:16px}
+.pdf-icon{
+ width:49px;height:56px;flex-shrink:0;border:1px solid rgba(255,48,72,.5);
+ border-radius:6px;display:flex;align-items:center;justify-content:center;
+ color:#ff3048;font-size:11px;font-weight:bold;background:rgba(255,48,72,.06);
+ position:relative
 }
-
-.tag {
-    color: #00e8d0;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
+.pdf-icon:before{content:"";position:absolute;top:0;right:0;width:12px;height:12px;border-left:1px solid #ff3048;border-bottom:1px solid #ff3048;background:#08090b}
+.file-name{font-size:16px;font-weight:bold}
+.file-type{margin-top:7px;font-size:10px;color:#929ba3;letter-spacing:1.5px}
+.file-status{margin-left:auto;display:flex;align-items:center;gap:7px;color:#00cdb9;font-size:9px;letter-spacing:1px;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:#00e8d0;box-shadow:0 0 9px #00e8d0}
+.divider{height:1px;background:rgba(255,255,255,.08);margin:24px 0}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.buttons a{
+ text-decoration:none;text-align:center;padding:14px 8px;border-radius:5px;
+ font-size:11px;font-weight:bold;letter-spacing:1px;transition:.25s
 }
-
-h1 {
-    font-size: clamp(30px, 6vw, 48px);
-    margin-bottom: 15px;
-    letter-spacing: 2px;
-}
-
-.description {
-    color: #888;
-    line-height: 1.8;
-    font-size: 14px;
-    max-width: 420px;
-    margin: 0 auto 35px;
-}
-
-.resume-card {
-    border: 1px solid #24272c;
-    background: #101216;
-    padding: 28px;
-    border-radius: 14px;
-    text-align: left;
-}
-
-.file-info {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.pdf-icon {
-    width: 48px;
-    height: 55px;
-    border: 1px solid #ff3048;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ff3048;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.file-name {
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.file-type {
-    margin-top: 7px;
-    font-size: 11px;
-    color: #777;
-}
-
-.divider {
-    height: 1px;
-    background: #24272c;
-    margin: 25px 0;
-}
-
-.resume-description {
-    font-size: 12px;
-    color: #888;
-    line-height: 1.8;
-}
-
-.buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.buttons a {
-    text-decoration: none;
-    text-align: center;
-    padding: 14px 8px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: bold;
-    transition: 0.25s;
-}
-
-.view-btn {
-    background: #ff3048;
-    color: white;
-}
-
-.download-btn {
-    background: #00e8d0;
-    color: #08090b;
-}
-
-.view-btn:hover {
-    background: #ff5367;
-    box-shadow: 0 0 20px #ff304850;
-}
-
-.download-btn:hover {
-    background: #65ffed;
-    box-shadow: 0 0 20px #00e8d040;
-}
-
-.footer {
-    margin-top: 22px;
-    color: #555;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-@media (max-width: 420px) {
-    .buttons {
-        grid-template-columns: 1fr;
-    }
+.view-btn{background:#ff3048;color:white}
+.view-btn:hover{background:#e61935;box-shadow:0 0 20px rgba(255,48,72,.2)}
+.download-btn{background:#00e8d0;color:#08090b}
+.download-btn:hover{background:#24ffe7;box-shadow:0 0 20px rgba(0,232,208,.2)}
+.buttons a:active{transform:scale(.97)}
+@media(max-width:420px){
+ body{padding:20px}
+ .card{padding:21px 17px}
+ .file-info{gap:11px}
+ .file-status{font-size:8px;gap:5px}
+ .buttons{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
+<main class="container">
+ <div class="icon-box">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+   <path d="M14 2v6h6M8 13h8M8 17h8"/>
+  </svg>
+ </div>
 
-<div class="container">
+ <h1>RESUME<span>.</span></h1>
 
-    <div class="document">CV</div>
+ <div class="card">
+  <div class="file-info">
+   <div class="pdf-icon">PDF</div>
+   <div>
+    <div class="file-name">Resume</div>
+    <div class="file-type">PDF DOCUMENT</div>
+   </div>
+   <div class="file-status"><span class="dot"></span>AVAILABLE</div>
+  </div>
 
-    <div class="tag"></div>
+  <div class="divider"></div>
 
-    <h1>RESUME</h1>
+  <div class="buttons">
+   <a class="view-btn"
+      href="https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
+      target="_blank"
+      rel="noopener noreferrer">
+    VIEW RESUME ↗
+   </a>
 
-    <p class="description">
-        
-    </p>
-
-    <div class="resume-card">
-
-        <div class="file-info">
-
-            <div class="pdf-icon">PDF</div>
-
-            <div>
-                <div class="file-name">Resume</div>
-                <div class="file-type">PDF DOCUMENT</div>
-            </div>
-
-        </div>
-
-        <div class="divider"></div>
-
-        <p class="resume-description">
-            
-        </p>
-
-        <div class="buttons">
-
-            <a class="view-btn"
-               href="https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
-               target="_blank">
-                VIEW RESUME
-            </a>
-
-            <a class="download-btn"
-               href="https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
-               download>
-                DOWNLOAD PDF
-            </a>
-
-        </div>
-
-    </div>
-
-    <div class="footer">
-        
-    </div>
-
-</div>
-
+   <a class="download-btn"
+      href="https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
+      download="Resume.pdf">
+    DOWNLOAD PDF ↓
+   </a>
+  </div>
+ </div>
+</main>
 </body>
 </html>
-
