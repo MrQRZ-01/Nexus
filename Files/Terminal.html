@@ -333,84 +333,78 @@ function logEvent(message, level = "info") {
     scrollToBottom();
 }
 
-/* LOCAL COMMANDS */
+/* COMMAND HELP */
 
-const commands = {
+function showHelp() {
 
-    help() {
-        return `<span class="green">AVAILABLE COMMANDS</span>
+    return `<span class="green">AVAILABLE COMMANDS</span>
 
-  <span class="blue">help</span>          Show this command list
-  <span class="blue">about</span>         A short introduction
-  <span class="blue">skills</span>        Technical skills and tools
-  <span class="blue">stack</span>         Development stack
-  <span class="blue">projects</span>      Project area
-  <span class="blue">whoami</span>        Current user
-  <span class="blue">open [page]</span>  Open a NEXUS page
-  <span class="blue">clear</span>         Clear the terminal
+  <span class="white">INTERNAL NAVIGATION</span>
 
-  <span class="muted">Examples: open github / open email / open welcome</span>`;
-    },
+  <span class="blue">Home</span>
+      Return to the welcome page
 
-    about() {
-        return `<span class="green">ABOUT</span>
+  <span class="blue">Load Telegram Page</span>
+      Load the Telegram page inside NEXUS
 
-  I'm a programmer working in desktop software development
-  and game development.
+  <span class="blue">Load GitHub Page</span>
+      Load the GitHub page inside NEXUS
 
-  I enjoy building gameplay systems, tools, and interfaces,
-  and exploring how software works under the hood.
+  <span class="blue">Load Discord Page</span>
+      Load the Discord page inside NEXUS
 
-  <span class="muted">This terminal is a small interactive extension
-  of the NEXUS website.</span>`;
-    },
+  <span class="blue">Load Email Page</span>
+      Load the Email page inside NEXUS
 
-    skills() {
-        return `<span class="green">SKILLS</span>
+  <span class="blue">Load Resume Page</span>
+      Load the Resume page inside NEXUS
 
-  <span class="white">Programming</span>
-    C++ · Lua
 
-  <span class="white">Game Engines</span>
-    Unreal Engine · O3DE
+  <span class="white">EXTERNAL LINKS</span>
 
-  <span class="white">Areas</span>
-    Gameplay Systems Implementation
-    UI / Low-level UI
-    Desktop Software Development
-    Game Development`;
-    },
+  <span class="blue">Open Telegram</span>
+      Open Telegram profile
 
-    stack() {
-        return `<span class="green">DEVELOPMENT STACK</span>
+  <span class="blue">Open GitHub</span>
+      Open GitHub profile
 
-  <span class="blue">Languages</span>   C++ / Lua
-  <span class="blue">Engines</span>     Unreal Engine / O3DE
-  <span class="blue">Focus</span>       Gameplay systems / UI / desktop software`;
-    },
+  <span class="blue">Open Discord</span>
+      Open Discord profile
 
-    projects() {
-        return `<span class="green">PROJECTS</span>
+  <span class="blue">Open Email</span>
+      Open email application
 
-  Project details can be added here later.
+  <span class="blue">Open Resume</span>
+      Open resume PDF
 
-  This section is intentionally kept open for selected work,
-  experiments, tools, and technical breakdowns.`;
-    },
 
-    whoami() {
-        return `<span class="green">VISITOR SESSION</span>
+  <span class="muted">Type a command to continue.</span>`;
+}
 
-  user: visitor
-  host: nexus
-  access: public
-  session: active`;
-    },
+/* INTERNAL PAGE COMMANDS */
 
-    clear() {
-        output.replaceChildren();
-        return null;
-    }
+const internalPages = {
+    telegram: "telegram",
+    github: "github",
+    discord: "discord",
+    email: "email",
+    resume: "resume"
+};
+
+/* EXTERNAL LINKS */
+
+const externalLinks = {
+
+    telegram: "https://t.me/Noone6201",
+
+    github: "https://github.com/MrQRZ-01",
+
+    discord: "https://discord.com/users/1180407612823576617",
+
+    email: "mailto:mr.qrz6110@gmail.com",
+
+    resume: "https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
+
 };
 
 /* COMMAND COMMUNICATION */
@@ -425,6 +419,44 @@ function sendCommandToWebsite(pageName) {
 
 }
 
+/* INTERNAL NAVIGATION */
+
+function loadPage(pageName) {
+
+    const target = internalPages[pageName];
+
+    if (!target) {
+        printText(
+            `Unknown page: ${pageName}. Type "Help" to see available commands.`,
+            "yellow"
+        );
+        return;
+    }
+
+    logEvent("Internal navigation requested: " + target);
+
+    sendCommandToWebsite(target);
+}
+
+/* EXTERNAL NAVIGATION */
+
+function openExternal(name) {
+
+    const url = externalLinks[name];
+
+    if (!url) {
+        printText(
+            `Unknown external destination: ${name}. Type "Help" to see available commands.`,
+            "yellow"
+        );
+        return;
+    }
+
+    logEvent("External destination requested: " + name);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
 /* COMMAND PROCESSOR */
 
 function run(raw) {
@@ -435,74 +467,89 @@ function run(raw) {
 
     printCommand(original);
 
-    const normalized = original.toLowerCase();
+    const normalized = original.toLowerCase().trim();
 
-    if (normalized === "clear") {
-        commands.clear();
+    /* HELP */
+
+    if (normalized === "help") {
+
+        printTrustedHTML(showHelp());
+
         scrollToBottom();
         return;
     }
 
-    /* OPEN COMMAND */
+    /* HOME */
 
-    if (normalized === "open" || normalized.startsWith("open ")) {
+    if (normalized === "home") {
 
-        const pageName = normalized.slice(4).trim();
+        logEvent("Returning to NEXUS welcome page");
 
-        const aliases = {
-            welcome: "profile",
-            profile: "profile",
-            email: "email",
-            telegram: "telegram",
-            discord: "discord",
-            github: "github",
-            resume: "resume"
-        };
+        sendCommandToWebsite("profile");
 
-        if (!pageName) {
+        return;
+    }
+
+    /* LOAD PAGE */
+
+    const loadMatch = normalized.match(
+        /^load\s+(.+?)\s+page$/
+    );
+
+    if (loadMatch) {
+
+        const pageName = loadMatch[1].trim();
+
+        if (!Object.prototype.hasOwnProperty.call(
+            internalPages,
+            pageName
+        )) {
+
             printText(
-                'Usage: open [page]. Example: open github',
+                `Unknown page: ${pageName}. Type "Help" to see available commands.`,
                 "yellow"
             );
+
             return;
         }
 
-        const target = aliases[pageName];
+        loadPage(pageName);
 
-        if (!target) {
+        return;
+    }
+
+    /* OPEN EXTERNAL LINK */
+
+    const openMatch = normalized.match(
+        /^open\s+(.+)$/
+    );
+
+    if (openMatch) {
+
+        const destination = openMatch[1].trim();
+
+        if (!Object.prototype.hasOwnProperty.call(
+            externalLinks,
+            destination
+        )) {
+
             printText(
-                `Unknown page: ${pageName}. Type "help" to see available pages.`,
+                `Unknown destination: ${destination}. Type "Help" to see available commands.`,
                 "yellow"
             );
+
             return;
         }
 
-        logEvent("Navigation command submitted: " + target);
-        sendCommandToWebsite(target);
-        scrollToBottom();
+        openExternal(destination);
+
         return;
     }
 
-    /* LOCAL COMMANDS */
-
-    if (Object.prototype.hasOwnProperty.call(commands, normalized)) {
-
-        const result = commands[normalized]();
-
-        if (result !== null) {
-            printTrustedHTML(result);
-        }
-
-        const spacer = createLine();
-        spacer.innerHTML = "&nbsp;";
-        output.appendChild(spacer);
-
-        scrollToBottom();
-        return;
-    }
+    /* UNKNOWN COMMAND */
 
     printText(
-        `command not found: ${original}. Type "help" to see available commands.`,
+        `command not found: ${original}. Type "Help" to see available commands.`,
         "yellow"
     );
 
@@ -609,6 +656,7 @@ window.addEventListener("load", () => {
     }, PARENT_ORIGIN);
 
 });
+
 </script>
 
 </body>
