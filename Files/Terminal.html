@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,10 +98,7 @@ body {
     overflow-wrap: anywhere;
 }
 
-.line {
-    margin: 3px 0;
-}
-
+.line { margin: 3px 0; }
 .muted { color: #7d899b; }
 .green { color: #8de4c2; }
 .blue { color: #8ebcff; }
@@ -140,9 +136,7 @@ body {
     color-scheme: dark;
 }
 
-#command::placeholder {
-    color: #586477;
-}
+#command::placeholder { color: #586477; }
 
 #command:-webkit-autofill,
 #command:-webkit-autofill:hover,
@@ -172,29 +166,16 @@ h1,
         height: 8px;
     }
 
-    .terminal {
-        padding: 4px 16px 7px;
-    }
-
-    .output {
-        font-size: 10px;
-    }
-
-    .input-area {
-        padding: 4px 16px 10px;
-    }
-
-    .command-row {
-        font-size: 11px;
-    }
+    .terminal { padding: 4px 16px 7px; }
+    .output { font-size: 10px; }
+    .input-area { padding: 4px 16px 10px; }
+    .command-row { font-size: 11px; }
 }
 </style>
 </head>
 
 <body>
-
 <main class="shell">
-
     <header class="topbar">
         <div class="traffic">
             <i class="dot red"></i>
@@ -210,7 +191,6 @@ h1,
     <div class="input-area">
         <div class="command-row">
             <span class="prompt">visitor@nexus:~$</span>
-
             <input
                 id="command"
                 type="text"
@@ -221,27 +201,22 @@ h1,
             >
         </div>
     </div>
-
 </main>
 
 <script>
 "use strict";
 
 /* ELEMENTS */
-
 const output = document.getElementById("output");
 const input = document.getElementById("command");
 const terminal = document.getElementById("terminal");
 
 /* SESSION */
-
-const history = [];
+const commandHistory = [];
 let historyIndex = 0;
-
 const PARENT_ORIGIN = window.location.origin;
 
 /* OUTPUT */
-
 function scrollToBottom() {
     requestAnimationFrame(() => {
         terminal.scrollTop = terminal.scrollHeight;
@@ -263,7 +238,6 @@ function printText(text, className = "") {
 
 function printCommand(command) {
     const row = createLine();
-
     const prompt = document.createElement("span");
     prompt.className = "green";
     prompt.textContent = "visitor@nexus:~$ ";
@@ -277,8 +251,6 @@ function printCommand(command) {
     scrollToBottom();
 }
 
-/* TRUSTED LOCAL COMMAND OUTPUT */
-
 function printTrustedHTML(html) {
     const block = createLine();
     block.innerHTML = html;
@@ -286,12 +258,8 @@ function printTrustedHTML(html) {
     scrollToBottom();
 }
 
-/* TIMESTAMP */
-
 function getTimestamp() {
-    const now = new Date();
-
-    return now.toLocaleTimeString("en-GB", {
+    return new Date().toLocaleTimeString("en-GB", {
         hour12: false,
         hour: "2-digit",
         minute: "2-digit",
@@ -300,7 +268,6 @@ function getTimestamp() {
 }
 
 /* EVENT LOGGER */
-
 function logEvent(message, level = "info") {
     const row = createLine();
 
@@ -330,14 +297,11 @@ function logEvent(message, level = "info") {
 
     row.append(timestamp, tag, content);
     output.appendChild(row);
-
     scrollToBottom();
 }
 
 /* COMMAND HELP */
-
 function showHelp() {
-
     return `<span class="green">AVAILABLE COMMANDS</span>
 
   <span class="white">INTERNAL NAVIGATION</span>
@@ -360,6 +324,21 @@ function showHelp() {
   <span class="blue">Load Resume Page</span>
       Load the Resume page inside NEXUS
 
+  <span class="blue">Load Portfolio Page</span>
+      Load the Portfolio page inside NEXUS
+
+  <span class="blue">Back</span>
+      Return to the previous NEXUS page
+
+  <span class="blue">Reload</span>
+      Reload the complete NEXUS website
+
+
+  <span class="white">DOWNLOAD</span>
+
+  <span class="blue">Download Resume</span>
+      Download the resume PDF
+
 
   <span class="white">EXTERNAL LINKS</span>
 
@@ -379,69 +358,49 @@ function showHelp() {
       Open resume PDF
 
 
+  <span class="white">SYSTEM</span>
+
+  <span class="blue">Exit</span>
+      Leave the NEXUS website
+
+
   <span class="muted">Type a command to continue.</span>`;
 }
 
 /* INTERNAL PAGE COMMANDS */
-
 const internalPages = {
     telegram: "telegram",
     github: "github",
     discord: "discord",
     email: "email",
-    resume: "resume"
+    resume: "resume",
+    portfolio: "portfolio"
 };
 
 /* EXTERNAL LINKS */
-
 const externalLinks = {
-
     telegram: "https://t.me/Noone6201",
-
     github: "https://github.com/MrQRZ-01",
-
     discord: "https://discord.com/users/1180407612823576617",
-
     email: "mailto:mr.qrz6110@gmail.com",
-
     resume: "https://mrqrz-01.github.io/Resume/Asset/Resume.pdf"
-
 };
 
 /* COMMAND COMMUNICATION */
-
-/*
-    IMPORTANT:
-    The main website expects:
-    {
-        type: "NEXUS_COMMAND",
-        command: "open github"
-    }
-
-    The terminal now sends exactly that format.
-*/
-
-function sendCommandToWebsite(pageName) {
-
+function sendCommandToWebsite(command) {
     if (!window.parent || window.parent === window) {
         logEvent("Main website connection unavailable.", "error");
         return;
     }
 
     window.parent.postMessage({
-
         type: "NEXUS_COMMAND",
-
-        command: "open " + pageName
-
+        command
     }, PARENT_ORIGIN);
-
 }
 
 /* INTERNAL NAVIGATION */
-
 function loadPage(pageName) {
-
     const target = internalPages[pageName];
 
     if (!target) {
@@ -453,14 +412,11 @@ function loadPage(pageName) {
     }
 
     logEvent("Internal navigation requested: " + target);
-
-    sendCommandToWebsite(target);
+    sendCommandToWebsite("open " + target);
 }
 
 /* EXTERNAL NAVIGATION */
-
 function openExternal(name) {
-
     const url = externalLinks[name];
 
     if (!url) {
@@ -472,217 +428,188 @@ function openExternal(name) {
     }
 
     logEvent("External destination requested: " + name);
-
     window.open(url, "_blank", "noopener,noreferrer");
 }
 
+/* DOWNLOAD RESUME */
+async function downloadResume() {
+    const url = externalLinks.resume;
+    logEvent("Resume download requested.", "info");
+
+    try {
+        const response = await fetch(url, { mode: "cors" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const blob = await response.blob();
+        const objectURL = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = objectURL;
+        link.download = "Resume.pdf";
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        window.setTimeout(() => URL.revokeObjectURL(objectURL), 1500);
+        logEvent("Resume download started.", "success");
+    } catch (error) {
+        // If CORS prevents fetching the PDF, open the original file so it
+        // remains available for the browser's built-in download action.
+        logEvent("Direct download was blocked; opening the PDF instead.", "warning");
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.download = "Resume.pdf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    }
+}
+
 /* COMMAND PROCESSOR */
-
 function run(raw) {
-
     const original = raw.trim();
-
     if (!original) return;
 
     printCommand(original);
-
     const normalized = original.toLowerCase().trim();
 
-    /* HELP */
-
     if (normalized === "help") {
-
         printTrustedHTML(showHelp());
-
         scrollToBottom();
         return;
     }
 
-    /* HOME */
-
     if (normalized === "home") {
-
         logEvent("Returning to NEXUS welcome page");
-
-        sendCommandToWebsite("profile");
-
+        sendCommandToWebsite("open profile");
         return;
     }
 
-    /* LOAD PAGE */
+    if (normalized === "download resume") {
+        downloadResume();
+        return;
+    }
 
-    const loadMatch = normalized.match(
-        /^load\s+(.+?)\s+page$/
-    );
+    if (["back", "reload", "exit"].includes(normalized)) {
+        if (normalized === "back") {
+            logEvent("Returning to the previous NEXUS page.");
+        } else if (normalized === "reload") {
+            logEvent("Reloading the NEXUS website.");
+        } else {
+            logEvent("Exiting NEXUS.", "warning");
+        }
 
+        sendCommandToWebsite(normalized);
+        return;
+    }
+
+    const loadMatch = normalized.match(/^load\s+(.+?)\s+page$/);
     if (loadMatch) {
-
         const pageName = loadMatch[1].trim();
 
-        if (!Object.prototype.hasOwnProperty.call(
-            internalPages,
-            pageName
-        )) {
-
+        if (!Object.prototype.hasOwnProperty.call(internalPages, pageName)) {
             printText(
                 `Unknown page: ${pageName}. Type "Help" to see available commands.`,
                 "yellow"
             );
-
             return;
         }
 
         loadPage(pageName);
-
         return;
     }
 
-    /* OPEN EXTERNAL LINK */
-
-    const openMatch = normalized.match(
-        /^open\s+(.+)$/
-    );
-
+    const openMatch = normalized.match(/^open\s+(.+)$/);
     if (openMatch) {
-
         const destination = openMatch[1].trim();
 
-        if (!Object.prototype.hasOwnProperty.call(
-            externalLinks,
-            destination
-        )) {
-
+        if (!Object.prototype.hasOwnProperty.call(externalLinks, destination)) {
             printText(
                 `Unknown destination: ${destination}. Type "Help" to see available commands.`,
                 "yellow"
             );
-
             return;
         }
 
         openExternal(destination);
-
         return;
     }
-
-    /* UNKNOWN COMMAND */
 
     printText(
         `command not found: ${original}. Type "Help" to see available commands.`,
         "yellow"
     );
-
     scrollToBottom();
 }
 
 /* RECEIVE EVENTS FROM MAIN WEBSITE */
-
 window.addEventListener("message", event => {
-
     if (event.source !== window.parent) return;
     if (event.origin !== PARENT_ORIGIN) return;
 
     const data = event.data;
-
     if (!data || typeof data !== "object") return;
 
-    /* EVENT LOGGER */
-
     if (data.type === "NEXUS_EVENT") {
-
         if (typeof data.message !== "string") return;
 
-        const allowedLevels = [
-            "info",
-            "success",
-            "warning",
-            "error"
-        ];
-
-        const level = allowedLevels.includes(data.level)
-            ? data.level
-            : "info";
-
+        const allowedLevels = ["info", "success", "warning", "error"];
+        const level = allowedLevels.includes(data.level) ? data.level : "info";
         logEvent(data.message, level);
     }
-
-    /* COMMAND RESULT */
 
     if (data.type === "NEXUS_COMMAND_RESULT") {
-
         if (typeof data.message !== "string") return;
 
-        const level = data.success
-            ? "success"
-            : "error";
-
-        logEvent(data.message, level);
+        logEvent(
+            data.message,
+            data.success ? "success" : "error"
+        );
     }
-
 });
 
 /* INPUT AND HISTORY */
-
 input.addEventListener("keydown", event => {
-
     if (event.key === "Enter") {
-
         const value = input.value;
-
         run(value);
 
         if (value.trim()) {
-            history.push(value);
-            historyIndex = history.length;
+            commandHistory.push(value);
+            historyIndex = commandHistory.length;
         }
 
         input.value = "";
-    }
-
-    else if (event.key === "ArrowUp") {
-
+    } else if (event.key === "ArrowUp") {
         event.preventDefault();
-
         if (historyIndex > 0) {
             historyIndex--;
-            input.value = history[historyIndex];
+            input.value = commandHistory[historyIndex];
         }
-    }
-
-    else if (event.key === "ArrowDown") {
-
+    } else if (event.key === "ArrowDown") {
         event.preventDefault();
-
-        if (historyIndex < history.length - 1) {
+        if (historyIndex < commandHistory.length - 1) {
             historyIndex++;
-            input.value = history[historyIndex];
+            input.value = commandHistory[historyIndex];
         } else {
-            historyIndex = history.length;
+            historyIndex = commandHistory.length;
             input.value = "";
         }
     }
-
 });
 
 /* FOCUS */
-
 document.querySelector(".shell").addEventListener("click", () => {
     input.focus();
 });
 
 /* INITIALIZE */
-
 window.addEventListener("load", () => {
-
-    window.parent.postMessage({
-
-        type: "NEXUS_TERMINAL_READY"
-
-    }, PARENT_ORIGIN);
-
+    window.parent.postMessage({ type: "NEXUS_TERMINAL_READY" }, PARENT_ORIGIN);
 });
-
 </script>
-
 </body>
 </html>
