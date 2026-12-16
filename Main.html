@@ -1629,6 +1629,7 @@ const navigationButtons = document.querySelectorAll(".nav-button");
 const terminalFrame = document.getElementById("terminalFrame");
 
 let currentPage = null;
+const pageHistory = [];
 let currentFrame = null;
 let currentObserver = null;
 
@@ -1983,7 +1984,7 @@ function loadPage(pageName, source = "navigation") {
     }
 
     if (currentPage === pageName && currentFrame) {
-        if (source === "terminal") {
+        if (source === "terminal" || source === "back") {
             sendCommandResult(
                 true,
                 `${pageLabels[pageName]} is already open.`
@@ -1991,6 +1992,12 @@ function loadPage(pageName, source = "navigation") {
         }
 
         return true;
+    }
+
+    // Keep an internal navigation history for the Terminal Back command.
+    // Returning with source "back" must not add another history entry.
+    if (currentPage && source !== "back") {
+        pageHistory.push(currentPage);
     }
 
     currentPage = pageName;
@@ -2081,7 +2088,7 @@ function loadPage(pageName, source = "navigation") {
             "success"
         );
 
-        if (source === "terminal") {
+        if (source === "terminal" || source === "back") {
             sendCommandResult(
                 true,
                 `${pageLabels[pageName]} page opened.`
@@ -2109,7 +2116,7 @@ function loadPage(pageName, source = "navigation") {
             "error"
         );
 
-        if (source === "terminal") {
+        if (source === "terminal" || source === "back") {
             sendCommandResult(
                 false,
                 `Could not load ${pageLabels[pageName]}.`
@@ -2241,15 +2248,11 @@ terminalFrame.addEventListener("load", () => {
 
 window.addEventListener("message", event => {
     if (event.origin !== window.location.origin) return;
-
     if (!terminalFrame.contentWindow) return;
-
     if (event.source !== terminalFrame.contentWindow) return;
 
     const data = event.data;
-
     if (!data || typeof data !== "object") return;
-
     if (data.type !== "NEXUS_COMMAND") return;
 
     if (typeof data.command !== "string") {
@@ -2259,13 +2262,47 @@ window.addEventListener("message", event => {
 
     const command = data.command.trim().toLowerCase();
 
+    // BACK: return to the previous internal NEXUS page.
+    if (command === "back") {
+        const previousPage = pageHistory.pop();
+
+        if (!previousPage || !pages[previousPage]) {
+            sendCommandResult(false, "There is no previous page in NEXUS history.");
+            return;
+        }
+
+        sendTerminalEvent(
+            `Returning to ${pageLabels[previousPage]} page.`,
+            "info"
+        );
+
+        loadPage(previousPage, "back");
+        return;
+    }
+
+    // RELOAD: refresh the complete main website, not the Terminal iframe.
+    if (command === "reload") {
+        sendTerminalEvent("Reloading NEXUS...", "warning");
+        window.location.reload();
+        return;
+    }
+
+    // EXIT: try to close the tab. Browsers may block script-closing tabs
+    // that were not opened by script, so navigate to a blank page as fallback.
+    if (command === "exit") {
+        sendTerminalEvent("Leaving NEXUS...", "warning");
+        window.close();
+
+        window.setTimeout(() => {
+            window.location.replace("about:blank");
+        }, 120);
+        return;
+    }
+
     const match = command.match(/^open\s+([a-z0-9_-]+)$/);
 
     if (!match) {
-        sendCommandResult(
-            false,
-            "Unsupported command format."
-        );
+        sendCommandResult(false, "Unsupported command format.");
         return;
     }
 
@@ -2280,22 +2317,20 @@ window.addEventListener("message", event => {
         discord: "discord",
         github: "github",
         resume: "resume",
-        cv: "resume"
+        cv: "resume",
+        portfolio: "portfolio",
+        projects: "portfolio",
+        work: "portfolio"
     };
 
     const pageName = aliases[requestedPage];
 
     if (!pageName || !pages[pageName]) {
-        sendCommandResult(
-            false,
-            `Page not found: ${requestedPage}`
-        );
-
+        sendCommandResult(false, `Page not found: ${requestedPage}`);
         sendTerminalEvent(
             `Navigation request rejected: unknown page "${requestedPage}".`,
             "warning"
         );
-
         return;
     }
 
