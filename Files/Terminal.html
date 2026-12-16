@@ -21,8 +21,7 @@
     box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
     width: 100%;
     height: 100%;
     margin: 0;
@@ -48,8 +47,6 @@ body {
     box-shadow: none;
     overflow: hidden;
 }
-
-/* TOP BAR */
 
 .topbar {
     height: 29px;
@@ -77,8 +74,6 @@ body {
 .dot.red { background: #ed716d; }
 .dot.yellow { background: #e8bd68; }
 .dot.green { background: #70c99a; }
-
-/* OUTPUT AREA */
 
 .terminal {
     flex: 1;
@@ -113,8 +108,7 @@ body {
 .blue { color: #8ebcff; }
 .white { color: #edf2f8; }
 .yellow { color: #e9c78a; }
-
-/* INPUT */
+.red { color: #ed716d; }
 
 .input-area {
     flex-shrink: 0;
@@ -157,8 +151,6 @@ body {
     transition: background-color 9999s ease-in-out 0s;
 }
 
-/* HIDE UNUSED ELEMENTS */
-
 .hint,
 .footer,
 .brand,
@@ -167,8 +159,6 @@ h1,
 .rule {
     display: none !important;
 }
-
-/* MOBILE */
 
 @media(max-width:600px) {
     .topbar {
@@ -235,25 +225,131 @@ h1,
 </main>
 
 <script>
-const output = document.getElementById('output');
-const input = document.getElementById('command');
-const terminal = document.getElementById('terminal');
+"use strict";
+
+/* ELEMENTS */
+
+const output = document.getElementById("output");
+const input = document.getElementById("command");
+const terminal = document.getElementById("terminal");
+
+/* SESSION */
 
 const history = [];
 let historyIndex = 0;
+
+const PARENT_ORIGIN = window.location.origin;
+
+/* OUTPUT */
+
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        terminal.scrollTop = terminal.scrollHeight;
+    });
+}
+
+function createLine(className = "") {
+    const element = document.createElement("div");
+    element.className = "line " + className;
+    return element;
+}
+
+function printText(text, className = "") {
+    const line = createLine(className);
+    line.textContent = text;
+    output.appendChild(line);
+    scrollToBottom();
+}
+
+function printCommand(command) {
+    const row = createLine();
+
+    const prompt = document.createElement("span");
+    prompt.className = "green";
+    prompt.textContent = "visitor@nexus:~$ ";
+
+    const text = document.createElement("span");
+    text.className = "white";
+    text.textContent = command;
+
+    row.append(prompt, text);
+    output.appendChild(row);
+}
+
+/* TRUSTED LOCAL COMMAND OUTPUT */
+
+function printTrustedHTML(html) {
+    const block = createLine();
+    block.innerHTML = html;
+    output.appendChild(block);
+    scrollToBottom();
+}
+
+/* TIMESTAMP */
+
+function getTimestamp() {
+    const now = new Date();
+
+    return now.toLocaleTimeString("en-GB", {
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+}
+
+/* EVENT LOGGER */
+
+function logEvent(message, level = "info") {
+    const row = createLine();
+
+    const timestamp = document.createElement("span");
+    timestamp.className = "muted";
+    timestamp.textContent = "[" + getTimestamp() + "] ";
+
+    const tag = document.createElement("span");
+
+    if (level === "success") {
+        tag.className = "green";
+        tag.textContent = "[ OK ] ";
+    } else if (level === "warning") {
+        tag.className = "yellow";
+        tag.textContent = "[ WARN ] ";
+    } else if (level === "error") {
+        tag.className = "red";
+        tag.textContent = "[ ERROR ] ";
+    } else {
+        tag.className = "blue";
+        tag.textContent = "[ INFO ] ";
+    }
+
+    const content = document.createElement("span");
+    content.className = "white";
+    content.textContent = message;
+
+    row.append(timestamp, tag, content);
+    output.appendChild(row);
+
+    scrollToBottom();
+}
+
+/* LOCAL COMMANDS */
 
 const commands = {
 
     help() {
         return `<span class="green">AVAILABLE COMMANDS</span>
 
-  <span class="blue">help</span>       Show this command list
-  <span class="blue">about</span>      A short introduction
-  <span class="blue">skills</span>     Technical skills and tools
-  <span class="blue">stack</span>      Development stack
-  <span class="blue">projects</span>   Project area
-  <span class="blue">whoami</span>     Current user
-  <span class="blue">clear</span>      Clear the terminal`;
+  <span class="blue">help</span>          Show this command list
+  <span class="blue">about</span>         A short introduction
+  <span class="blue">skills</span>        Technical skills and tools
+  <span class="blue">stack</span>         Development stack
+  <span class="blue">projects</span>      Project area
+  <span class="blue">whoami</span>        Current user
+  <span class="blue">open [page]</span>  Open a NEXUS page
+  <span class="blue">clear</span>         Clear the terminal
+
+  <span class="muted">Examples: open github / open email / open welcome</span>`;
     },
 
     about() {
@@ -312,73 +408,155 @@ const commands = {
     },
 
     clear() {
-        output.innerHTML = '';
+        output.replaceChildren();
         return null;
     }
 };
 
-function printCommand(command) {
-    const row = document.createElement('div');
-    row.className = 'line';
+/* COMMAND COMMUNICATION */
 
-    row.innerHTML =
-        `<span class="green">visitor@nexus:~$</span> `;
+function sendCommandToWebsite(pageName) {
 
-    const text = document.createElement('span');
-    text.className = 'white';
-    text.textContent = command;
+    window.parent.postMessage({
+        type: "NEXUS_COMMAND",
+        command: "open",
+        page: pageName
+    }, PARENT_ORIGIN);
 
-    row.appendChild(text);
-    output.appendChild(row);
 }
 
-function scrollToBottom() {
-    requestAnimationFrame(() => {
-        terminal.scrollTop = terminal.scrollHeight;
-    });
-}
+/* COMMAND PROCESSOR */
 
 function run(raw) {
-    const command = raw.trim().toLowerCase();
 
-    if (!command) return;
+    const original = raw.trim();
 
-    printCommand(raw.trim());
+    if (!original) return;
 
-    if (command === 'clear') {
+    printCommand(original);
+
+    const normalized = original.toLowerCase();
+
+    if (normalized === "clear") {
         commands.clear();
         scrollToBottom();
         return;
     }
 
-    if (commands[command]) {
-        const result = commands[command]();
+    /* OPEN COMMAND */
 
-        if (result !== null) {
-            const block = document.createElement('div');
-            block.className = 'line';
-            block.innerHTML = result;
-            output.appendChild(block);
+    if (normalized === "open" || normalized.startsWith("open ")) {
+
+        const pageName = normalized.slice(4).trim();
+
+        const aliases = {
+            welcome: "profile",
+            profile: "profile",
+            email: "email",
+            telegram: "telegram",
+            discord: "discord",
+            github: "github",
+            resume: "resume"
+        };
+
+        if (!pageName) {
+            printText(
+                'Usage: open [page]. Example: open github',
+                "yellow"
+            );
+            return;
         }
-    } else {
-        const error = document.createElement('div');
-        error.className = 'line yellow';
-        error.textContent =
-            `command not found: ${raw.trim()}. Type "help" to see available commands.`;
-        output.appendChild(error);
+
+        const target = aliases[pageName];
+
+        if (!target) {
+            printText(
+                `Unknown page: ${pageName}. Type "help" to see available pages.`,
+                "yellow"
+            );
+            return;
+        }
+
+        logEvent("Navigation command submitted: " + target);
+        sendCommandToWebsite(target);
+        scrollToBottom();
+        return;
     }
 
-    const spacer = document.createElement('div');
-    spacer.className = 'line';
-    spacer.innerHTML = '&nbsp;';
-    output.appendChild(spacer);
+    /* LOCAL COMMANDS */
+
+    if (Object.prototype.hasOwnProperty.call(commands, normalized)) {
+
+        const result = commands[normalized]();
+
+        if (result !== null) {
+            printTrustedHTML(result);
+        }
+
+        const spacer = createLine();
+        spacer.innerHTML = "&nbsp;";
+        output.appendChild(spacer);
+
+        scrollToBottom();
+        return;
+    }
+
+    printText(
+        `command not found: ${original}. Type "help" to see available commands.`,
+        "yellow"
+    );
 
     scrollToBottom();
 }
 
-input.addEventListener('keydown', e => {
+/* RECEIVE EVENTS FROM MAIN WEBSITE */
 
-    if (e.key === 'Enter') {
+window.addEventListener("message", event => {
+
+    if (event.source !== window.parent) return;
+    if (event.origin !== PARENT_ORIGIN) return;
+
+    const data = event.data;
+
+    if (!data || typeof data !== "object") return;
+
+    if (data.type === "NEXUS_EVENT") {
+
+        if (typeof data.message !== "string") return;
+
+        const allowedLevels = [
+            "info",
+            "success",
+            "warning",
+            "error"
+        ];
+
+        const level = allowedLevels.includes(data.level)
+            ? data.level
+            : "info";
+
+        logEvent(data.message, level);
+    }
+
+    if (data.type === "NEXUS_COMMAND_RESULT") {
+
+        if (typeof data.message !== "string") return;
+
+        const level = data.success
+            ? "success"
+            : "error";
+
+        logEvent(data.message, level);
+    }
+
+});
+
+/* INPUT AND HISTORY */
+
+input.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+
         const value = input.value;
 
         run(value);
@@ -388,11 +566,12 @@ input.addEventListener('keydown', e => {
             historyIndex = history.length;
         }
 
-        input.value = '';
+        input.value = "";
     }
 
-    else if (e.key === 'ArrowUp') {
-        e.preventDefault();
+    else if (event.key === "ArrowUp") {
+
+        event.preventDefault();
 
         if (historyIndex > 0) {
             historyIndex--;
@@ -400,22 +579,35 @@ input.addEventListener('keydown', e => {
         }
     }
 
-    else if (e.key === 'ArrowDown') {
-        e.preventDefault();
+    else if (event.key === "ArrowDown") {
+
+        event.preventDefault();
 
         if (historyIndex < history.length - 1) {
             historyIndex++;
             input.value = history[historyIndex];
         } else {
             historyIndex = history.length;
-            input.value = '';
+            input.value = "";
         }
     }
 
 });
 
-document.querySelector('.shell').addEventListener('click', () => {
+/* FOCUS */
+
+document.querySelector(".shell").addEventListener("click", () => {
     input.focus();
+});
+
+/* INITIALIZE */
+
+window.addEventListener("load", () => {
+
+    window.parent.postMessage({
+        type: "NEXUS_TERMINAL_READY"
+    }, PARENT_ORIGIN);
+
 });
 </script>
 
