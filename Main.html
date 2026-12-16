@@ -1297,18 +1297,19 @@ body {
 </section>
 
 <script>
+/* =========================================================
+   NEXUS — MAIN CONTROLLER
+   Event Logger + Terminal Command Bridge
+========================================================= */
 
 /* CANVAS SETUP */
 
 function setupCanvas(canvas) {
-
     const context = canvas.getContext("2d");
-
     let width = 0;
     let height = 0;
 
     function resize() {
-
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         width = window.innerWidth;
@@ -1321,7 +1322,6 @@ function setupCanvas(canvas) {
         canvas.style.height = height + "px";
 
         context.setTransform(dpr, 0, 0, dpr, 0, 0);
-
     }
 
     resize();
@@ -1332,15 +1332,11 @@ function setupCanvas(canvas) {
         get height() { return height; },
         resize
     };
-
 }
 
 /* SHARED MOUSE POSITION */
 
-const mouse = {
-    x: -1000,
-    y: -1000
-};
+const mouse = { x: -1000, y: -1000 };
 
 window.addEventListener("mousemove", event => {
     mouse.x = event.clientX;
@@ -1348,12 +1344,10 @@ window.addEventListener("mousemove", event => {
 });
 
 window.addEventListener("mouseout", event => {
-
     if (!event.relatedTarget) {
         mouse.x = -1000;
         mouse.y = -1000;
     }
-
 });
 
 /* PARTICLES */
@@ -1365,46 +1359,33 @@ const particleContext = particleSurface.ctx;
 let particles = [];
 
 function createParticles() {
-
     particles = [];
 
     const count = window.innerWidth < 650 ? 32 : 65;
 
     for (let i = 0; i < count; i++) {
-
         particles.push({
-
             x: Math.random() * particleSurface.width,
             y: Math.random() * particleSurface.height,
-
             size: Math.random() * 1.5 + .4,
-
             speedX: (Math.random() - .5) * .18,
             speedY: (Math.random() - .5) * .18,
-
             opacity: Math.random() * .45 + .15,
-
             color: Math.random() > .78 ? "cyan" : "red"
-
         });
-
     }
-
 }
 
 function drawParticles() {
-
     const ctx = particleContext;
 
     ctx.clearRect(
-        0,
-        0,
+        0, 0,
         particleSurface.width,
         particleSurface.height
     );
 
     particles.forEach(particle => {
-
         particle.x += particle.speedX;
         particle.y += particle.speedY;
 
@@ -1416,16 +1397,12 @@ function drawParticles() {
 
         const dx = particle.x - mouse.x;
         const dy = particle.y - mouse.y;
-
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < 125 && distance > 0) {
-
             const force = (125 - distance) / 125;
-
             particle.x += (dx / distance) * force * 1.1;
             particle.y += (dy / distance) * force * 1.1;
-
         }
 
         const color = particle.color === "cyan"
@@ -1433,7 +1410,6 @@ function drawParticles() {
             : "237,23,69";
 
         ctx.beginPath();
-
         ctx.arc(
             particle.x,
             particle.y,
@@ -1444,11 +1420,9 @@ function drawParticles() {
 
         ctx.fillStyle = `rgba(${color},${particle.opacity})`;
         ctx.fill();
-
     });
 
     requestAnimationFrame(drawParticles);
-
 }
 
 /* DIGITAL NETWORK */
@@ -1460,42 +1434,30 @@ const networkContext = networkSurface.ctx;
 let networkNodes = [];
 
 function createNetwork() {
-
     networkNodes = [];
 
     const amount = window.innerWidth < 650 ? 28 : 55;
 
     for (let i = 0; i < amount; i++) {
-
         networkNodes.push({
-
             x: Math.random() * networkSurface.width,
             y: Math.random() * networkSurface.height,
-
             vx: (Math.random() - .5) * .25,
             vy: (Math.random() - .5) * .25,
-
             radius: Math.random() * 1.5 + .5,
-
             cyan: Math.random() > .75
-
         });
-
     }
-
 }
 
 function drawNetwork() {
-
     const ctx = networkContext;
-
     const width = networkSurface.width;
     const height = networkSurface.height;
 
     ctx.clearRect(0, 0, width, height);
 
     networkNodes.forEach((node, index) => {
-
         node.x += node.vx;
         node.y += node.vy;
 
@@ -1512,16 +1474,13 @@ function drawNetwork() {
         ctx.fill();
 
         for (let j = index + 1; j < networkNodes.length; j++) {
-
             const other = networkNodes[j];
 
             const dx = node.x - other.x;
             const dy = node.y - other.y;
-
             const distance = Math.sqrt(dx * dx + dy * dy);
 
             if (distance < 135) {
-
                 const opacity = (1 - distance / 135) * .22;
 
                 ctx.beginPath();
@@ -1531,9 +1490,7 @@ function drawNetwork() {
                 ctx.strokeStyle = `rgba(56,220,203,${opacity})`;
                 ctx.lineWidth = .7;
                 ctx.stroke();
-
             }
-
         }
 
         const mouseDX = node.x - mouse.x;
@@ -1544,18 +1501,14 @@ function drawNetwork() {
         );
 
         if (mouseDistance < 150 && mouseDistance > 0) {
-
             const force = (150 - mouseDistance) / 150;
 
             node.x += mouseDX / mouseDistance * force * .5;
             node.y += mouseDY / mouseDistance * force * .5;
-
         }
-
     });
 
     requestAnimationFrame(drawNetwork);
-
 }
 
 /* ENERGY WAVE */
@@ -1567,24 +1520,19 @@ const waveContext = waveSurface.ctx;
 let waveTime = 0;
 
 function drawWave() {
-
     const ctx = waveContext;
-
     const width = waveSurface.width;
     const height = waveSurface.height;
 
     ctx.clearRect(0, 0, width, height);
-
     waveTime += .012;
 
     for (let layer = 0; layer < 5; layer++) {
-
         ctx.beginPath();
 
         const baseY = height * (.45 + layer * .12);
 
         for (let x = 0; x <= width; x += 4) {
-
             const normalizedX = x / width;
 
             const waveA = Math.sin(
@@ -1603,12 +1551,8 @@ function drawWave() {
 
             const y = baseY + waveA + waveB - mouseEffect;
 
-            if (x === 0) {
-                ctx.moveTo(x, y);
-            } else {
-                ctx.lineTo(x, y);
-            }
-
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
         }
 
         const color = layer % 2 === 0
@@ -1618,24 +1562,20 @@ function drawWave() {
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.2;
         ctx.stroke();
-
     }
 
     requestAnimationFrame(drawWave);
-
 }
 
 /* INITIALIZE CANVASES */
 
 function resizeAllCanvases() {
-
     particleSurface.resize();
     networkSurface.resize();
     waveSurface.resize();
 
     createParticles();
     createNetwork();
-
 }
 
 resizeAllCanvases();
@@ -1646,56 +1586,114 @@ drawWave();
 
 window.addEventListener("resize", resizeAllCanvases);
 
-/* PAGE FILE PATHS */
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
 
 const pages = {
-
     profile: "Files/Welcome.html",
     email: "Files/Email.html",
     telegram: "Files/Telegram.html",
     discord: "Files/Discord.html",
     github: "Files/Github.html",
     resume: "Files/Resume.html"
-
 };
 
-/* CENTRAL CONTENT LOADER */
+const pageLabels = {
+    profile: "Welcome",
+    email: "Email",
+    telegram: "Telegram",
+    discord: "Discord",
+    github: "GitHub",
+    resume: "Resume"
+};
 
 const panelContent = document.getElementById("panelContent");
-
 const navigationButtons = document.querySelectorAll(".nav-button");
+const terminalFrame = document.getElementById("terminalFrame");
 
 let currentPage = null;
 let currentFrame = null;
 let currentObserver = null;
 
-/* TRANSPARENT IFRAME BACKGROUND */
+let terminalReady = false;
+let eventQueue = [];
+let lastPageError = null;
+
+/* =========================================================
+   TERMINAL COMMUNICATION
+========================================================= */
+
+function sendTerminalMessage(type, data = {}) {
+    if (!terminalFrame || !terminalFrame.contentWindow) return;
+
+    const message = {
+        type,
+        ...data,
+        timestamp: Date.now()
+    };
+
+    if (!terminalReady) {
+        eventQueue.push(message);
+        return;
+    }
+
+    terminalFrame.contentWindow.postMessage(
+        message,
+        window.location.origin
+    );
+}
+
+function sendTerminalEvent(message, level = "info") {
+    sendTerminalMessage("NEXUS_EVENT", {
+        message,
+        level
+    });
+}
+
+function sendCommandResult(success, message) {
+    sendTerminalMessage("NEXUS_COMMAND_RESULT", {
+        success,
+        message
+    });
+}
+
+function flushEventQueue() {
+    if (!terminalReady || !terminalFrame.contentWindow) return;
+
+    const queued = eventQueue;
+    eventQueue = [];
+
+    queued.forEach(message => {
+        terminalFrame.contentWindow.postMessage(
+            message,
+            window.location.origin
+        );
+    });
+}
+
+/* =========================================================
+   IFRAME THEME
+========================================================= */
 
 function fixFrameTheme(frame) {
-
     try {
+        const doc = frame.contentDocument;
 
-        const frameDocument = frame.contentDocument;
+        if (!doc) return;
 
-        if (!frameDocument) return;
-
-        const frameHTML = frameDocument.documentElement;
-        const frameBody = frameDocument.body;
+        const frameHTML = doc.documentElement;
+        const frameBody = doc.body;
 
         if (!frameBody || !frameHTML) return;
 
-        let themeStyle = frameDocument.getElementById(
-            "nexus-frame-theme"
-        );
+        let themeStyle = doc.getElementById("nexus-frame-theme");
 
         if (!themeStyle) {
-
-            themeStyle = frameDocument.createElement("style");
-
+            themeStyle = doc.createElement("style");
             themeStyle.id = "nexus-frame-theme";
 
             themeStyle.textContent = `
-
                 html,
                 body {
                     background: transparent !important;
@@ -1716,96 +1714,277 @@ function fixFrameTheme(frame) {
                 select {
                     color-scheme: dark;
                 }
-
             `;
 
-            (frameDocument.head || frameHTML).appendChild(themeStyle);
-
+            (doc.head || frameHTML).appendChild(themeStyle);
         }
 
-        frameHTML.style.setProperty(
-            "background",
-            "transparent",
-            "important"
-        );
+        frameHTML.style.setProperty("background", "transparent", "important");
+        frameHTML.style.setProperty("background-color", "transparent", "important");
 
-        frameHTML.style.setProperty(
-            "background-color",
-            "transparent",
-            "important"
-        );
-
-        frameBody.style.setProperty(
-            "background",
-            "transparent",
-            "important"
-        );
-
-        frameBody.style.setProperty(
-            "background-color",
-            "transparent",
-            "important"
-        );
+        frameBody.style.setProperty("background", "transparent", "important");
+        frameBody.style.setProperty("background-color", "transparent", "important");
 
     } catch (error) {
-
         console.warn("Could not make iframe transparent:", error);
-
     }
-
 }
 
 /* AUTO RESIZE IFRAME */
 
 function resizeFrame(frame) {
-
     try {
+        const doc = frame.contentDocument;
 
-        const frameDocument = frame.contentDocument;
-
-        if (!frameDocument) return;
-
-        const frameBody = frameDocument.body;
-        const frameHTML = frameDocument.documentElement;
-
-        if (!frameBody || !frameHTML) return;
+        if (!doc || !doc.body || !doc.documentElement) return;
 
         const contentHeight = Math.max(
-            frameBody.scrollHeight,
-            frameBody.offsetHeight,
-            frameHTML.scrollHeight,
-            frameHTML.offsetHeight
+            doc.body.scrollHeight,
+            doc.body.offsetHeight,
+            doc.documentElement.scrollHeight,
+            doc.documentElement.offsetHeight
         );
 
         frame.style.height = contentHeight + "px";
 
     } catch (error) {
-
         console.warn("Could not resize page:", error);
-
     }
-
 }
 
-/* LOAD PAGE */
+/* =========================================================
+   PAGE EVENT LOGGER
+========================================================= */
 
-function loadPage(pageName) {
+function describeElement(element) {
+    if (!element) return "element";
 
+    const label =
+        element.getAttribute("aria-label") ||
+        element.getAttribute("title") ||
+        element.innerText ||
+        element.value ||
+        element.textContent ||
+        element.tagName;
+
+    return String(label).trim().replace(/\s+/g, " ").slice(0, 65);
+}
+
+function attachPageEventLogger(frame, pageName) {
+    try {
+        const doc = frame.contentDocument;
+
+        if (!doc) return;
+
+        if (doc.__nexusLoggerAttached) return;
+        doc.__nexusLoggerAttached = true;
+
+        /* CLICK EVENTS */
+
+        doc.addEventListener("click", event => {
+            const target = event.target;
+
+            if (!(target instanceof Element)) return;
+
+            const clickable = target.closest(
+                "button, a, input[type='button'], input[type='submit'], [role='button']"
+            );
+
+            if (!clickable) return;
+
+            const label = describeElement(clickable);
+            const href = clickable.getAttribute("href") || "";
+
+            if (
+                clickable.matches("button") &&
+                /copy/i.test(label)
+            ) {
+                sendTerminalEvent(
+                    `${pageLabels[pageName]}: Copy action requested.`,
+                    "info"
+                );
+                return;
+            }
+
+            if (href.startsWith("mailto:")) {
+                sendTerminalEvent(
+                    "Email client launch requested.",
+                    "info"
+                );
+                return;
+            }
+
+            if (clickable.hasAttribute("download")) {
+                sendTerminalEvent(
+                    "Resume download initiated.",
+                    "info"
+                );
+                return;
+            }
+
+            if (href && /^https?:\/\//i.test(href)) {
+                sendTerminalEvent(
+                    `${pageLabels[pageName]}: External link requested.`,
+                    "info"
+                );
+                return;
+            }
+
+            if (
+                pageName === "email" &&
+                /send/i.test(label)
+            ) {
+                sendTerminalEvent(
+                    "Email client launch requested.",
+                    "info"
+                );
+                return;
+            }
+
+            if (
+                pageName === "telegram" &&
+                /telegram/i.test(label)
+            ) {
+                sendTerminalEvent(
+                    "Telegram launch requested.",
+                    "info"
+                );
+                return;
+            }
+
+            if (
+                pageName === "discord" &&
+                /discord/i.test(label)
+            ) {
+                sendTerminalEvent(
+                    "Discord launch requested.",
+                    "info"
+                );
+                return;
+            }
+
+            if (
+                pageName === "resume" &&
+                /view/i.test(label)
+            ) {
+                sendTerminalEvent(
+                    "Resume document opened in a new tab (requested).",
+                    "info"
+                );
+                return;
+            }
+
+            sendTerminalEvent(
+                `${pageLabels[pageName]}: ${label} activated.`,
+                "info"
+            );
+
+        }, true);
+
+        /* COPY RESULT / STATUS MONITOR */
+
+        const statusSelectors = [
+            "#message",
+            "#copyMessage",
+            ".message",
+            ".status-message"
+        ];
+
+        const observedStatuses = new WeakMap();
+
+        function inspectStatus(element) {
+            if (!element) return;
+
+            const value = (element.textContent || "").trim();
+
+            if (!value || observedStatuses.get(element) === value) {
+                return;
+            }
+
+            observedStatuses.set(element, value);
+
+            const normalized = value.toLowerCase();
+
+            if (
+                normalized.includes("copied") ||
+                normalized.includes("success")
+            ) {
+                sendTerminalEvent(
+                    `${pageLabels[pageName]}: Copy operation completed successfully.`,
+                    "success"
+                );
+            } else if (
+                normalized.includes("failed") ||
+                normalized.includes("error") ||
+                normalized.includes("unable")
+            ) {
+                sendTerminalEvent(
+                    `${pageLabels[pageName]}: Copy operation failed.`,
+                    "error"
+                );
+            }
+        }
+
+        function scanStatuses() {
+            statusSelectors.forEach(selector => {
+                doc.querySelectorAll(selector).forEach(inspectStatus);
+            });
+        }
+
+        scanStatuses();
+
+        const statusObserver = new MutationObserver(() => {
+            scanStatuses();
+        });
+
+        statusObserver.observe(doc.body, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true
+        });
+
+        frame.__nexusStatusObserver = statusObserver;
+
+    } catch (error) {
+        console.warn("Page event logger unavailable:", error);
+    }
+}
+
+/* =========================================================
+   LOAD PAGE
+========================================================= */
+
+function loadPage(pageName, source = "navigation") {
     const filePath = pages[pageName];
 
-    if (!filePath) return;
+    if (!filePath) {
+        if (source === "terminal") {
+            sendCommandResult(false, `Unknown page: ${pageName}`);
+        }
 
-    if (currentPage === pageName) return;
+        return false;
+    }
+
+    if (currentPage === pageName && currentFrame) {
+        if (source === "terminal") {
+            sendCommandResult(
+                true,
+                `${pageLabels[pageName]} is already open.`
+            );
+        }
+
+        return true;
+    }
 
     currentPage = pageName;
+    lastPageError = null;
 
     navigationButtons.forEach(button => {
-
         button.classList.toggle(
             "active",
             button.dataset.page === pageName
         );
-
     });
 
     panelContent.classList.add("loading");
@@ -1815,10 +1994,13 @@ function loadPage(pageName) {
         currentObserver = null;
     }
 
+    if (currentFrame && currentFrame.__nexusStatusObserver) {
+        currentFrame.__nexusStatusObserver.disconnect();
+    }
+
     const frame = document.createElement("iframe");
 
-    frame.title = pageName;
-
+    frame.title = pageLabels[pageName];
     frame.setAttribute("scrolling", "no");
     frame.setAttribute("allowtransparency", "true");
 
@@ -1829,132 +2011,130 @@ function loadPage(pageName) {
     currentFrame = frame;
 
     frame.onload = () => {
-
         if (currentFrame !== frame) return;
 
         fixFrameTheme(frame);
         resizeFrame(frame);
+        attachPageEventLogger(frame, pageName);
 
         requestAnimationFrame(() => {
-
             if (currentFrame !== frame) return;
 
             fixFrameTheme(frame);
             resizeFrame(frame);
-
             panelContent.classList.remove("loading");
-
         });
 
         try {
-
             const observer = new MutationObserver(() => {
-
                 if (currentFrame !== frame) return;
 
                 fixFrameTheme(frame);
                 resizeFrame(frame);
-
             });
 
             observer.observe(frame.contentDocument.documentElement, {
-
                 childList: true,
                 subtree: true,
                 attributes: true,
                 characterData: true
-
             });
 
             currentObserver = observer;
 
         } catch (error) {
-
             console.warn("Observer unavailable:", error);
-
         }
 
         setTimeout(() => {
-
             if (currentFrame === frame) {
                 fixFrameTheme(frame);
                 resizeFrame(frame);
             }
-
         }, 300);
 
         setTimeout(() => {
-
             if (currentFrame === frame) {
                 fixFrameTheme(frame);
                 resizeFrame(frame);
             }
-
         }, 1000);
 
+        sendTerminalEvent(
+            `${pageLabels[pageName]} page loaded.`,
+            "success"
+        );
+
+        if (source === "terminal") {
+            sendCommandResult(
+                true,
+                `${pageLabels[pageName]} page opened.`
+            );
+        }
     };
 
     frame.onerror = () => {
-
         if (currentFrame !== frame) return;
 
+        lastPageError = pageName;
+
         panelContent.innerHTML = `
-
             <div class="panel-error">
-
                 [ ERROR ] Failed to load page<br>
-
                 ${filePath}<br><br>
-
                 Check whether the file exists.
-
             </div>
-
         `;
 
         panelContent.classList.remove("loading");
 
+        sendTerminalEvent(
+            `Failed to load ${pageLabels[pageName]} page.`,
+            "error"
+        );
+
+        if (source === "terminal") {
+            sendCommandResult(
+                false,
+                `Could not load ${pageLabels[pageName]}.`
+            );
+        }
     };
 
     frame.src = filePath;
-
     panelContent.replaceChildren(frame);
 
+    sendTerminalEvent(
+        `Loading ${pageLabels[pageName]} page...`,
+        "info"
+    );
+
+    return true;
 }
 
-/* NAVIGATION EVENTS */
+/* NAVIGATION BUTTONS */
 
 navigationButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
-        loadPage(button.dataset.page);
-
+        loadPage(button.dataset.page, "navigation");
     });
-
 });
 
 /* RESIZE CENTRAL PAGE */
 
 window.addEventListener("resize", () => {
-
     if (currentFrame) {
-
         fixFrameTheme(currentFrame);
         resizeFrame(currentFrame);
-
     }
-
 });
 
-/* TERMINAL BACKGROUND */
-
-const terminalFrame = document.getElementById("terminalFrame");
+/* =========================================================
+   TERMINAL BACKGROUND
+========================================================= */
 
 function fixTerminalBackground() {
-
     try {
-
         const doc = terminalFrame.contentDocument;
 
         if (!doc || !doc.documentElement || !doc.body) return;
@@ -1962,12 +2142,10 @@ function fixTerminalBackground() {
         let style = doc.getElementById("nexus-terminal-theme");
 
         if (!style) {
-
             style = doc.createElement("style");
             style.id = "nexus-terminal-theme";
 
             style.textContent = `
-
                 html,
                 body,
                 .shell,
@@ -1985,11 +2163,9 @@ function fixTerminalBackground() {
                 .rule {
                     display: none !important;
                 }
-
             `;
 
             (doc.head || doc.documentElement).appendChild(style);
-
         }
 
         doc.documentElement.style.setProperty(
@@ -2017,21 +2193,116 @@ function fixTerminalBackground() {
         );
 
     } catch (error) {
-
         console.warn("Terminal theme error:", error);
-
     }
-
 }
 
-terminalFrame.addEventListener("load", fixTerminalBackground);
+/* =========================================================
+   TERMINAL READY
+========================================================= */
 
-/* LOAD PROFILE BY DEFAULT */
+terminalFrame.addEventListener("load", () => {
+    fixTerminalBackground();
 
-window.addEventListener("DOMContentLoaded", () => {
-    loadPage("profile");
+    terminalReady = true;
+
+    sendTerminalEvent(
+        "NEXUS interface controller initialized.",
+        "success"
+    );
+
+    sendTerminalEvent(
+        "Navigation system connected.",
+        "success"
+    );
+
+    flushEventQueue();
 });
 
+/* =========================================================
+   TERMINAL COMMAND RECEIVER
+========================================================= */
+
+window.addEventListener("message", event => {
+    if (event.origin !== window.location.origin) return;
+
+    if (!terminalFrame.contentWindow) return;
+
+    if (event.source !== terminalFrame.contentWindow) return;
+
+    const data = event.data;
+
+    if (!data || typeof data !== "object") return;
+
+    if (data.type !== "NEXUS_COMMAND") return;
+
+    if (typeof data.command !== "string") {
+        sendCommandResult(false, "Invalid command.");
+        return;
+    }
+
+    const command = data.command.trim().toLowerCase();
+
+    const match = command.match(/^open\s+([a-z0-9_-]+)$/);
+
+    if (!match) {
+        sendCommandResult(
+            false,
+            "Unsupported command format."
+        );
+        return;
+    }
+
+    const requestedPage = match[1];
+
+    const aliases = {
+        welcome: "profile",
+        profile: "profile",
+        home: "profile",
+        email: "email",
+        telegram: "telegram",
+        discord: "discord",
+        github: "github",
+        resume: "resume",
+        cv: "resume"
+    };
+
+    const pageName = aliases[requestedPage];
+
+    if (!pageName || !pages[pageName]) {
+        sendCommandResult(
+            false,
+            `Page not found: ${requestedPage}`
+        );
+
+        sendTerminalEvent(
+            `Navigation request rejected: unknown page "${requestedPage}".`,
+            "warning"
+        );
+
+        return;
+    }
+
+    sendTerminalEvent(
+        `Terminal navigation request: ${pageLabels[pageName]}.`,
+        "info"
+    );
+
+    loadPage(pageName, "terminal");
+});
+
+/* =========================================================
+   STARTUP
+========================================================= */
+
+window.addEventListener("DOMContentLoaded", () => {
+    sendTerminalEvent(
+        "NEXUS interface starting...",
+        "info"
+    );
+
+    loadPage("profile", "startup");
+});
 </script>
 
 </body>
