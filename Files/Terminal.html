@@ -274,6 +274,7 @@ function printCommand(command) {
 
     row.append(prompt, text);
     output.appendChild(row);
+    scrollToBottom();
 }
 
 /* TRUSTED LOCAL COMMAND OUTPUT */
@@ -409,12 +410,30 @@ const externalLinks = {
 
 /* COMMAND COMMUNICATION */
 
+/*
+    IMPORTANT:
+    The main website expects:
+    {
+        type: "NEXUS_COMMAND",
+        command: "open github"
+    }
+
+    The terminal now sends exactly that format.
+*/
+
 function sendCommandToWebsite(pageName) {
 
+    if (!window.parent || window.parent === window) {
+        logEvent("Main website connection unavailable.", "error");
+        return;
+    }
+
     window.parent.postMessage({
+
         type: "NEXUS_COMMAND",
-        command: "open",
-        page: pageName
+
+        command: "open " + pageName
+
     }, PARENT_ORIGIN);
 
 }
@@ -567,6 +586,8 @@ window.addEventListener("message", event => {
 
     if (!data || typeof data !== "object") return;
 
+    /* EVENT LOGGER */
+
     if (data.type === "NEXUS_EVENT") {
 
         if (typeof data.message !== "string") return;
@@ -584,6 +605,8 @@ window.addEventListener("message", event => {
 
         logEvent(data.message, level);
     }
+
+    /* COMMAND RESULT */
 
     if (data.type === "NEXUS_COMMAND_RESULT") {
 
@@ -652,7 +675,9 @@ document.querySelector(".shell").addEventListener("click", () => {
 window.addEventListener("load", () => {
 
     window.parent.postMessage({
+
         type: "NEXUS_TERMINAL_READY"
+
     }, PARENT_ORIGIN);
 
 });
