@@ -15,16 +15,38 @@
 
 body {
     min-height: 100vh;
-    background: #08090b;
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(255,48,72,.075),
+            transparent 45%
+        ),
+        #08090b;
     color: #f0f2f4;
     font-family: Arial, sans-serif;
     padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
 }
 
 .email-container {
     width: 100%;
     max-width: 560px;
     margin: auto;
+    animation: appear .7s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .top-line {
@@ -32,6 +54,7 @@ body {
     height: 3px;
     background: #ff3048;
     margin-bottom: 24px;
+    box-shadow: 0 0 14px rgba(255,48,72,.5);
 }
 
 .eyebrow {
@@ -43,39 +66,89 @@ body {
 
 h1 {
     font-size: clamp(30px, 6vw, 42px);
-    margin-bottom: 12px;
+    margin-bottom: 0;
+    font-weight: 700;
+    letter-spacing: -1px;
 }
 
-.description {
-    color: #929ba3;
-    font-size: 13px;
-    line-height: 1.8;
+h1 span {
+    color: #ff3048;
 }
 
 .email-card {
+    position: relative;
     margin-top: 30px;
-    padding: 22px;
+    padding: 25px 22px 20px;
     border: 1px solid rgba(255,48,72,.22);
     background: linear-gradient(
         135deg,
-        rgba(255,48,72,.07),
-        rgba(255,255,255,.015)
+        rgba(255,48,72,.075),
+        rgba(255,255,255,.018)
     );
     border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+
+/* Decorative corner */
+.email-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55px;
+    height: 2px;
+    background: #ff3048;
+    opacity: .8;
+}
+
+.email-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 35px;
+    height: 2px;
+    background: #00e8d0;
+    opacity: .6;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
 }
 
 .label {
     color: #8d969e;
     font-size: 10px;
     letter-spacing: 2px;
-    margin-bottom: 13px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #00cdb9;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #00e8d0;
+    border-radius: 50%;
+    box-shadow: 0 0 9px rgba(0,232,208,.7);
 }
 
 .email-address {
     color: #f2f3f5;
     font-size: clamp(15px, 4vw, 19px);
     overflow-wrap: anywhere;
-    margin-bottom: 20px;
+    margin-bottom: 23px;
+    letter-spacing: .2px;
 }
 
 .actions {
@@ -91,7 +164,11 @@ button {
     font-weight: bold;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: .25s;
+    transition: .25s ease;
+}
+
+button:active {
+    transform: scale(.97);
 }
 
 .copy {
@@ -117,7 +194,7 @@ button {
 }
 
 .message {
-    min-height: 17px;
+    min-height: 15px;
     margin-top: 13px;
     color: #00e8d0;
     font-size: 11px;
@@ -129,25 +206,14 @@ button {
     opacity: 1;
 }
 
-.divider {
-    height: 1px;
-    background: rgba(255,255,255,.08);
-    margin: 26px 0;
-}
-
-.footer {
-    color: #737c84;
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-.footer span {
-    color: #00e8d0;
-}
-
 @media(max-width:420px) {
-    body { padding: 20px; }
-    .actions { flex-direction: column; }
+    body {
+        padding: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
 }
 </style>
 </head>
@@ -160,15 +226,18 @@ button {
 
     <p class="eyebrow">CONTACT / 002</p>
 
-    <h1>Email<span style="color:#ff3048">.</span></h1>
-
-    <p class="description">
-        
-    </p>
+    <h1>Email<span>.</span></h1>
 
     <div class="email-card">
 
-        <p class="label"> EMAIL ADDRESS</p>
+        <div class="card-top">
+            <p class="label">EMAIL ADDRESS</p>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                AVAILABLE
+            </div>
+        </div>
 
         <div class="email-address" id="emailAddress">
             Mr.QRZ6101@gmail.com
@@ -191,13 +260,6 @@ button {
         </div>
 
     </div>
-
-    <div class="divider"></div>
-
-    <p class="footer">
-     <span></span><br>
-        
-    </p>
 
 </main>
 
@@ -242,13 +304,9 @@ copyButton.addEventListener("click", async () => {
 });
 
 sendButton.addEventListener("click", () => {
-    const subject = encodeURIComponent("");
-
-    window.location.href =
-        "mailto:" + MY_EMAIL + "?subject=" + subject;
+    window.location.href = "mailto:" + MY_EMAIL;
 });
 </script>
 
 </body>
 </html>
-
