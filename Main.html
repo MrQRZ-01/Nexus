@@ -1264,6 +1264,20 @@ body {
 
         </button>
 
+        <button class="nav-button"
+                data-page="portfolio"
+                data-tooltip="PORTFOLIO"
+                aria-label="Portfolio">
+
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M3 12h18"></path>
+                <path d="M10 12v2h4v-2"></path>
+            </svg>
+
+        </button>
+
     </nav>
 
     <div class="system-status">
@@ -1596,7 +1610,8 @@ const pages = {
     telegram: "Files/Telegram.html",
     discord: "Files/Discord.html",
     github: "Files/Github.html",
-    resume: "Files/Resume.html"
+    resume: "Files/Resume.html",
+    portfolio: "Files/Portfolio.html"
 };
 
 const pageLabels = {
@@ -1605,7 +1620,8 @@ const pageLabels = {
     telegram: "Telegram",
     discord: "Discord",
     github: "GitHub",
-    resume: "Resume"
+    resume: "Resume",
+    portfolio: "Portfolio"
 };
 
 const panelContent = document.getElementById("panelContent");
